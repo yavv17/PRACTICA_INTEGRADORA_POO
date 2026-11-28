@@ -172,6 +172,7 @@ public class ArenaControlador implements ActionListener, ChangeListener {
                 ejecutarAccionCombate(false, false);
             } else if (fuente == vista.getBtnReiniciarCombate()) {
                 prepararCombate();
+                vista.getBtnRegistrarBatallaBD().setEnabled(false);
             } else if (fuente == vista.getBtnRegistrarBatallaBD()) {
                 modelo.agregarCombate(batallaActual);
             } else if (fuente == vista.getComboCombatiente1()
