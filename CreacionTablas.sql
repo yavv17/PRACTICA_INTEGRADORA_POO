@@ -1,3 +1,5 @@
+use bvnp09fxt1zb26frnjtf;
+
 CREATE TABLE personajes (
     id VARCHAR(10) PRIMARY KEY,
     nombre VARCHAR(30) NOT NULL,
@@ -22,3 +24,4 @@ CREATE TABLE historial_batallas (
     resumen_combate VARCHAR(500),
     fecha_registro DATETIME NOT NULL
 );
+

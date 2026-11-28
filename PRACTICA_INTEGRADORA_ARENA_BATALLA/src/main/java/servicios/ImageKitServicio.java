@@ -6,7 +6,6 @@ import io.imagekit.client.okhttp.ImageKitOkHttpClient;
 import io.imagekit.models.files.FileUploadParams;
 import io.imagekit.models.files.FileUploadResponse;
 import java.nio.file.Path;
-import java.util.Optional;
 
 public class ImageKitServicio {
 
@@ -18,16 +17,22 @@ public class ImageKitServicio {
                 .build();
     }
 
-    public Optional<String> subirImagen(Path archivo) {
+
+    public String subirImagen(Path archivo, String nuevoNombre) {
 
         FileUploadParams parametros = FileUploadParams.builder()
                 .file(archivo)
-                .fileName(archivo.getFileName().toString())
+                .fileName(nuevoNombre)
                 .folder("/personajes")
+                .useUniqueFileName(false)
                 .build();
 
         FileUploadResponse respuesta = cliente.files().upload(parametros);
 
-        return respuesta.url();
+        return respuesta.url().orElseThrow(
+                () -> new RuntimeException("ImageKit no devolvió una URL")
+        );
     }
+    
+    
 }

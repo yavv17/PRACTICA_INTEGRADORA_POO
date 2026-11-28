@@ -12,11 +12,16 @@ import java.util.ArrayList;
 import java.util.List; 
 import com.upiicsa.modelo.ClaseCombatiente;
 import com.upiicsa.modelo.PersonajeBase; 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.net.URI;
+import javax.imageio.ImageIO;
 import javax.swing.event.ChangeListener;
 
 public final class ArenaBatallaVista extends javax.swing.JFrame {
     
     public static final String RUTA_IMAGEN_VERSUS =  "src/main/resources/imagenes/Image_Versus.png";
+    public static final String RUTA_IMAGEN_PERSONAJE_MUERTO =  "src/main/resources/imagenes/Image_Avatar_Muerto.png";
     private DefaultTableModel modeloTabla; 
     private List<JLabel> labelsExtra = new ArrayList<>();
     private List<JTextField> camposExtra = new ArrayList<>();
@@ -40,6 +45,23 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         destino.setText("");
         destino.setIcon(new ImageIcon(escalada)); 
     } 
+    
+        public static void cargarImagen(String url, JLabel etiqueta)
+            throws IOException {
+
+        BufferedImage imagen = ImageIO.read(URI.create(url).toURL());
+
+        int ancho = etiqueta.getWidth();
+        int alto = etiqueta.getHeight();
+
+        Image imagenEscalada = imagen.getScaledInstance(
+                ancho,
+                alto,
+                Image.SCALE_SMOOTH
+        );
+
+        etiqueta.setIcon(new ImageIcon(imagenEscalada));
+    }
  
     // Validación preventiva en Vista (Tema 4.2.2) 
     public void restringirSoloNumeros(JTextField campo) { 
@@ -180,22 +202,85 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         }
     }
     
-    public void actualizarDatosCombate(PersonajeBase combatiente1, PersonajeBase combatiente2){
-        mostrarAvatarEnLabel(lblImageCombatiente1, combatiente1.getRutaImagen());
-        lblVidaCombatiente1.setText("HP: " + combatiente1.getVida() + "/" + combatiente1.getVidaMaxima());
-        configurarBarraVida(ProgressBarVidaCombatiente1, combatiente1.getVidaMaxima());
-        lblAtributosPersonajeBaseCombatiente1.setText(combatiente1.getEstadisticasBase());
-        lblAtributosClaseCombatiente1.setText(combatiente1.getEstadisticasClase());
-        BtnHabilidadCombatiente1.setText(combatiente1.getHabilidadEspecial());
+    public void actualizarDatosCombate(
+            PersonajeBase combatiente1,
+            PersonajeBase combatiente2) throws IOException {
         
-        mostrarAvatarEnLabel(lblImageCombatiente2, combatiente2.getRutaImagen());
-        lblVidaCombatiente2.setText("HP: " + combatiente2.getVida() + "/" + combatiente2.getVidaMaxima());
-        configurarBarraVida(ProgressBarVidaCombatiente2, combatiente2.getVidaMaxima());
-        lblAtributosPersonajeBaseCombatiente2.setText(combatiente2.getEstadisticasBase());
-        lblAtributosClaseCombatiente2.setText(combatiente2.getEstadisticasClase());
-        BtnHabilidadCombatiente2.setText(combatiente2.getHabilidadEspecial());
+        BtnRegistrarBatallaBD.setEnabled(false);
         
+
+        actualizarAvatar(
+            lblImageCombatiente1,
+            combatiente1.getRutaImagen()
+        );
+
+        actualizarAvatar(
+            lblImageCombatiente2,
+            combatiente2.getRutaImagen()
+        );
+
+        lblVidaCombatiente1.setText(
+            "HP: " + combatiente1.getVida() + "/" +
+            combatiente1.getVidaMaxima()
+        );
+
+        configurarBarraVida(
+            ProgressBarVidaCombatiente1,
+            combatiente1.getVidaMaxima()
+        );
+
+        lblAtributosPersonajeBaseCombatiente1.setText(
+            combatiente1.getEstadisticasBase()
+        );
+
+        lblAtributosClaseCombatiente1.setText(
+            combatiente1.getEstadisticasClase()
+        );
+
+        BtnHabilidadCombatiente1.setText(
+            combatiente1.getHabilidadEspecial()
+        );
+
+        lblVidaCombatiente2.setText(
+            "HP: " + combatiente2.getVida() + "/" +
+            combatiente2.getVidaMaxima()
+        );
+
+        configurarBarraVida(
+            ProgressBarVidaCombatiente2,
+            combatiente2.getVidaMaxima()
+        );
+
+        lblAtributosPersonajeBaseCombatiente2.setText(
+            combatiente2.getEstadisticasBase()
+        );
+
+        lblAtributosClaseCombatiente2.setText(
+            combatiente2.getEstadisticasClase()
+        );
+
+        BtnHabilidadCombatiente2.setText(
+            combatiente2.getHabilidadEspecial()
+        );
+
         limpiarBitacora();
+    }
+    
+    private void actualizarAvatar(JLabel etiqueta, String ruta)
+        throws IOException {
+
+        if (ruta == null || ruta.isBlank()) {
+            etiqueta.setIcon(null);
+            etiqueta.setText("Sin imagen");
+            return;
+        }
+
+        if (ruta.startsWith("http://") || ruta.startsWith("https://")) {
+            cargarImagen(ruta, etiqueta);
+
+        } else {
+            mostrarAvatarEnLabel(etiqueta, ruta);
+        }
     }
     
     public void configurarBarraVida(JProgressBar barraVida,int vidaMax){
@@ -287,12 +372,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
 
         actualizarVidaCombatiente(
                 lblVidaCombatiente1,
+                lblImageCombatiente1,
                 ProgressBarVidaCombatiente1,
                 combatiente1.getVida(),
                 combatiente1.getVidaMaxima());
 
         actualizarVidaCombatiente(
                 lblVidaCombatiente2,
+                lblImageCombatiente2,
                 ProgressBarVidaCombatiente2,
                 combatiente2.getVida(),
                 combatiente2.getVidaMaxima());
@@ -301,6 +388,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     
     public void actualizarVidaCombatiente(
             JLabel lblVida,
+            JLabel lblImageAvatar,
             JProgressBar barraVida,
             int vida,
             int vidaMax) {
@@ -317,6 +405,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         if (vida == 0) {
             barraVida.setValue(0);
             barraVida.setForeground(Color.GRAY);
+            mostrarAvatarEnLabel(lblImageAvatar, RUTA_IMAGEN_PERSONAJE_MUERTO);
         } else if (porcentaje > 80) {
             barraVida.setForeground(Color.GREEN);
         } else if (porcentaje > 35) {
@@ -333,13 +422,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         getBtnAtacarCombatiente2().setEnabled(false);
         getBtnHabilidadCombatiente2().setEnabled(false);
     }
+    
 
         public JButton getBtnSubirAvatar() {
         return BtnSubirAvatar;
     }
         
     public void actualizarBitacora(String mensaje) {
-        TextAreaBitacora.append(mensaje + "\n");
+        TextAreaBitacora.append(mensaje );
     }
     
     public void limpiarBitacora() {
