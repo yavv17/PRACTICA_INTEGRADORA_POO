@@ -28,6 +28,7 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
     private final GestorArenaModelo modelo;
     private final ArenaBatallaVista vista;
+    private PanelHistorialBatallasControlador historialControlador;
     private final ImageKitServicio imageKit = new ImageKitServicio();
     private String rutaAvatarActual = "";
     private boolean actualizandoCombos = false;
@@ -44,7 +45,10 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
         this.vista = vista;
         this.vista.setControlador(this, this,this);
         cargarPersonajes();
-        cargarHistorialBatallas();
+        historialControlador = new PanelHistorialBatallasControlador(
+                modelo,
+                vista.getPanelHistorialBatallas()
+        );
     }
     
     @Override
@@ -530,24 +534,6 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
             JOptionPane.showMessageDialog(
                     vista,
                     "Error al cargar los personajes: " + e.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
-    }
-    
-    private void cargarHistorialBatallas() {
-        try {
-            modelo.cargarCombates();
-
-            List<HistorialBatalla> batallas = modelo.obtenerCombates();
-
-            vista.refrescarTablaHistorial(batallas);
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(
-                    vista,
-                    "Error al cargar el historial de batallas: " + e.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );

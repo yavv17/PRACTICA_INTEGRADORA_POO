@@ -31,6 +31,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private List<JLabel> labelsExtra = new ArrayList<>();
     private List<JTextField> camposExtra = new ArrayList<>();
     private FechaUtilidades fechaUtilidades = new FechaUtilidades();
+    private PanelHistorialBatallas PanelHistorialBatallasNuevo;
     
  
     public String abrirSelectorImagen() { 
@@ -158,8 +159,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         restringirSoloNumeros(TxtFuerza);
         restringirSoloNumeros(TxtPoder);
         restringirSoloNumeros(TxtDefensa);
-        PanelHistorialBatallas panelHistorialBatallaNuevo = new PanelHistorialBatallas();
-        TabbedPaneArena.addTab("4. Historial Batallas",panelHistorialBatallaNuevo);
+        PanelHistorialBatallasNuevo = new PanelHistorialBatallas();
+        TabbedPaneArena.addTab("4. Historial Batallas",PanelHistorialBatallasNuevo);
         TabbedPaneArena.revalidate();
         TabbedPaneArena.repaint();
         pack();
@@ -607,6 +608,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     public JLabel getLblCombatienteTurno2() {
         return lblCombatienteTurno2;
     }
+
+    public PanelHistorialBatallas getPanelHistorialBatallas() {
+        return PanelHistorialBatallasNuevo;
+    }
+
+    
+    
+    
     
     public String obtenerTextoFecha() {
         return ((JTextField) calendarioHistorial
@@ -630,6 +639,11 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     public JComboBox<PersonajeBase> getComboCombatiente2() {
         return ComboCombatiente2;
     }
+
+    public PanelHistorialBatallas getPanelHistorialBatallaNuevo() {
+        return PanelHistorialBatallasNuevo;
+    }
+
     
     
     
@@ -1681,5 +1695,6 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private javax.swing.JLabel lblVidaCombatiente1;
     private javax.swing.JLabel lblVidaCombatiente2;
     // End of variables declaration//GEN-END:variables
+
 
 }

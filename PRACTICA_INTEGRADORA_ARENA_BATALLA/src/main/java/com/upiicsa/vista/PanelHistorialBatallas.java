@@ -4,51 +4,124 @@
  */
 package com.upiicsa.vista;
 
+import com.upiicsa.modelo.GestorArenaModelo;
+import com.upiicsa.modelo.HistorialBatalla;
+import com.upiicsa.modelo.PersonajeBase;
+import componentes.CombatienteCellRenderer;
+import java.beans.PropertyChangeListener;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import utilidades.FechaUtilidades;
 
 public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
-
+    FechaUtilidades fechaUtilidades = new FechaUtilidades();
 
     public PanelHistorialBatallas() {
         initComponents();
-        
+        configurarRenderizadores();
     }
 
+    private void configurarRenderizadores() {
+
+        // Columna GANADOR
+        TableBitacora.getColumnModel()
+                .getColumn(1)
+                .setCellRenderer(new CombatienteCellRenderer(true));
+
+        // Columna PERDEDOR
+        TableBitacora.getColumnModel()
+                .getColumn(2)
+                .setCellRenderer(new CombatienteCellRenderer(false));
+    }
+    
+    public void agregarListenerFecha(PropertyChangeListener listener) {
+        DatePickerFiltroFecha.addPropertyChangeListener("date", listener);
+    }
+
+    public void agregarBatalla(
+            String fechaHora,
+            PersonajeBase ganador,
+            PersonajeBase perdedor,
+            int turnos,
+            String resumen) {
+
+        DefaultTableModel modelo
+                = (DefaultTableModel) TableBitacora.getModel();
+
+        modelo.addRow(new Object[]{
+            fechaHora,
+            ganador,
+            perdedor,
+            turnos,
+            resumen
+        });
+    }
+    
+    public void refrescarTabla(List<HistorialBatalla> batallas,
+                               GestorArenaModelo modelo) {
+
+        DefaultTableModel modeloTabla =
+                (DefaultTableModel) TableBitacora.getModel();
+
+        modeloTabla.setRowCount(0);
+
+        for (HistorialBatalla batalla : batallas) {
+
+            PersonajeBase ganador =
+                    modelo.buscarPorId(batalla.getIdGanador());
+
+            Object[] fila = {
+                fechaUtilidades.fechaSqlAfechaNormal(
+                    batalla.getFechaRegistro()
+                ),
+                ganador,
+                batalla.getNombrePerdedor(),
+                batalla.getTurnosTotales(),
+                batalla.getResumenCombate()
+            };
+
+            modeloTabla.addRow(fila);
+        }
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jPanel1 = new javax.swing.JPanel();
-        jXPanel1 = new org.jdesktop.swingx.JXPanel();
+        ScrollPaneFondoHistorialBatallas = new javax.swing.JScrollPane();
+        PanelFondoHistorialBatallas = new javax.swing.JPanel();
+        PanelPodio = new org.jdesktop.swingx.JXPanel();
         PanelFondoTituloHistorialBatallas = new org.jdesktop.swingx.JXPanel();
         lblHistorialDeBatallas = new org.jdesktop.swingx.JXLabel();
         PanelFiltros = new org.jdesktop.swingx.JXPanel();
         DatePickerFiltroFecha = new org.jdesktop.swingx.JXDatePicker();
         lblFiltrarPorFecha = new org.jdesktop.swingx.JXLabel();
-        jXPanel2 = new org.jdesktop.swingx.JXPanel();
+        PanelBitacora = new org.jdesktop.swingx.JXPanel();
+        lblBitacora = new org.jdesktop.swingx.JXLabel();
+        ScrollPaneTablaBitacora = new javax.swing.JScrollPane();
+        TableBitacora = new org.jdesktop.swingx.JXTable();
 
         setBackground(new java.awt.Color(7, 15, 34));
         setRequestFocusEnabled(false);
 
-        jScrollPane1.setBackground(new java.awt.Color(7, 15, 34));
-        jScrollPane1.setBorder(null);
-        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+        ScrollPaneFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
+        ScrollPaneFondoHistorialBatallas.setBorder(null);
+        ScrollPaneFondoHistorialBatallas.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        ScrollPaneFondoHistorialBatallas.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
-        jPanel1.setBackground(new java.awt.Color(7, 15, 34));
-        jPanel1.setPreferredSize(new java.awt.Dimension(1450, 1000));
+        PanelFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
+        PanelFondoHistorialBatallas.setPreferredSize(new java.awt.Dimension(1450, 1000));
 
-        jXPanel1.setBackground(new java.awt.Color(19, 27, 46));
+        PanelPodio.setBackground(new java.awt.Color(19, 27, 46));
 
-        javax.swing.GroupLayout jXPanel1Layout = new javax.swing.GroupLayout(jXPanel1);
-        jXPanel1.setLayout(jXPanel1Layout);
-        jXPanel1Layout.setHorizontalGroup(
-            jXPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout PanelPodioLayout = new javax.swing.GroupLayout(PanelPodio);
+        PanelPodio.setLayout(PanelPodioLayout);
+        PanelPodioLayout.setHorizontalGroup(
+            PanelPodioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 846, Short.MAX_VALUE)
         );
-        jXPanel1Layout.setVerticalGroup(
-            jXPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        PanelPodioLayout.setVerticalGroup(
+            PanelPodioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 260, Short.MAX_VALUE)
         );
 
@@ -104,71 +177,127 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                 .addContainerGap(12, Short.MAX_VALUE))
         );
 
-        jXPanel2.setBackground(new java.awt.Color(19, 27, 46));
+        PanelBitacora.setBackground(new java.awt.Color(19, 27, 46));
 
-        javax.swing.GroupLayout jXPanel2Layout = new javax.swing.GroupLayout(jXPanel2);
-        jXPanel2.setLayout(jXPanel2Layout);
-        jXPanel2Layout.setHorizontalGroup(
-            jXPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        jXPanel2Layout.setVerticalGroup(
-            jXPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 301, Short.MAX_VALUE)
-        );
+        lblBitacora.setForeground(new java.awt.Color(218, 226, 253));
+        lblBitacora.setText("Bitácora de Encuentros Recientes");
+        lblBitacora.setFont(new java.awt.Font("Sora", 1, 14)); // NOI18N
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(PanelFiltros, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(PanelFondoTituloHistorialBatallas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jXPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 592, Short.MAX_VALUE))
-                    .addComponent(jXPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        TableBitacora.setBackground(new java.awt.Color(28, 36, 55));
+        TableBitacora.setForeground(new java.awt.Color(93, 136, 151));
+        TableBitacora.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Fecha y Hora", "Ganador", "Perdedor", "Turnos", "Resumen "
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        TableBitacora.setToolTipText("");
+        TableBitacora.setColumnControlVisible(true);
+        TableBitacora.setRowHeight(65);
+        ScrollPaneTablaBitacora.setViewportView(TableBitacora);
+        if (TableBitacora.getColumnModel().getColumnCount() > 0) {
+            TableBitacora.getColumnModel().getColumn(0).setMinWidth(160);
+            TableBitacora.getColumnModel().getColumn(0).setPreferredWidth(190);
+            TableBitacora.getColumnModel().getColumn(0).setMaxWidth(220);
+            TableBitacora.getColumnModel().getColumn(1).setMinWidth(200);
+            TableBitacora.getColumnModel().getColumn(1).setPreferredWidth(260);
+            TableBitacora.getColumnModel().getColumn(1).setMaxWidth(350);
+            TableBitacora.getColumnModel().getColumn(2).setMinWidth(180);
+            TableBitacora.getColumnModel().getColumn(2).setPreferredWidth(180);
+            TableBitacora.getColumnModel().getColumn(2).setMaxWidth(250);
+            TableBitacora.getColumnModel().getColumn(3).setMinWidth(55);
+            TableBitacora.getColumnModel().getColumn(3).setPreferredWidth(55);
+            TableBitacora.getColumnModel().getColumn(3).setMaxWidth(65);
+            TableBitacora.getColumnModel().getColumn(4).setMinWidth(200);
+            TableBitacora.getColumnModel().getColumn(4).setPreferredWidth(400);
+            TableBitacora.getColumnModel().getColumn(4).setMaxWidth(600);
+        }
+
+        javax.swing.GroupLayout PanelBitacoraLayout = new javax.swing.GroupLayout(PanelBitacora);
+        PanelBitacora.setLayout(PanelBitacoraLayout);
+        PanelBitacoraLayout.setHorizontalGroup(
+            PanelBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBitacoraLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(lblBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(1173, Short.MAX_VALUE))
+            .addComponent(ScrollPaneTablaBitacora)
+        );
+        PanelBitacoraLayout.setVerticalGroup(
+            PanelBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBitacoraLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(lblBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ScrollPaneTablaBitacora)
                 .addContainerGap())
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+
+        javax.swing.GroupLayout PanelFondoHistorialBatallasLayout = new javax.swing.GroupLayout(PanelFondoHistorialBatallas);
+        PanelFondoHistorialBatallas.setLayout(PanelFondoHistorialBatallasLayout);
+        PanelFondoHistorialBatallasLayout.setHorizontalGroup(
+            PanelFondoHistorialBatallasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelFondoHistorialBatallasLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(PanelFondoHistorialBatallasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PanelFiltros, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(PanelFondoTituloHistorialBatallas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(PanelFondoHistorialBatallasLayout.createSequentialGroup()
+                        .addComponent(PanelPodio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(PanelBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        PanelFondoHistorialBatallasLayout.setVerticalGroup(
+            PanelFondoHistorialBatallasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelFondoHistorialBatallasLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addComponent(PanelFondoTituloHistorialBatallas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(PanelFiltros, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jXPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(PanelPodio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jXPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(228, Short.MAX_VALUE))
+                .addComponent(PanelBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jScrollPane1.setViewportView(jPanel1);
+        ScrollPaneFondoHistorialBatallas.setViewportView(PanelFondoHistorialBatallas);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1)
+            .addComponent(ScrollPaneFondoHistorialBatallas)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1)
+            .addComponent(ScrollPaneFondoHistorialBatallas)
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private org.jdesktop.swingx.JXDatePicker DatePickerFiltroFecha;
+    private org.jdesktop.swingx.JXPanel PanelBitacora;
     private org.jdesktop.swingx.JXPanel PanelFiltros;
+    private javax.swing.JPanel PanelFondoHistorialBatallas;
     private org.jdesktop.swingx.JXPanel PanelFondoTituloHistorialBatallas;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private org.jdesktop.swingx.JXPanel jXPanel1;
-    private org.jdesktop.swingx.JXPanel jXPanel2;
+    private org.jdesktop.swingx.JXPanel PanelPodio;
+    private javax.swing.JScrollPane ScrollPaneFondoHistorialBatallas;
+    private javax.swing.JScrollPane ScrollPaneTablaBitacora;
+    private org.jdesktop.swingx.JXTable TableBitacora;
+    private org.jdesktop.swingx.JXLabel lblBitacora;
     private org.jdesktop.swingx.JXLabel lblFiltrarPorFecha;
     private org.jdesktop.swingx.JXLabel lblHistorialDeBatallas;
     // End of variables declaration//GEN-END:variables
