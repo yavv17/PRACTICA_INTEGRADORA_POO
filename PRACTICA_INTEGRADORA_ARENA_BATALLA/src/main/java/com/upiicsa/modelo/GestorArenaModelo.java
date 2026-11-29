@@ -2,6 +2,7 @@ package com.upiicsa.modelo;
 import com.upiicsa.persistencia.BatallaHibernateDAO;
 import com.upiicsa.persistencia.PersonajeDAO;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -159,6 +160,10 @@ public class GestorArenaModelo {
         batallaHibernateDAO.registrarBatalla(batalla);
         
         batallas.add(batalla);
+    }
+    
+    public void cargarCombateFecha(LocalDate fecha) {
+        batallas = batallaHibernateDAO.obtenerHistorialFecha(fecha);
     }
     
 } 

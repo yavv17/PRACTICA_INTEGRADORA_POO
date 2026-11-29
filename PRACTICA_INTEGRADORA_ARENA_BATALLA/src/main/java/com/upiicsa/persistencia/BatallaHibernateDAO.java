@@ -6,6 +6,8 @@ import jakarta.persistence.Persistence;
 import java.util.List;
 import com.upiicsa.modelo.HistorialBatalla;
 import java.io.FileInputStream;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -79,6 +81,30 @@ public class BatallaHibernateDAO {
         try {
             // TODO: Escribir la consulta JPQL sobre la entidad HistorialBatalla ordenada por fechaRegistro DESC
             return em.createQuery("SELECT h FROM HistorialBatalla h ORDER BY h.fechaRegistro DESC", HistorialBatalla.class).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+    
+    public List<HistorialBatalla> obtenerHistorialFecha(LocalDate fecha) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            LocalDateTime inicio = fecha.atStartOfDay();
+            LocalDateTime fin = fecha.plusDays(1).atStartOfDay();
+
+            return em.createQuery(
+                    "SELECT b FROM HistorialBatalla b "
+                    + "WHERE b.fechaRegistro >= :inicio "
+                    + "AND b.fechaRegistro < :fin "
+                    + "ORDER BY b.fechaRegistro DESC",
+                    HistorialBatalla.class
+            )
+            .setParameter("inicio", inicio)
+            .setParameter("fin", fin)
+            .getResultList();
+
         } finally {
             em.close();
         }

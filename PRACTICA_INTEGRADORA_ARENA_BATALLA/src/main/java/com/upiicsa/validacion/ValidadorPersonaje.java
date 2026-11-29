@@ -2,6 +2,10 @@
 package com.upiicsa.validacion;
 
 import com.upiicsa.modelo.ClaseCombatiente;
+import java.text.ParseException;
+import java.text.ParsePosition;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.regex.Pattern;
 import javax.swing.JFrame;
 
@@ -317,4 +321,21 @@ public class ValidadorPersonaje {
                     atributo + " no tiene un formato válido o excede la longitud permitida.");
         }
     }
+    
+    public static boolean validarFormatoFecha(String fecha) {
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+        formato.setLenient(false);
+
+        try {
+            ParsePosition posicion = new ParsePosition(0);
+            Date resultado = formato.parse(fecha, posicion);
+
+            return resultado != null
+                    && posicion.getIndex() == fecha.length();
+
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    
 }

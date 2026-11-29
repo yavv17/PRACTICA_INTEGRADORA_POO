@@ -13,13 +13,18 @@ import javax.swing.event.ChangeListener;
 import com.upiicsa.modelo.ClaseCombatiente;
 import java.util.List;
 import java.awt.Color;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 import javax.swing.JLabel;
 import servicios.ImageKitServicio;
 
-public class ArenaControlador implements ActionListener, ChangeListener {
+public class ArenaControlador implements ActionListener, ChangeListener,PropertyChangeListener {
 
     private final GestorArenaModelo modelo;
     private final ArenaBatallaVista vista;
@@ -32,12 +37,19 @@ public class ArenaControlador implements ActionListener, ChangeListener {
     private HistorialBatalla batallaActual;
     private String combateCompleto = "";
     private String resumenCombate = "";
+    private Date ultimaFechaValida;
 
     public ArenaControlador(GestorArenaModelo modelo, ArenaBatallaVista vista) {
         this.modelo = modelo;
         this.vista = vista;
-        this.vista.setControlador(this, this);
+        this.vista.setControlador(this, this,this);
         cargarPersonajes();
+        cargarHistorialBatallas();
+    }
+    
+    @Override
+    public void propertyChange(PropertyChangeEvent evt) {
+        
     }
 
     @Override
@@ -523,7 +535,27 @@ public class ArenaControlador implements ActionListener, ChangeListener {
             );
         }
     }
+    
+    private void cargarHistorialBatallas() {
+        try {
+            modelo.cargarCombates();
 
+            List<HistorialBatalla> batallas = modelo.obtenerCombates();
+
+            vista.refrescarTablaHistorial(batallas);
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    vista,
+                    "Error al cargar el historial de batallas: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    
+    
     private String subirAvatar(String idPersonaje) {
 
         if (rutaAvatarActual == null || rutaAvatarActual.isBlank()) {
@@ -567,4 +599,39 @@ public class ArenaControlador implements ActionListener, ChangeListener {
                 + ". Perdedor: " + perdedor.getNombre()
                 + ". Duracion: " + turnosTotales + " turnos.";
     }
+    
+    private void procesarFechaHistorial() {
+        String textoFecha = vista.obtenerTextoFecha();
+
+        if (!ValidadorPersonaje.validarFormatoFecha(textoFecha)) {
+            JOptionPane.showMessageDialog(
+                    vista,
+                    "La fecha debe tener el formato dd/MM/yyyy y ser válida.",
+                    "Fecha incorrecta",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            vista.establecerFecha(ultimaFechaValida);
+            return;
+        }
+
+        Date fecha = vista.obtenerFecha();
+
+        if (fecha == null) {
+            vista.establecerFecha(ultimaFechaValida);
+            return;
+        }
+
+        ultimaFechaValida = fecha;
+
+        LocalDate fechaLocal = fecha.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate();
+
+        modelo.cargarCombateFecha(fechaLocal);
+
+        vista.refrescarTablaHistorial(modelo.obtenerCombates());
+    }
+
+
 }
