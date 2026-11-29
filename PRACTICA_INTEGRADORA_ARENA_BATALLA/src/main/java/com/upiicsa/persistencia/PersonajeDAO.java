@@ -7,8 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 import com.upiicsa.modelo.*;
 import java.util.Map;
+import utilidades.FabricaPersonajes;
 
 public class PersonajeDAO {
+    private FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
 
     public void insertar(PersonajeBase p) throws SQLException {
         String sql = "INSERT INTO personajes (id, nombre, tipo_clase, vida, vida_maxima, "
@@ -116,162 +118,39 @@ public class PersonajeDAO {
         }
     }
 
+
     private PersonajeBase reconstruirSubclase(ResultSet rs) throws SQLException {
+
         String tipo = rs.getString("tipo_clase");
-        // TODO: Implementar switch(tipo) para instanciar cualquiera de las 10 subclases
-        // (Orco, Ninfa, Polinene, Arquero, Bardo, Golem, Saiyan, Caballero, Barbaro, Stand)
-        // restaurando tanto atributos comunes como específicos y rutaImagen.
         String json = rs.getString("atributos_extra");
-        ObjectMapper mapper = new ObjectMapper();
+
+        Map<String, Object> atributos;
 
         try {
-            Map<String, Object> atributos = mapper.readValue(
-                json,
-                new TypeReference<Map<String, Object>>() {}
+            atributos = new ObjectMapper().readValue(
+                    json,
+                    new TypeReference<Map<String, Object>>() {}
             );
 
-            PersonajeBase personaje;
-            String id = rs.getString("id");
-            String nombre = rs.getString("nombre");
-            int vida = rs.getInt("vida");
-            int fuerza = rs.getInt("fuerza");
-            int poder = rs.getInt("poder");
-            int defensa = rs.getInt("defensa");
-            String arma = rs.getString("arma");
-            String ruta_imagen = rs.getString("ruta_imagen");
-            
-
-            switch (tipo) {
-
-                case "Arquero":
-                    Arquero arquero = new Arquero(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    arquero.setRango(numero(atributos, "rango"));
-                    arquero.setMunicion(texto(atributos, "municion"));
-                    personaje = arquero;
-                    break;
-
-                case "Barbaro":
-                    Barbaro barbaro = new Barbaro(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    barbaro.setEstamina(numero(atributos, "estamina"));
-                    barbaro.setResistencia(numero(atributos, "resistencia"));
-                    barbaro.setArmaAdicional(texto(atributos, "armaAdicional"));
-                    personaje = barbaro;
-                    break;
-
-                case "Bardo":
-                    Bardo bardo = new Bardo(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    bardo.setInspiracion(numero(atributos, "inspiracion"));
-                    personaje = bardo;
-                    break;
-
-                case "Caballero":
-                    Caballero caballero = new Caballero(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    caballero.setArmadura(numero(atributos, "armadura"));
-                    caballero.setResistencia(numero(atributos, "resistencia"));
-                    caballero.setEscudo(booleano(atributos, "escudo"));
-                    caballero.setCriaturaApoyo(texto(atributos, "criaturaApoyo"));
-                    personaje = caballero;
-                    break;
-
-                case "Golem":
-                    Golem golem = new Golem(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    golem.setResistencia(numero(atributos, "resistencia"));
-                    golem.setElemento(texto(atributos, "elemento"));
-                    personaje = golem;
-                    break;
-
-                case "Ninfa":
-                    Ninfa ninfa = new Ninfa(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    ninfa.setElemento(texto(atributos, "elemento"));
-                    ninfa.setNivelSeduccion(numero(atributos, "nivelSeduccion"));
-                    ninfa.setExperiencia(numero(atributos, "experiencia"));
-                    personaje = ninfa;
-                    break;
-
-                case "Orco":
-                    Orco orco = new Orco(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    orco.setColmillos(numero(atributos, "colmillos"));
-                    orco.setTamano(texto(atributos, "tamano"));
-                    orco.setColor(texto(atributos, "color"));
-                    orco.setAditamento(texto(atributos, "aditamento"));
-                    personaje = orco;
-                    break;
-
-                case "Polinene":
-                    Polinene polinene = new Polinene(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    polinene.setCantidadPolimonedas(
-                        numero(atributos, "cantidadPolimonedas")
-                    );
-                    polinene.setInteligencia(numero(atributos, "inteligencia"));
-                    polinene.setTamear(booleano(atributos, "tamear"));
-                    personaje = polinene;
-                    break;
-
-                case "Saiyan":
-                    Saiyan saiyan = new Saiyan(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    saiyan.setCola(booleano(atributos, "cola"));
-                    saiyan.setCelulasZ(numero(atributos, "celulasZ"));
-                    saiyan.setZenkai(numero(atributos, "zenkai"));
-                    saiyan.setKi(numero(atributos, "ki"));
-                    personaje = saiyan;
-                    break;
-
-                case "Stand":
-                    Stand stand = new Stand(
-                            id,nombre,vida,fuerza,poder,defensa,arma,ruta_imagen
-                    );
-                    stand.setRango(numero(atributos, "rango"));
-                    stand.setTipo(texto(atributos, "tipo"));
-                    stand.setFrase(texto(atributos, "frase"));
-                    stand.setUsuario(texto(atributos, "usuario"));
-                    personaje = stand;
-                    break;
-
-                default:
-                    throw new SQLException(
-                        "Tipo de personaje desconocido: " + tipo
-                    );
-            }
-
-            return personaje;
-
-        } catch (Exception ex) {
-
-            throw new SQLException(
-                "Error al reconstruir el personaje de tipo " + tipo,
-                ex
+        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+            throw new IllegalArgumentException(
+                    "Error al interpretar los atributos JSON del personaje: " + tipo,
+                    ex
             );
         }
+
+        return fabricaPersonajes.crear(
+                tipo,
+                rs.getString("id"),
+                rs.getString("nombre"),
+                rs.getInt("vida"),
+                rs.getInt("fuerza"),
+                rs.getInt("poder"),
+                rs.getInt("defensa"),
+                rs.getString("arma"),
+                rs.getString("ruta_imagen"),
+                atributos
+        );
     }
     
-    private int numero(Map<String, Object> atributos, String clave) {
-        return ((Number) atributos.get(clave)).intValue();
-    }
-
-    private String texto(Map<String, Object> atributos, String clave) {
-        Object valor = atributos.get(clave);
-        return valor == null ? null : valor.toString();
-    }
-
-    private boolean booleano(Map<String, Object> atributos, String clave) {
-        return Boolean.parseBoolean(atributos.get(clave).toString());
-    }
 }

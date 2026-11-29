@@ -1,61 +1,58 @@
 package com.upiicsa.vista;
 
-import javax.swing.*; 
-import javax.swing.filechooser.FileNameExtensionFilter; 
-import javax.swing.table.DefaultTableModel; 
-import java.awt.*; 
-import java.awt.event.ActionListener; 
-import java.awt.event.KeyAdapter; 
-import java.awt.event.KeyEvent; 
-import java.io.File; 
+import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.List; 
+import java.util.List;
 import com.upiicsa.modelo.ClaseCombatiente;
-import com.upiicsa.modelo.PersonajeBase; 
+import com.upiicsa.modelo.PersonajeBase;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URI;
 import javax.imageio.ImageIO;
 import javax.swing.event.ChangeListener;
-import com.toedter.calendar.JDateChooser;
 import com.upiicsa.modelo.HistorialBatalla;
-import java.beans.PropertyChangeListener;
 import java.util.Date;
 import utilidades.FechaUtilidades;
 
 public final class ArenaBatallaVista extends javax.swing.JFrame {
-    
-    public static final String RUTA_IMAGEN_VERSUS =  "src/main/resources/imagenes/Image_Versus.png";
-    public static final String RUTA_IMAGEN_PERSONAJE_MUERTO =  "src/main/resources/imagenes/Image_Avatar_Muerto.png";
-    private DefaultTableModel modeloTabla; 
-    private List<JLabel> labelsExtra = new ArrayList<>();
-    private List<JTextField> camposExtra = new ArrayList<>();
-    private FechaUtilidades fechaUtilidades = new FechaUtilidades();
-    private PanelForjaDePersonajes panelForjaDePersonajes;
-    private PanelCargaDeCombatientes panelCargaDeCombatientes;
-    private PanelHistorialBatallas panelHistorialBatallasNuevo;
-    
- 
-    public String abrirSelectorImagen() { 
-        JFileChooser chooser = new JFileChooser(); 
-        chooser.setFileFilter(new FileNameExtensionFilter("Imágenes (PNG, JPG)", "png", "jpg", 
-"jpeg")); 
-        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) { 
-            File archivo = chooser.getSelectedFile(); 
-            mostrarAvatarEnLabel(lblImageAvatarCombatiente, archivo.getAbsolutePath()); 
-            return archivo.getAbsolutePath(); 
-        } 
-        return null; 
-    } 
- 
-    public void mostrarAvatarEnLabel(JLabel destino, String rutaImagen) { 
-        ImageIcon icono = new ImageIcon(rutaImagen); 
-        Image escalada = icono.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH); 
+
+    public static final String RUTA_IMAGEN_VERSUS = "src/main/resources/imagenes/Image_Versus.png";
+    public static final String RUTA_IMAGEN_PERSONAJE_MUERTO = "src/main/resources/imagenes/Image_Avatar_Muerto.png";
+    private final DefaultTableModel modeloTabla;
+    private final List<JLabel> labelsExtra = new ArrayList<>();
+    private final List<JTextField> camposExtra = new ArrayList<>();
+    private final FechaUtilidades fechaUtilidades = new FechaUtilidades();
+    private final PanelForjaDePersonajes panelForjaDePersonajes;
+    private final PanelCargaDeCombatientes panelCargaDeCombatientes;
+    private final PanelHistorialBatallas panelHistorialBatallasNuevo;
+
+    public String abrirSelectorImagen() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("Imágenes (PNG, JPG)", "png", "jpg",
+                "jpeg"));
+        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            File archivo = chooser.getSelectedFile();
+            mostrarAvatarEnLabel(lblImageAvatarCombatiente, archivo.getAbsolutePath());
+            return archivo.getAbsolutePath();
+        }
+        return null;
+    }
+
+    public void mostrarAvatarEnLabel(JLabel destino, String rutaImagen) {
+        ImageIcon icono = new ImageIcon(rutaImagen);
+        Image escalada = icono.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
         destino.setText("");
-        destino.setIcon(new ImageIcon(escalada)); 
-    } 
-    
-        public static void cargarImagen(String url, JLabel etiqueta)
+        destino.setIcon(new ImageIcon(escalada));
+    }
+
+    public static void cargarImagen(String url, JLabel etiqueta)
             throws IOException {
 
         BufferedImage imagen = ImageIO.read(URI.create(url).toURL());
@@ -71,26 +68,26 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
 
         etiqueta.setIcon(new ImageIcon(imagenEscalada));
     }
- 
+
     // Validación preventiva en Vista (Tema 4.2.2) 
-    public void restringirSoloNumeros(JTextField campo) { 
-        campo.addKeyListener(new KeyAdapter() { 
-            @Override 
-            public void keyTyped(KeyEvent e) { 
-                if (!Character.isDigit(e.getKeyChar())) { 
-                    e.consume(); 
-                } 
-            } 
-        }); 
+    public void restringirSoloNumeros(JTextField campo) {
+        campo.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+                if (!Character.isDigit(e.getKeyChar())) {
+                    e.consume();
+                }
+            }
+        });
     }
- 
+
     // Despliegue de resultados por Modelo (Tema 4.3) 
-    public void refrescarTabla(List<PersonajeBase> lista) { 
-        modeloTabla.setRowCount(0); 
-        for (PersonajeBase p : lista) { 
+    public void refrescarTabla(List<PersonajeBase> lista) {
+        modeloTabla.setRowCount(0);
+        for (PersonajeBase p : lista) {
             // TODO: Construir el arreglo Object[] fila usando los getters polimórficos de 'p' 
             // y agregarlo con modeloTabla.addRow(fila); 
-            
+
             Object[] fila = {
                 p.getId(),
                 p.getNombre(),
@@ -100,19 +97,19 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
                 p.getDefensa(),
                 p.getHabilidadEspecial()
             };
-            
+
             modeloTabla.addRow(fila);
-        } 
-        
+        }
+
         System.out.println("Personajes recibidos: " + lista.size());
         System.out.println("Filas de la tabla: " + modeloTabla.getRowCount());
-        
-    } 
-    
+
+    }
+
     public void refrescarTablaHistorial(List<HistorialBatalla> batallas) {
 
-        DefaultTableModel modeloTablaHistorial =
-                (DefaultTableModel) TableHistorialBatallas.getModel();
+        DefaultTableModel modeloTablaHistorial
+                = (DefaultTableModel) TableHistorialBatallas.getModel();
 
         modeloTablaHistorial.setRowCount(0);
 
@@ -129,8 +126,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             modeloTablaHistorial.addRow(fila);
         }
     }
- 
-    public void setControlador(ActionListener actionListener,ChangeListener changeListener,PropertyChangeListener propertyChangeListener) { 
+
+    public void setControlador(ActionListener actionListener, ChangeListener changeListener) {
         // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
         BtnGuardar.addActionListener(actionListener);
         BtnActualizar.addActionListener(actionListener);
@@ -145,9 +142,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         TabbedPaneArena.addChangeListener(changeListener);
         ComboCombatiente1.addActionListener(actionListener);
         ComboCombatiente2.addActionListener(actionListener);
-        calendarioHistorial.addPropertyChangeListener("date", propertyChangeListener);
-    } 
-    
+    }
+
     public ArenaBatallaVista() {
         initComponents();
         configurarEstiloTabbedPane();
@@ -156,7 +152,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         llenarComboClases();
         actualizarElementosClase();
         modeloTabla = (DefaultTableModel) TableRegistroCombatientes.getModel();
-        mostrarAvatarEnLabel(lblImageVersus,RUTA_IMAGEN_VERSUS);
+        mostrarAvatarEnLabel(lblImageVersus, RUTA_IMAGEN_VERSUS);
         restringirSoloNumeros(TxtVida);
         restringirSoloNumeros(TxtFuerza);
         restringirSoloNumeros(TxtPoder);
@@ -166,20 +162,20 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         panelCargaDeCombatientes = new PanelCargaDeCombatientes();
         TabbedPaneArena.addTab("5.- Nuevo Carga de Combatientes", panelCargaDeCombatientes);
         panelHistorialBatallasNuevo = new PanelHistorialBatallas();
-        TabbedPaneArena.addTab("6.- Nuevo Historial Batallas",panelHistorialBatallasNuevo);
+        TabbedPaneArena.addTab("6.- Nuevo Historial Batallas", panelHistorialBatallasNuevo);
         TabbedPaneArena.revalidate();
         TabbedPaneArena.repaint();
         pack();
         setLocationRelativeTo(null);
     }
-    
+
     public void llenarComboCombatiente(
             JComboBox<PersonajeBase> comboCombatientes,
             List<PersonajeBase> combatientes,
             PersonajeBase personajeExcluir) {
 
-        PersonajeBase personajeAnterior =
-                (PersonajeBase) comboCombatientes.getSelectedItem();
+        PersonajeBase personajeAnterior
+                = (PersonajeBase) comboCombatientes.getSelectedItem();
 
         comboCombatientes.removeAllItems();
 
@@ -192,8 +188,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             }
         }
 
-        if (personajeAnterior != null &&
-            personajeAnterior != personajeExcluir) {
+        if (personajeAnterior != null
+                && personajeAnterior != personajeExcluir) {
             for (int i = 0; i < comboCombatientes.getItemCount(); i++) {
                 if (comboCombatientes.getItemAt(i) == personajeAnterior) {
                     comboCombatientes.setSelectedIndex(i);
@@ -204,29 +200,28 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
 
         comboCombatientes.setEnabled(comboCombatientes.getItemCount() > 0);
     }
-    
+
     public void initLlenarCombosCombatientes(List<PersonajeBase> combatientes) {
         PersonajeBase combatiente1;
         PersonajeBase combatiente2;
-        
-        if(!combatientes.isEmpty()){
+
+        if (!combatientes.isEmpty()) {
             combatiente1 = combatientes.get(0);
-        }else{
+        } else {
             combatiente1 = null;
         }
-        
-        if(combatientes.size() > 1){
+
+        if (combatientes.size() > 1) {
             combatiente2 = combatientes.get(1);
-        }else{
+        } else {
             combatiente2 = null;
         }
 
         llenarComboCombatiente(ComboCombatiente1, combatientes, combatiente2);
         llenarComboCombatiente(ComboCombatiente2, combatientes, combatiente1);
     }
-    
-    
-    public void llenarListasExtra(){
+
+    public void llenarListasExtra() {
         labelsExtra.add(lblRegistroHabilidadExtra1);
         labelsExtra.add(lblRegistroHabilidadExtra2);
         labelsExtra.add(lblRegistroHabilidadExtra3);
@@ -237,80 +232,79 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         camposExtra.add(TxtHabilidadExtra3);
         camposExtra.add(TxtHabilidadExtra4);
     }
-    
-    public void llenarComboClases(){
+
+    public void llenarComboClases() {
         ComboClaseSelecionada.removeAllItems();
         for (ClaseCombatiente clase : ClaseCombatiente.values()) {
-             ComboClaseSelecionada.addItem(clase.getNombre());
+            ComboClaseSelecionada.addItem(clase.getNombre());
         }
     }
-    
+
     public void actualizarDatosCombate(
             PersonajeBase combatiente1,
             PersonajeBase combatiente2) throws IOException {
-        
+
         BtnRegistrarBatallaBD.setEnabled(false);
-        
 
         actualizarAvatar(
-            lblImageCombatiente1,
-            combatiente1.getRutaImagen()
+                lblImageCombatiente1,
+                combatiente1.getRutaImagen()
         );
 
         actualizarAvatar(
-            lblImageCombatiente2,
-            combatiente2.getRutaImagen()
+                lblImageCombatiente2,
+                combatiente2.getRutaImagen()
         );
 
         lblVidaCombatiente1.setText(
-            "HP: " + combatiente1.getVida() + "/" +
-            combatiente1.getVidaMaxima()
+                "HP: " + combatiente1.getVida() + "/"
+                + combatiente1.getVidaMaxima()
         );
 
         configurarBarraVida(
-            ProgressBarVidaCombatiente1,
-            combatiente1.getVidaMaxima()
+                ProgressBarVidaCombatiente1,
+                combatiente1.getVidaMaxima()
         );
 
         lblAtributosPersonajeBaseCombatiente1.setText(
-            combatiente1.getEstadisticasBase()
+                combatiente1.getEstadisticasBase()
         );
 
         lblAtributosClaseCombatiente1.setText(
-            combatiente1.getEstadisticasClase()
+                combatiente1.getEstadisticasClase()
         );
 
         BtnHabilidadCombatiente1.setText(
-            combatiente1.getHabilidadEspecial()
+                combatiente1.getHabilidadEspecial()
         );
 
         lblVidaCombatiente2.setText(
-            "HP: " + combatiente2.getVida() + "/" +
-            combatiente2.getVidaMaxima()
+                "HP: " + combatiente2.getVida() + "/"
+                + combatiente2.getVidaMaxima()
         );
 
         configurarBarraVida(
-            ProgressBarVidaCombatiente2,
-            combatiente2.getVidaMaxima()
+                ProgressBarVidaCombatiente2,
+                combatiente2.getVidaMaxima()
         );
 
         lblAtributosPersonajeBaseCombatiente2.setText(
-            combatiente2.getEstadisticasBase()
+                combatiente2.getEstadisticasBase()
         );
 
         lblAtributosClaseCombatiente2.setText(
-            combatiente2.getEstadisticasClase()
+                combatiente2.getEstadisticasClase()
         );
 
         BtnHabilidadCombatiente2.setText(
-            combatiente2.getHabilidadEspecial()
+                combatiente2.getHabilidadEspecial()
         );
 
         limpiarBitacora();
     }
-    
+
     private void actualizarAvatar(JLabel etiqueta, String ruta)
-        throws IOException {
+            throws IOException {
 
         if (ruta == null || ruta.isBlank()) {
             etiqueta.setIcon(null);
@@ -325,14 +319,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             mostrarAvatarEnLabel(etiqueta, ruta);
         }
     }
-    
-    public void configurarBarraVida(JProgressBar barraVida,int vidaMax){
+
+    public void configurarBarraVida(JProgressBar barraVida, int vidaMax) {
         barraVida.setForeground(Color.GREEN);
         barraVida.setMinimum(0);
         barraVida.setMaximum(vidaMax);
         barraVida.setValue(vidaMax);
     }
-    
+
     public void actualizarElementosClase() {
         if (ComboClaseSelecionada.getSelectedItem() == null) {
             return;
@@ -341,14 +335,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         String claseSeleccionada = ComboClaseSelecionada.getSelectedItem().toString();
         int nHabExtra;
         int nMaxExtra = 4;
-        
-        for(int i = 0; i < nMaxExtra; i++){
+
+        for (int i = 0; i < nMaxExtra; i++) {
             camposExtra.get(i).setText("");
         }
         CheckBoxHabilidadBooleana.setSelected(false);
-        
+
         ClaseCombatiente clase = ClaseCombatiente.valueOf(
-            claseSeleccionada.toUpperCase()
+                claseSeleccionada.toUpperCase()
         );
 
         String[] atributos = clase.getAtributos();
@@ -358,8 +352,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         for (int i = 0; i < nHabExtra; i++) {
 
             labelsExtra.get(i).setText(
-                ClaseCombatiente.valueOf(claseSeleccionada.toUpperCase())
-                    .getAtributos()[i]
+                    ClaseCombatiente.valueOf(claseSeleccionada.toUpperCase())
+                            .getAtributos()[i]
             );
 
             labelsExtra.get(i).setVisible(true);
@@ -370,22 +364,22 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             labelsExtra.get(i).setVisible(false);
             camposExtra.get(i).setVisible(false);
         }
-        
-        if(clase.tieneAtributoBooleano()){
+
+        if (clase.tieneAtributoBooleano()) {
             CheckBoxHabilidadBooleana.setVisible(true);
-            String [] atributosBooleanos = clase.getAtributosBooleanos();
+            String[] atributosBooleanos = clase.getAtributosBooleanos();
             CheckBoxHabilidadBooleana.setText(atributosBooleanos[0]);
-        }else{
+        } else {
             CheckBoxHabilidadBooleana.setVisible(false);
         }
-        
+
         mostrarAvatarEnLabel(lblImageAvatarCombatiente, clase.getRutaImagenAvatarDefault());
 
         revalidate();
         repaint();
     }
-    
-    public void limpiarRegistro(){
+
+    public void limpiarRegistro() {
         TxtId.setText("");
         TxtNombre.setText("");
         TxtVida.setText("");
@@ -397,9 +391,9 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         CheckBoxHabilidadBooleana.setSelected(false);
         actualizarElementosClase();
     }
-    
+
     public void actualizarEstadisticasCombate(
-        PersonajeBase combatiente1, PersonajeBase combatiente2) {
+            PersonajeBase combatiente1, PersonajeBase combatiente2) {
 
         lblAtributosPersonajeBaseCombatiente1.setText(
                 combatiente1.getEstadisticasBase());
@@ -426,9 +420,9 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
                 ProgressBarVidaCombatiente2,
                 combatiente2.getVida(),
                 combatiente2.getVidaMaxima());
-        
+
     }
-    
+
     public void actualizarVidaCombatiente(
             JLabel lblVida,
             JLabel lblImageAvatar,
@@ -436,13 +430,12 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             int vida,
             int vidaMax) {
 
-
         lblVida.setText("HP: " + vida + " / " + vidaMax);
 
         barraVida.setMinimum(0);
         barraVida.setMaximum(vidaMax);
         barraVida.setValue(vida);
-        
+
         double porcentaje = (double) vida / vidaMax * 100;
 
         if (vida == 0) {
@@ -457,7 +450,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             barraVida.setForeground(Color.RED);
         }
     }
-    
+
     public void bloquearBtnsCombatientes() {
         getBtnAtacarCombatiente1().setEnabled(false);
         getBtnHabilidadCombatiente1().setEnabled(false);
@@ -465,18 +458,221 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         getBtnAtacarCombatiente2().setEnabled(false);
         getBtnHabilidadCombatiente2().setEnabled(false);
     }
-    
 
-        public JButton getBtnSubirAvatar() {
+    public JButton getBtnSubirAvatar() {
         return BtnSubirAvatar;
     }
-        
+
     public void actualizarBitacora(String mensaje) {
-        TextAreaBitacora.append(mensaje );
+        TextAreaBitacora.append(mensaje);
     }
-    
+
     public void limpiarBitacora() {
         TextAreaBitacora.setText("");
+    }
+
+    public String obtenerIdCapturado() {
+        return TxtId.getText();
+    }
+
+    public String obtenerClaseSeleccionada() {
+        return (String) getComboClaseSelecionada().getSelectedItem();
+    }
+
+    public String obtenerNombreCapturado() {
+        return TxtNombre.getText();
+    }
+
+    public int obtenerVidaCapturada() {
+        return Integer.parseInt(TxtVida.getText());
+    }
+
+    public int obtenerFuerzaCapturada() {
+        return Integer.parseInt(TxtFuerza.getText());
+    }
+
+    public int obtenerPoderCapturado() {
+        return Integer.parseInt(TxtPoder.getText());
+    }
+
+    public int obtenerDefensaCapturada() {
+        return Integer.parseInt(TxtDefensa.getText());
+    }
+
+    public String obtenerArmaCapturada() {
+        return TxtArma.getText();
+    }
+
+    public String[] obtenerHabilidadesExtra() {
+
+        String[] habilidades = {
+            "Vacio", "Vacio", "Vacio", "Vacio"
+        };
+
+        if (TxtHabilidadExtra1.isVisible()) {
+            habilidades[0] = TxtHabilidadExtra1.getText();
+        }
+
+        if (TxtHabilidadExtra2.isVisible()) {
+            habilidades[1] = TxtHabilidadExtra2.getText();
+        }
+
+        if (TxtHabilidadExtra3.isVisible()) {
+            habilidades[2] = TxtHabilidadExtra3.getText();
+        }
+
+        if (TxtHabilidadExtra4.isVisible()) {
+            habilidades[3] = TxtHabilidadExtra4.getText();
+        }
+
+        return habilidades;
+    }
+
+    public boolean obtenerHabilidadBooleana() {
+        return getCheckBoxHabilidadBooleana().isSelected();
+    }
+
+    public void mostrarMensaje(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje);
+    }
+
+    public void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    public void mostrarAdvertencia(String mensaje) {
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Validación",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
+
+    public void actualizarBotonesCombate(
+            boolean combateEnCurso,
+            boolean turnoCombatiente1) {
+
+        BtnAtacarCombatiente1.setEnabled(
+                combateEnCurso && turnoCombatiente1
+        );
+
+        BtnHabilidadCombatiente1.setEnabled(
+                combateEnCurso && turnoCombatiente1
+        );
+
+        BtnAtacarCombatiente2.setEnabled(
+                combateEnCurso && !turnoCombatiente1
+        );
+
+        BtnHabilidadCombatiente2.setEnabled(
+                combateEnCurso && !turnoCombatiente1
+        );
+    }
+
+    public void actualizarIndicadoresTurno(
+            boolean combateEnCurso,
+            boolean turnoCombatiente1) {
+
+        if (!combateEnCurso) {
+
+            lblCombatienteTurno1.setText("Combate finalizado");
+            lblCombatienteTurno2.setText("Combate finalizado");
+
+            lblCombatienteTurno1.setForeground(Color.BLACK);
+            lblCombatienteTurno2.setForeground(Color.BLACK);
+
+            return;
+        }
+
+        if (turnoCombatiente1) {
+
+            lblCombatienteTurno1.setText("Selecciona ataque");
+            lblCombatienteTurno1.setForeground(Color.GREEN);
+
+            lblCombatienteTurno2.setText("Esperando ataque");
+            lblCombatienteTurno2.setForeground(Color.BLACK);
+
+        } else {
+
+            lblCombatienteTurno1.setText("Esperando ataque");
+            lblCombatienteTurno1.setForeground(Color.BLACK);
+
+            lblCombatienteTurno2.setText("Selecciona ataque");
+            lblCombatienteTurno2.setForeground(Color.GREEN);
+        }
+    }
+
+    public void habilitarRegistroBatalla(boolean habilitar) {
+        getBtnRegistrarBatallaBD().setEnabled(habilitar);
+    }
+
+    public void mostrarResultadoCombate(String mensaje) {
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Combate finalizado",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+    
+    public PersonajeBase[] obtenerCombatientesSeleccionados() {
+
+        PersonajeBase combatiente1 =
+                (PersonajeBase) getComboCombatiente1().getSelectedItem();
+
+        PersonajeBase combatiente2 =
+                (PersonajeBase) getComboCombatiente2().getSelectedItem();
+
+        return new PersonajeBase[]{
+            combatiente1,
+            combatiente2
+        };
+    }
+    
+    public boolean esPestanaCombateSeleccionada() {
+        return getTabbedPaneArena().getSelectedIndex() == 1;
+    }
+
+    public void mostrarPestanaRegistro() {
+        getTabbedPaneArena().setSelectedIndex(0);
+    }
+    
+    public boolean esComboCombatiente1(Object fuente) {
+        return fuente == getComboCombatiente1();
+    }
+
+    public PersonajeBase obtenerCombatienteSeleccionado(Object fuente) {
+        if (esComboCombatiente1(fuente)) {
+            return (PersonajeBase) getComboCombatiente1().getSelectedItem();
+        }
+
+        return (PersonajeBase) getComboCombatiente2().getSelectedItem();
+    }
+
+    public void actualizarComboOpuesto(
+            Object fuente,
+            List<PersonajeBase> personajes,
+            PersonajeBase seleccionado) {
+
+        if (esComboCombatiente1(fuente)) {
+            llenarComboCombatiente(
+                    getComboCombatiente2(),
+                    personajes,
+                    seleccionado
+            );
+        } else {
+            llenarComboCombatiente(
+                    getComboCombatiente1(),
+                    personajes,
+                    seleccionado
+            );
+        }
     }
 
     public JButton getBtnGuardar() {
@@ -619,16 +815,12 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         return panelHistorialBatallasNuevo;
     }
 
-    
-    
-    
-    
     public String obtenerTextoFecha() {
         return ((JTextField) calendarioHistorial
                 .getDateEditor()
                 .getUiComponent()).getText();
     }
-    
+
     public void establecerFecha(Date fecha) {
         calendarioHistorial.setDate(fecha);
     }
@@ -636,8 +828,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     public Date obtenerFecha() {
         return calendarioHistorial.getDate();
     }
-    
-    
+
     public JComboBox<PersonajeBase> getComboCombatiente1() {
         return ComboCombatiente1;
     }
@@ -649,10 +840,6 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     public PanelHistorialBatallas getPanelHistorialBatallaNuevo() {
         return panelHistorialBatallasNuevo;
     }
-
-    
-    
-    
 
     private void configurarEstiloTabbedPane() {
         Color fondoSeleccionado = new Color(6, 182, 212);
@@ -675,7 +862,6 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         UIManager.put("TabbedPane.background", fondoNormal);
     }
 
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -1550,7 +1736,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    
+
     private void ComboCombatiente2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ComboCombatiente2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_ComboCombatiente2ActionPerformed
@@ -1701,6 +1887,5 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private javax.swing.JLabel lblVidaCombatiente1;
     private javax.swing.JLabel lblVidaCombatiente2;
     // End of variables declaration//GEN-END:variables
-
 
 }

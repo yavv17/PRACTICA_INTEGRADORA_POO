@@ -3,32 +3,25 @@ package com.upiicsa.controlador;
 import com.upiicsa.excepciones.ArenaException;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.JOptionPane;
 import com.upiicsa.modelo.*;
 import com.upiicsa.validacion.ValidadorPersonaje;
 import com.upiicsa.vista.ArenaBatallaVista;
-import javax.swing.JComboBox;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import com.upiicsa.modelo.ClaseCombatiente;
 import java.util.List;
-import java.awt.Color;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
-import javax.swing.JLabel;
+import java.util.HashMap;
+import java.util.Map;
 import servicios.ImageKitServicio;
+import utilidades.FabricaPersonajes;
 
-public class ArenaControlador implements ActionListener, ChangeListener,PropertyChangeListener {
+public class ArenaControlador implements ActionListener, ChangeListener{
 
     private final GestorArenaModelo modelo;
     private final ArenaBatallaVista vista;
-    private PanelHistorialBatallasControlador historialControlador;
+    private final PanelHistorialBatallasControlador historialControlador;
     private final ImageKitServicio imageKit = new ImageKitServicio();
     private String rutaAvatarActual = "";
     private boolean actualizandoCombos = false;
@@ -36,50 +29,37 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
     private boolean combateEnCurso = false;
     private int nTurno = 0;
     private HistorialBatalla batallaActual;
-    private String combateCompleto = "";
     private String resumenCombate = "";
-    private Date ultimaFechaValida;
+    private final FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
 
     public ArenaControlador(GestorArenaModelo modelo, ArenaBatallaVista vista) {
         this.modelo = modelo;
         this.vista = vista;
-        this.vista.setControlador(this, this,this);
+        this.vista.setControlador(this, this);
         cargarPersonajes();
         historialControlador = new PanelHistorialBatallasControlador(
                 modelo,
                 vista.getPanelHistorialBatallas()
         );
     }
-    
-    @Override
-    public void propertyChange(PropertyChangeEvent evt) {
-        
-    }
 
     @Override
     public void stateChanged(ChangeEvent e) {
         Object fuente = e.getSource();
         if (fuente == vista.getTabbedPaneArena()) {
-            int pestania = vista.getTabbedPaneArena().getSelectedIndex();
             try {
-                if (pestania == 1) {
+                if (vista.esPestanaCombateSeleccionada()) {
                     List<PersonajeBase> personajesActuales = modelo.obtenerTodos();
-                    ArenaException.validarNumeroPersonajes(modelo.obtenerTodos().size());
+                    ArenaException.validarNumeroPersonajes(personajesActuales.size());
                     vista.initLlenarCombosCombatientes(personajesActuales);
                     prepararCombate();
                 }
             } catch (ArenaException ex) {
-                JOptionPane.showMessageDialog(vista,
-                        ex.getMessage(),
-                        "Validación",
-                        JOptionPane.WARNING_MESSAGE);
-                vista.getTabbedPaneArena().setSelectedIndex(0);
+                    vista.mostrarAdvertencia(ex.getMessage());
+                    vista.mostrarPestanaRegistro();
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(vista,
-                        ex.getMessage(),
-                        "Validación",
-                        JOptionPane.WARNING_MESSAGE);
-                vista.getTabbedPaneArena().setSelectedIndex(0);
+                vista.mostrarAdvertencia(ex.getMessage());
+                vista.mostrarPestanaRegistro();
             }
         }
     }
@@ -98,33 +78,23 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
                     this.rutaAvatarActual = "";
                 }
             } else if (fuente == vista.getBtnGuardar() || fuente == vista.getBtnActualizar()) {
-                String clase = (String) vista.getComboClaseSelecionada().getSelectedItem();
+                String clase = vista.obtenerClaseSeleccionada();
                 id = asignarID();
-                String nombre = vista.getTxtNombre().getText();
-                int vida = Integer.parseInt(vista.getTxtVida().getText());
+                String nombre = vista.obtenerNombreCapturado();
+                int vida = vista.obtenerVidaCapturada();
                 // TODO: Extraer fuerza, poder, defensa, arma y atributos específicos de la subclase 
-                int fuerza = Integer.parseInt(vista.getTxtFuerza().getText());
-                int poder = Integer.parseInt(vista.getTxtPoder().getText());
-                int defensa = Integer.parseInt(vista.getTxtDefensa().getText());
-                String arma = vista.getTxtArma().getText();
+                int fuerza = vista.obtenerFuerzaCapturada();
+                int poder = vista.obtenerPoderCapturado();
+                int defensa = vista.obtenerDefensaCapturada();
+                String arma = vista.obtenerArmaCapturada();
                 String ruta = this.rutaAvatarActual;
+                
+                String[] habilidades = vista.obtenerHabilidadesExtra();
 
-                String habilidadExtra1 = "Vacio";
-                String habilidadExtra2 = "Vacio";
-                String habilidadExtra3 = "Vacio";
-                String habilidadExtra4 = "Vacio";
-                if (vista.getTxtHabilidadExtra1().isVisible()) {
-                    habilidadExtra1 = vista.getTxtHabilidadExtra1().getText();
-                }
-                if (vista.getTxtHabilidadExtra2().isVisible()) {
-                    habilidadExtra2 = vista.getTxtHabilidadExtra2().getText();
-                }
-                if (vista.getTxtHabilidadExtra3().isVisible()) {
-                    habilidadExtra3 = vista.getTxtHabilidadExtra3().getText();
-                }
-                if (vista.getTxtHabilidadExtra4().isVisible()) {
-                    habilidadExtra4 = vista.getTxtHabilidadExtra4().getText();
-                }
+                String habilidadExtra1 = habilidades[0];
+                String habilidadExtra2 = habilidades[1];
+                String habilidadExtra3 = habilidades[2];
+                String habilidadExtra4 = habilidades[3];
 
                 if (null == ruta || ruta.isBlank()) {
                     ClaseCombatiente claseCombatiente = ClaseCombatiente.valueOf(
@@ -137,7 +107,7 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
                     if (!ValidadorPersonaje.esNombreValido(nombre)) {
                         throw new IllegalArgumentException("Nombre inválido.");
                     }
-                    ValidadorPersonaje.validarEstadisticas(vista, clase, vida,
+                    ValidadorPersonaje.validarEstadisticas(clase, vida,
                             fuerza, poder, defensa, arma,
                             habilidadExtra1, habilidadExtra2,
                             habilidadExtra3, habilidadExtra4);
@@ -158,7 +128,7 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
                     mensajeExito = "Combatiente actualizado exitosamente.";
                 }
-                JOptionPane.showMessageDialog(vista, mensajeExito);
+                vista.mostrarMensaje(mensajeExito);
                 vista.refrescarTabla(modelo.obtenerTodos());
                 vista.limpiarRegistro();
                 rutaAvatarActual = "";
@@ -168,15 +138,14 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
                 boolean eliminado = modelo.eliminar(id);
                 if (eliminado) {
-                    JOptionPane.showMessageDialog(vista, mensajeExito);
+                    vista.mostrarMensaje(mensajeExito);
                     vista.refrescarTabla(modelo.obtenerTodos());
                     vista.limpiarRegistro();
 
                 } else {
-                    JOptionPane.showMessageDialog(vista,
-                            "Error: El ID " + id + " no se encuentra dentro de la lista.",
-                            "Error",
-                            JOptionPane.ERROR_MESSAGE);
+                    vista.mostrarError(
+                            "Error: El ID " + id + " no se encuentra dentro de la lista."
+                    );
                 }
             } else if (fuente == vista.getBtnAtacarCombatiente1()) {
                 ejecutarAccionCombate(true, true);
@@ -188,67 +157,54 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
                 ejecutarAccionCombate(false, false);
             } else if (fuente == vista.getBtnReiniciarCombate()) {
                 prepararCombate();
-                vista.getBtnRegistrarBatallaBD().setEnabled(false);
+                vista.habilitarRegistroBatalla(false);
             } else if (fuente == vista.getBtnRegistrarBatallaBD()) {
                 modelo.agregarCombate(batallaActual);
+                mensajeExito = "La batalla se guardo correctamente";
+                vista.habilitarRegistroBatalla(false);
+                vista.mostrarMensaje(mensajeExito);
             } else if (fuente == vista.getComboCombatiente1()
                     || fuente == vista.getComboCombatiente2()) {
-
+                    
                 if (actualizandoCombos) {
-                    return;
-                }
+                        return;
+                    }
 
-                actualizandoCombos = true;
+                    actualizandoCombos = true;
 
-                JComboBox<PersonajeBase> comboSeleccionado;
-                JComboBox<PersonajeBase> comboOtro;
+                    try {
+                        PersonajeBase seleccionado =
+                                vista.obtenerCombatienteSeleccionado(fuente);
 
-                if (fuente == vista.getComboCombatiente1()) {
-                    comboSeleccionado = vista.getComboCombatiente1();
-                    comboOtro = vista.getComboCombatiente2();
-                } else {
-                    comboSeleccionado = vista.getComboCombatiente2();
-                    comboOtro = vista.getComboCombatiente1();
-                }
+                        vista.actualizarComboOpuesto(
+                                fuente,
+                                modelo.obtenerTodos(),
+                                seleccionado
+                        );
 
-                PersonajeBase seleccionado
-                        = (PersonajeBase) comboSeleccionado.getSelectedItem();
+                        prepararCombate();
 
-                vista.llenarComboCombatiente(comboOtro,
-                        modelo.obtenerTodos(),
-                        seleccionado);
-
-                actualizandoCombos = false;
-
-                prepararCombate();
+                    } finally {
+                        actualizandoCombos = false;
+                    }
             }
             // TODO: Implementar eventos para Actualizar, Eliminar, Atacar y Ejecutar Habilidad Especial 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(vista,
-                    "Error numérico: Verifica que los campos no estén vacíos.",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
+            vista.mostrarError(
+                    "Error numérico: Verifica que los campos no estén vacíos."
+            );
         } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(vista,
-                    ex.getMessage(),
-                    "Validación",
-                    JOptionPane.WARNING_MESSAGE);
+                vista.mostrarAdvertencia(ex.getMessage());
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(vista,
-                    ex.getMessage(),
-                    "Validación",
-                    JOptionPane.WARNING_MESSAGE);
+                vista.mostrarAdvertencia(ex.getMessage());
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(vista,
-                    ex.getMessage(),
-                    "Validación",
-                    JOptionPane.WARNING_MESSAGE);
-            vista.getTabbedPaneArena().setSelectedIndex(0);
+            vista.mostrarAdvertencia(ex.getMessage());
+            vista.mostrarPestanaRegistro();
         }
     }
 
     private String asignarID() {
-        String id = vista.getTxtId().getText();
+        String id = vista.obtenerIdCapturado();
         if (!ValidadorPersonaje.esIdValido(id)) {
             throw new IllegalArgumentException("Formato de ID (PER-000).");
         } else {
@@ -256,79 +212,106 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
         }
     }
 
-    private PersonajeBase crearInstanciaSegunClase(String clase, String id, String nombre, int vida,
-            int fuerza, int poder, int defensa, String arma, String rutaImagen, String habilidadExtra1,
-            String habilidadExtra2, String habilidadExtra3, String habilidadExtra4) {
-        // TODO: Implementar switch(clase) para instanciar cualquiera de las 10 subclases con 'rutaAvatarActual'
+
+    private PersonajeBase crearInstanciaSegunClase(String clase,String id,
+        String nombre,int vida,int fuerza,int poder,int defensa,
+        String arma,String rutaImagen,String habilidadExtra1,
+        String habilidadExtra2,String habilidadExtra3,String habilidadExtra4) {
+
+        Map<String, Object> atributos = new HashMap<>();
+
         switch (clase) {
+
             case "Arquero":
-                return new Arquero(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1), habilidadExtra2);
-            case "Barbaro":
-                return new Barbaro(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1),
-                        Integer.parseInt(habilidadExtra2),
-                        habilidadExtra3);
-            case "Bardo":
-                return new Bardo(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1));
-            case "Caballero":
-                return new Caballero(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1),
-                        Integer.parseInt(habilidadExtra2),
-                        vista.getCheckBoxHabilidadBooleana().isSelected(),
-                        habilidadExtra3);
-            case "Golem":
-                return new Golem(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1),
-                        habilidadExtra2);
-            case "Ninfa":
-                return new Ninfa(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        habilidadExtra1,
-                        Integer.parseInt(habilidadExtra2),
-                        Integer.parseInt(habilidadExtra3));
-            case "Orco":
-                return new Orco(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1),
-                        habilidadExtra2,
-                        habilidadExtra3,
-                        habilidadExtra4);
-            case "Polinene":
-                return new Polinene(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1),
-                        Integer.parseInt(habilidadExtra2),
-                        vista.getCheckBoxHabilidadBooleana().isSelected());
-            case "Saiyan":
-                return new Saiyan(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        vista.getCheckBoxHabilidadBooleana().isSelected(),
-                        Integer.parseInt(habilidadExtra1),
-                        Integer.parseInt(habilidadExtra2),
-                        Integer.parseInt(habilidadExtra3));
-            case "Stand":
-                return new Stand(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen,
-                        Integer.parseInt(habilidadExtra1),
-                        habilidadExtra2,
-                        habilidadExtra3,
-                        habilidadExtra4);
-            default:
+                atributos.put("rango", Integer.parseInt(habilidadExtra1));
+                atributos.put("municion", habilidadExtra2);
                 break;
+
+            case "Barbaro":
+                atributos.put("estamina", Integer.parseInt(habilidadExtra1));
+                atributos.put("resistencia", Integer.parseInt(habilidadExtra2));
+                atributos.put("armaAdicional", habilidadExtra3);
+                break;
+
+            case "Bardo":
+                atributos.put("inspiracion", Integer.parseInt(habilidadExtra1));
+                break;
+
+            case "Caballero":
+                atributos.put("armadura", Integer.parseInt(habilidadExtra1));
+                atributos.put("resistencia", Integer.parseInt(habilidadExtra2));
+                atributos.put("escudo",
+                        vista.obtenerHabilidadBooleana());
+                atributos.put("criaturaApoyo", habilidadExtra3);
+                break;
+
+            case "Golem":
+                atributos.put("resistencia", Integer.parseInt(habilidadExtra1));
+                atributos.put("elemento", habilidadExtra2);
+                break;
+
+            case "Ninfa":
+                atributos.put("elemento", habilidadExtra1);
+                atributos.put("nivelSeduccion", Integer.parseInt(habilidadExtra2));
+                atributos.put("experiencia", Integer.parseInt(habilidadExtra3));
+                break;
+
+            case "Orco":
+                atributos.put("colmillos", Integer.parseInt(habilidadExtra1));
+                atributos.put("tamano", habilidadExtra2);
+                atributos.put("color", habilidadExtra3);
+                atributos.put("aditamento", habilidadExtra4);
+                break;
+
+            case "Polinene":
+                atributos.put("cantidadPolimonedas",
+                        Integer.parseInt(habilidadExtra1));
+                atributos.put("inteligencia", Integer.parseInt(habilidadExtra2));
+                atributos.put("tamear",
+                        vista.obtenerHabilidadBooleana());
+                break;
+
+            case "Saiyan":
+                atributos.put("cola",
+                        vista.obtenerHabilidadBooleana());
+                atributos.put("celulasZ", Integer.parseInt(habilidadExtra1));
+                atributos.put("zenkai", Integer.parseInt(habilidadExtra2));
+                atributos.put("ki", Integer.parseInt(habilidadExtra3));
+                break;
+
+            case "Stand":
+                atributos.put("rango", Integer.parseInt(habilidadExtra1));
+                atributos.put("tipo", habilidadExtra2);
+                atributos.put("frase", habilidadExtra3);
+                atributos.put("usuario", habilidadExtra4);
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Tipo de personaje desconocido: " + clase);
         }
-        return null;
+
+        return fabricaPersonajes.crear(clase,id,nombre,
+                vida,fuerza,poder,defensa,
+                arma,rutaImagen,atributos
+        );
     }
 
-    private void prepararCombate() throws IOException {
-        PersonajeBase original1
-                = (PersonajeBase) vista.getComboCombatiente1().getSelectedItem();
 
-        PersonajeBase original2
-                = (PersonajeBase) vista.getComboCombatiente2().getSelectedItem();
+    private void prepararCombate() throws IOException {
+        PersonajeBase[] seleccionados =
+                vista.obtenerCombatientesSeleccionados();
+
+        PersonajeBase original1 = seleccionados[0];
+        PersonajeBase original2 = seleccionados[1];
 
         if (original1 == null || original2 == null) {
             combateEnCurso = false;
+            batallaActual = null;
 
-            actualizarAccionesCombatienteTurno(
-                    vista.getLblCombatienteTurno1(),
-                    vista.getLblCombatienteTurno2());
+            vista.habilitarRegistroBatalla(false);
+
+            actualizarAccionesCombatienteTurno();
 
             return;
         }
@@ -338,8 +321,9 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
         turnoCombatiente1 = true;
         combateEnCurso = true;
         nTurno = 0;
-        combateCompleto = "";
         resumenCombate = "";
+        batallaActual = null;
+        vista.habilitarRegistroBatalla(false);
 
         PersonajeBase combatiente1 = modelo.getCombatiente1();
         PersonajeBase combatiente2 = modelo.getCombatiente2();
@@ -347,55 +331,21 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
         vista.actualizarDatosCombate(combatiente1, combatiente2);
         vista.actualizarEstadisticasCombate(combatiente1, combatiente2);
 
-        actualizarAccionesCombatienteTurno(
-                vista.getLblCombatienteTurno1(),
-                vista.getLblCombatienteTurno2());
+        actualizarAccionesCombatienteTurno();
     }
 
-    private void actualizarAccionesCombatienteTurno(
-            JLabel lblCombatienteTurno1,
-            JLabel lblCombatienteTurno2) {
+    private void actualizarAccionesCombatienteTurno() {
 
-        if (!combateEnCurso) {
-            vista.bloquearBtnsCombatientes();
+        vista.actualizarBotonesCombate(
+                combateEnCurso,
+                turnoCombatiente1
+        );
 
-            lblCombatienteTurno1.setText("Combate finalizado");
-            lblCombatienteTurno2.setText("Combate finalizado");
-
-            lblCombatienteTurno1.setForeground(Color.BLACK);
-            lblCombatienteTurno2.setForeground(Color.BLACK);
-
-            return;
-        }
-
-        if (turnoCombatiente1) {
-            vista.getBtnAtacarCombatiente1().setEnabled(true);
-            vista.getBtnHabilidadCombatiente1().setEnabled(true);
-
-            vista.getBtnAtacarCombatiente2().setEnabled(false);
-            vista.getBtnHabilidadCombatiente2().setEnabled(false);
-
-            lblCombatienteTurno1.setText("Selecciona ataque");
-            lblCombatienteTurno1.setForeground(Color.GREEN);
-
-            lblCombatienteTurno2.setText("Esperando ataque");
-            lblCombatienteTurno2.setForeground(Color.BLACK);
-
-        } else {
-            vista.getBtnAtacarCombatiente1().setEnabled(false);
-            vista.getBtnHabilidadCombatiente1().setEnabled(false);
-
-            vista.getBtnAtacarCombatiente2().setEnabled(true);
-            vista.getBtnHabilidadCombatiente2().setEnabled(true);
-
-            lblCombatienteTurno1.setText("Esperando ataque");
-            lblCombatienteTurno1.setForeground(Color.BLACK);
-
-            lblCombatienteTurno2.setText("Selecciona ataque");
-            lblCombatienteTurno2.setForeground(Color.GREEN);
-        }
+        vista.actualizarIndicadoresTurno(
+                combateEnCurso,
+                turnoCombatiente1
+        );
     }
-
     private void ejecutarAccionCombate(
             boolean ataqueNormal, boolean esCombatiente1) {
 
@@ -434,8 +384,6 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
         String mensaje = "[Turno " + nTurno + "] : " + resultado + "\n";
 
-        combateCompleto += mensaje + "\n";
-
         vista.actualizarBitacora(mensaje);
 
         vista.actualizarEstadisticasCombate(combatiente1, combatiente2);
@@ -446,9 +394,7 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
         turnoCombatiente1 = !turnoCombatiente1;
 
-        actualizarAccionesCombatienteTurno(
-                vista.getLblCombatienteTurno1(),
-                vista.getLblCombatienteTurno2());
+        actualizarAccionesCombatienteTurno();
     }
 
     private boolean verificarEstadoCombate() {
@@ -467,15 +413,11 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
             combateEnCurso = false;
 
-            actualizarAccionesCombatienteTurno(
-                    vista.getLblCombatienteTurno1(),
-                    vista.getLblCombatienteTurno2());
+            actualizarAccionesCombatienteTurno();
 
             String mensaje;
 
-            if (muerto1 && muerto2) {
-                mensaje = "¡El combate terminó en empate!";
-            } else if (muerto1) {
+            if (muerto1) {
                 mensaje = "¡" + combatiente2.getNombre()
                         + " ha ganado el combate!";
                 batallaActual = new HistorialBatalla(combatiente2.getId(), combatiente2.getNombre(), combatiente1.getNombre(), nTurno);
@@ -484,7 +426,6 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
                         combatiente2, 
                         combatiente2, 
                         nTurno);
-
             } else {
                 mensaje = "¡" + combatiente1.getNombre()
                         + " ha ganado el combate!";
@@ -498,17 +439,11 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
 
             String mensajeFinal = "[Turno " + nTurno + "] : " + mensaje;
 
-            combateCompleto += mensajeFinal + "\n";
-
             batallaActual.setResumenCombate(resumenCombate);
             vista.actualizarBitacora(mensajeFinal);
-            vista.getBtnRegistrarBatallaBD().setEnabled(true);
+            vista.habilitarRegistroBatalla(true);
 
-            JOptionPane.showMessageDialog(
-                    vista,
-                    mensaje,
-                    "Combate finalizado",
-                    JOptionPane.INFORMATION_MESSAGE);
+            vista.mostrarResultadoCombate(mensaje);
 
             return true;
         }
@@ -524,18 +459,12 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
             vista.refrescarTabla(personajes);
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(
-                    vista,
-                    "Error al cargar los personajes: " + e.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
+            vista.mostrarError(
+                "Error al cargar los personajes: " + e.getMessage()
             );
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(
-                    vista,
-                    "Error al cargar los personajes: " + e.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
+            vista.mostrarError(
+                "Error al cargar los personajes: " + e.getMessage()
             );
         }
     }
@@ -562,7 +491,7 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
         );
     }
 
-    public String generarResumenCombate(
+    private String generarResumenCombate(
             PersonajeBase combatiente1,
             PersonajeBase combatiente2,
             PersonajeBase ganador,
@@ -586,38 +515,4 @@ public class ArenaControlador implements ActionListener, ChangeListener,Property
                 + ". Duracion: " + turnosTotales + " turnos.";
     }
     
-    private void procesarFechaHistorial() {
-        String textoFecha = vista.obtenerTextoFecha();
-
-        if (!ValidadorPersonaje.validarFormatoFecha(textoFecha)) {
-            JOptionPane.showMessageDialog(
-                    vista,
-                    "La fecha debe tener el formato dd/MM/yyyy y ser válida.",
-                    "Fecha incorrecta",
-                    JOptionPane.ERROR_MESSAGE
-            );
-
-            vista.establecerFecha(ultimaFechaValida);
-            return;
-        }
-
-        Date fecha = vista.obtenerFecha();
-
-        if (fecha == null) {
-            vista.establecerFecha(ultimaFechaValida);
-            return;
-        }
-
-        ultimaFechaValida = fecha;
-
-        LocalDate fechaLocal = fecha.toInstant()
-                .atZone(ZoneId.systemDefault())
-                .toLocalDate();
-
-        modelo.cargarCombateFecha(fechaLocal);
-
-        vista.refrescarTablaHistorial(modelo.obtenerCombates());
-    }
-
-
 }
