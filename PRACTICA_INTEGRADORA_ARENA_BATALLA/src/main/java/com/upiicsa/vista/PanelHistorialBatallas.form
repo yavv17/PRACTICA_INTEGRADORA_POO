@@ -59,15 +59,18 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="0" attributes="0">
+                  <Group type="102" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="PanelFondoTituloHistorialBatallas" max="32767" attributes="0"/>
-                          <Component id="PanelFiltros" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jXPanel1" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jXPanel2" alignment="0" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="PanelFiltros" alignment="1" max="32767" attributes="0"/>
+                          <Component id="PanelFondoTituloHistorialBatallas" alignment="0" max="32767" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Component id="jXPanel1" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="0" pref="592" max="32767" attributes="0"/>
+                          </Group>
+                          <Component id="jXPanel2" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="21" max="32767" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -121,7 +124,7 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                           <Component id="lblHistorialDeBatallas" min="-2" pref="350" max="-2" attributes="0"/>
-                          <EmptySpace pref="1043" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
