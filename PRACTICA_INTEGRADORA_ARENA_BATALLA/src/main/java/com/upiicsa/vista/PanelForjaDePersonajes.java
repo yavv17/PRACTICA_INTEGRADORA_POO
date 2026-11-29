@@ -1,11 +1,279 @@
 package com.upiicsa.vista;
 
-public class PanelForjaDePersonajes extends javax.swing.JPanel {
+import com.upiicsa.modelo.ClaseCombatiente;
+import com.upiicsa.modelo.PersonajeBase;
+import java.awt.Image;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.DefaultTableModel;
+import org.jdesktop.swingx.JXButton;
+
+public final class PanelForjaDePersonajes extends javax.swing.JPanel {
+    private final DefaultTableModel modeloTabla;
+    private final List<JLabel> labelsExtra = new ArrayList<>();
+    private final List<JTextField> camposExtra = new ArrayList<>();
 
     public PanelForjaDePersonajes() {
         initComponents();
+        llenarListasExtra();
+        llenarComboClases();
+
+        actualizarElementosClase();
+
+        modeloTabla = (DefaultTableModel) TableRegistroCombatientes.getModel();
+
+        restringirSoloNumeros(TxtVida);
+        restringirSoloNumeros(TxtFuerza);
+        restringirSoloNumeros(TxtPoder);
+        restringirSoloNumeros(TxtDefensa);
     }
-    
+
+    public void setControlador(ActionListener actionListener) {
+        // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
+        BtnGuardar.addActionListener(actionListener);
+        BtnActualizar.addActionListener(actionListener);
+        BtnEliminar.addActionListener(actionListener);
+        BtnSubirAvatar.addActionListener(actionListener);
+        BtnLimpiar.addActionListener(actionListener);
+        ComboClaseSelecionada.addActionListener(actionListener);
+        BtnBuscar.addActionListener(actionListener);
+    }
+
+    public String abrirSelectorImagen() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("Imágenes (PNG, JPG)", "png", "jpg",
+                "jpeg"));
+        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            File archivo = chooser.getSelectedFile();
+            mostrarAvatarEnLabel(lblImageAvatarCombatiente, archivo.getAbsolutePath());
+            return archivo.getAbsolutePath();
+        }
+        return null;
+    }
+
+    public void mostrarAvatarEnLabel(JLabel destino, String rutaImagen) {
+        ImageIcon icono = new ImageIcon(rutaImagen);
+        Image escalada = icono.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+        destino.setText("");
+        destino.setIcon(new ImageIcon(escalada));
+    }
+
+    public void restringirSoloNumeros(JTextField campo) {
+        campo.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+                if (!Character.isDigit(e.getKeyChar())) {
+                    e.consume();
+                }
+            }
+        });
+    }
+
+    public void refrescarTabla(List<PersonajeBase> lista) {
+        modeloTabla.setRowCount(0);
+        for (PersonajeBase p : lista) {
+            // TODO: Construir el arreglo Object[] fila usando los getters polimórficos de 'p' 
+            // y agregarlo con modeloTabla.addRow(fila); 
+
+            Object[] fila = {
+                p.getId(),
+                p.getNombre(),
+                p.getTipoClase(),
+                p.getVida(),
+                p.getFuerza(),
+                p.getPoder(),
+                p.getDefensa(),
+                p.getHabilidadEspecial()
+            };
+
+            modeloTabla.addRow(fila);
+        }
+
+        System.out.println("Personajes recibidos: " + lista.size());
+        System.out.println("Filas de la tabla: " + modeloTabla.getRowCount());
+
+    }
+
+    public void limpiarRegistro() {
+        TxtId.setText("");
+        TxtNombre.setText("");
+        TxtVida.setText("");
+        TxtFuerza.setText("");
+        TxtPoder.setText("");
+        TxtDefensa.setText("");
+        TxtArma.setText("");
+        ComboClaseSelecionada.setSelectedIndex(0);
+        CheckBoxHabilidadBooleana.setSelected(false);
+        actualizarElementosClase();
+    }
+
+    public void mostrarMensaje(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje);
+    }
+
+    public void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    public void mostrarAdvertencia(String mensaje) {
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Validación",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
+
+    public void llenarListasExtra() {
+        labelsExtra.add(lblRegistroHabilidadExtra1);
+        labelsExtra.add(lblRegistroHabilidadExtra2);
+        labelsExtra.add(lblRegistroHabilidadExtra3);
+        labelsExtra.add(lblRegistroHabilidadExtra4);
+
+        camposExtra.add(TxtHabilidadExtra1);
+        camposExtra.add(TxtHabilidadExtra2);
+        camposExtra.add(TxtHabilidadExtra3);
+        camposExtra.add(TxtHabilidadExtra4);
+    }
+
+    public void llenarComboClases() {
+        ComboClaseSelecionada.removeAllItems();
+        for (ClaseCombatiente clase : ClaseCombatiente.values()) {
+            ComboClaseSelecionada.addItem(clase.getNombre());
+        }
+    }
+
+    public void actualizarElementosClase() {
+        if (ComboClaseSelecionada.getSelectedItem() == null) {
+            return;
+        }
+
+        String claseSeleccionada = ComboClaseSelecionada.getSelectedItem().toString();
+        int nHabExtra;
+        int nMaxExtra = 4;
+
+        for (int i = 0; i < nMaxExtra; i++) {
+            camposExtra.get(i).setText("");
+        }
+        CheckBoxHabilidadBooleana.setSelected(false);
+
+        ClaseCombatiente clase = ClaseCombatiente.valueOf(
+                claseSeleccionada.toUpperCase()
+        );
+
+        String[] atributos = clase.getAtributos();
+
+        nHabExtra = atributos.length;
+
+        for (int i = 0; i < nHabExtra; i++) {
+
+            labelsExtra.get(i).setText(
+                    ClaseCombatiente.valueOf(claseSeleccionada.toUpperCase())
+                            .getAtributos()[i]
+            );
+
+            labelsExtra.get(i).setVisible(true);
+            camposExtra.get(i).setVisible(true);
+        }
+
+        for (int i = nHabExtra; i < nMaxExtra; i++) {
+            labelsExtra.get(i).setVisible(false);
+            camposExtra.get(i).setVisible(false);
+        }
+
+        if (clase.tieneAtributoBooleano()) {
+            CheckBoxHabilidadBooleana.setVisible(true);
+            String[] atributosBooleanos = clase.getAtributosBooleanos();
+            CheckBoxHabilidadBooleana.setText(atributosBooleanos[0]);
+        } else {
+            CheckBoxHabilidadBooleana.setVisible(false);
+        }
+
+        mostrarAvatarEnLabel(lblImageAvatarCombatiente, clase.getRutaImagenAvatarDefault());
+
+        revalidate();
+        repaint();
+    }
+
+    public String obtenerIdCapturado() {
+        return TxtId.getText();
+    }
+
+    public String obtenerClaseSeleccionada() {
+        return (String) getComboClaseSelecionada().getSelectedItem();
+    }
+
+    public String obtenerNombreCapturado() {
+        return TxtNombre.getText();
+    }
+
+    public int obtenerVidaCapturada() {
+        return Integer.parseInt(TxtVida.getText());
+    }
+
+    public int obtenerFuerzaCapturada() {
+        return Integer.parseInt(TxtFuerza.getText());
+    }
+
+    public int obtenerPoderCapturado() {
+        return Integer.parseInt(TxtPoder.getText());
+    }
+
+    public int obtenerDefensaCapturada() {
+        return Integer.parseInt(TxtDefensa.getText());
+    }
+
+    public String obtenerArmaCapturada() {
+        return TxtArma.getText();
+    }
+
+    public String[] obtenerHabilidadesExtra() {
+
+        String[] habilidades = {
+            "Vacio", "Vacio", "Vacio", "Vacio"
+        };
+
+        if (TxtHabilidadExtra1.isVisible()) {
+            habilidades[0] = TxtHabilidadExtra1.getText();
+        }
+
+        if (TxtHabilidadExtra2.isVisible()) {
+            habilidades[1] = TxtHabilidadExtra2.getText();
+        }
+
+        if (TxtHabilidadExtra3.isVisible()) {
+            habilidades[2] = TxtHabilidadExtra3.getText();
+        }
+
+        if (TxtHabilidadExtra4.isVisible()) {
+            habilidades[3] = TxtHabilidadExtra4.getText();
+        }
+
+        return habilidades;
+    }
+
+    public boolean obtenerHabilidadBooleana() {
+        return getCheckBoxHabilidadBooleana().isSelected();
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -15,47 +283,48 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         PanelFondoTituloForjaDePersonajes = new org.jdesktop.swingx.JXPanel();
         lblForjaDePersonajes = new org.jdesktop.swingx.JXLabel();
         jPanel1 = new javax.swing.JPanel();
-        jXLabel1 = new org.jdesktop.swingx.JXLabel();
+        lblRegistroCombatientes = new org.jdesktop.swingx.JXLabel();
         jLabel2 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jXLabel2 = new org.jdesktop.swingx.JXLabel();
+        BtnSubirAvatar = new javax.swing.JButton();
+        lblRegistroClaseCombatiente = new org.jdesktop.swingx.JXLabel();
         jXLabel3 = new org.jdesktop.swingx.JXLabel();
-        jXTextField1 = new org.jdesktop.swingx.JXTextField();
+        TxtId = new org.jdesktop.swingx.JXTextField();
         jLabel3 = new javax.swing.JLabel();
         jXLabel4 = new org.jdesktop.swingx.JXLabel();
-        jXTextField2 = new org.jdesktop.swingx.JXTextField();
-        jXLabel5 = new org.jdesktop.swingx.JXLabel();
-        jXTextField3 = new org.jdesktop.swingx.JXTextField();
+        TxtVida = new org.jdesktop.swingx.JXTextField();
+        lblRegistroIdCombatiente = new org.jdesktop.swingx.JXLabel();
+        TxtArma = new org.jdesktop.swingx.JXTextField();
         jXLabel6 = new org.jdesktop.swingx.JXLabel();
-        jXTextField4 = new org.jdesktop.swingx.JXTextField();
-        jXLabel7 = new org.jdesktop.swingx.JXLabel();
-        jXTextField5 = new org.jdesktop.swingx.JXTextField();
-        jXLabel8 = new org.jdesktop.swingx.JXLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jXLabel9 = new org.jdesktop.swingx.JXLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jXTextField6 = new org.jdesktop.swingx.JXTextField();
-        jXTextField7 = new org.jdesktop.swingx.JXTextField();
-        jXLabel10 = new org.jdesktop.swingx.JXLabel();
-        jXLabel11 = new org.jdesktop.swingx.JXLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jXLabel12 = new org.jdesktop.swingx.JXLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jXLabel13 = new org.jdesktop.swingx.JXLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jXLabel14 = new org.jdesktop.swingx.JXLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jXButton1 = new org.jdesktop.swingx.JXButton();
-        jXButton2 = new org.jdesktop.swingx.JXButton();
-        jXButton3 = new org.jdesktop.swingx.JXButton();
-        jXButton4 = new org.jdesktop.swingx.JXButton();
+        TxtDefensa = new org.jdesktop.swingx.JXTextField();
+        lblRegistroPoderCombatiente = new org.jdesktop.swingx.JXLabel();
+        TxtFuerza = new org.jdesktop.swingx.JXTextField();
+        lblRegistroNombreCombatiente = new org.jdesktop.swingx.JXLabel();
+        lblIconoClase = new javax.swing.JLabel();
+        lblImageAvatarCombatiente = new javax.swing.JLabel();
+        ComboClaseSelecionada = new javax.swing.JComboBox<>();
+        lblRegistroArmaCombatiente = new org.jdesktop.swingx.JXLabel();
+        lblIconoArma = new javax.swing.JLabel();
+        TxtNombre = new org.jdesktop.swingx.JXTextField();
+        TxtPoder = new org.jdesktop.swingx.JXTextField();
+        lblRegistroDefensaCombatiente = new org.jdesktop.swingx.JXLabel();
+        lblRegistroHabilidadExtra1 = new org.jdesktop.swingx.JXLabel();
+        TxtHabilidadExtra4 = new javax.swing.JTextField();
+        lblRegistroHabilidadExtra3 = new org.jdesktop.swingx.JXLabel();
+        TxtHabilidadExtra1 = new javax.swing.JTextField();
+        lblRegistroHabilidadExtra2 = new org.jdesktop.swingx.JXLabel();
+        TxtHabilidadExtra2 = new javax.swing.JTextField();
+        lblRegistroHabilidadExtra4 = new org.jdesktop.swingx.JXLabel();
+        TxtHabilidadExtra3 = new javax.swing.JTextField();
+        CheckBoxHabilidadBooleana = new javax.swing.JCheckBox();
+        BtnGuardar = new org.jdesktop.swingx.JXButton();
+        BtnActualizar = new org.jdesktop.swingx.JXButton();
+        BtnEliminar = new org.jdesktop.swingx.JXButton();
+        BtnLimpiar = new org.jdesktop.swingx.JXButton();
+        BtnBuscar = new org.jdesktop.swingx.JXButton();
         jLabel6 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        TableRegistroCombatientes = new javax.swing.JTable();
 
         setPreferredSize(new java.awt.Dimension(1481, 797));
 
@@ -63,6 +332,7 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         ScrollPaneFondoForjaDePersonajes.setBorder(null);
         ScrollPaneFondoForjaDePersonajes.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         ScrollPaneFondoForjaDePersonajes.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+        ScrollPaneFondoForjaDePersonajes.setViewportView(PanelFondoForjaDePersonajes);
 
         PanelFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
         PanelFondoForjaDePersonajes.setPreferredSize(new java.awt.Dimension(1450, 1000));
@@ -75,39 +345,39 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(18, 26, 45));
 
-        jXLabel1.setForeground(new java.awt.Color(214, 222, 245));
-        jXLabel1.setText("Registro de Combatiente");
-        jXLabel1.setFont(new java.awt.Font("Sora", 1, 18)); // NOI18N
+        lblRegistroCombatientes.setForeground(new java.awt.Color(214, 222, 245));
+        lblRegistroCombatientes.setText("Registro de Combatiente");
+        lblRegistroCombatientes.setFont(new java.awt.Font("Sora", 1, 18)); // NOI18N
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_primero.png"))); // NOI18N
         jLabel2.setText("jLabel2");
 
-        jButton1.setBackground(new java.awt.Color(23, 31, 50));
-        jButton1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(89, 161, 185));
-        jButton1.setText("Subir avatar");
-        jButton1.setFocusPainted(false);
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        BtnSubirAvatar.setBackground(new java.awt.Color(23, 31, 50));
+        BtnSubirAvatar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        BtnSubirAvatar.setForeground(new java.awt.Color(89, 161, 185));
+        BtnSubirAvatar.setText("Subir avatar");
+        BtnSubirAvatar.setFocusPainted(false);
+        BtnSubirAvatar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                BtnSubirAvatarActionPerformed(evt);
             }
         });
 
-        jXLabel2.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel2.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel2.setText("Clase del Combatiente");
-        jXLabel2.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroClaseCombatiente.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroClaseCombatiente.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroClaseCombatiente.setText("Clase del Combatiente");
+        lblRegistroClaseCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
         jXLabel3.setBackground(new java.awt.Color(145, 154, 169));
         jXLabel3.setForeground(new java.awt.Color(76, 151, 174));
         jXLabel3.setText("PER -000");
         jXLabel3.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXTextField1.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField1.setForeground(new java.awt.Color(145, 154, 169));
-        jXTextField1.addActionListener(new java.awt.event.ActionListener() {
+        TxtId.setBackground(new java.awt.Color(7, 14, 32));
+        TxtId.setForeground(new java.awt.Color(145, 154, 169));
+        TxtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField1ActionPerformed(evt);
+                TxtIdActionPerformed(evt);
             }
         });
 
@@ -119,24 +389,24 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         jXLabel4.setText("Vida (HP)");
         jXLabel4.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXTextField2.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField2.setForeground(new java.awt.Color(62, 119, 110));
-        jXTextField2.addActionListener(new java.awt.event.ActionListener() {
+        TxtVida.setBackground(new java.awt.Color(7, 14, 32));
+        TxtVida.setForeground(new java.awt.Color(62, 119, 110));
+        TxtVida.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField2ActionPerformed(evt);
+                TxtVidaActionPerformed(evt);
             }
         });
 
-        jXLabel5.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel5.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel5.setText("ID de Personaje");
-        jXLabel5.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroIdCombatiente.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroIdCombatiente.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroIdCombatiente.setText("ID de Personaje");
+        lblRegistroIdCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXTextField3.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField3.setForeground(new java.awt.Color(145, 154, 169));
-        jXTextField3.addActionListener(new java.awt.event.ActionListener() {
+        TxtArma.setBackground(new java.awt.Color(7, 14, 32));
+        TxtArma.setForeground(new java.awt.Color(145, 154, 169));
+        TxtArma.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField3ActionPerformed(evt);
+                TxtArmaActionPerformed(evt);
             }
         });
 
@@ -145,178 +415,185 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         jXLabel6.setText("Fuerza");
         jXLabel6.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXTextField4.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField4.setForeground(new java.awt.Color(145, 154, 169));
-        jXTextField4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jXTextField4.addActionListener(new java.awt.event.ActionListener() {
+        TxtDefensa.setBackground(new java.awt.Color(7, 14, 32));
+        TxtDefensa.setForeground(new java.awt.Color(145, 154, 169));
+        TxtDefensa.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        TxtDefensa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField4ActionPerformed(evt);
+                TxtDefensaActionPerformed(evt);
             }
         });
 
-        jXLabel7.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel7.setForeground(new java.awt.Color(65, 156, 187));
-        jXLabel7.setText("Poder");
-        jXLabel7.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroPoderCombatiente.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroPoderCombatiente.setForeground(new java.awt.Color(65, 156, 187));
+        lblRegistroPoderCombatiente.setText("Poder");
+        lblRegistroPoderCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXTextField5.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField5.setForeground(new java.awt.Color(199, 162, 107));
-        jXTextField5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jXTextField5.addActionListener(new java.awt.event.ActionListener() {
+        TxtFuerza.setBackground(new java.awt.Color(7, 14, 32));
+        TxtFuerza.setForeground(new java.awt.Color(199, 162, 107));
+        TxtFuerza.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        TxtFuerza.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField5ActionPerformed(evt);
+                TxtFuerzaActionPerformed(evt);
             }
         });
 
-        jXLabel8.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel8.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel8.setText("Nombre");
-        jXLabel8.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroNombreCombatiente.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroNombreCombatiente.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroNombreCombatiente.setText("Nombre");
+        lblRegistroNombreCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_clase.png"))); // NOI18N
+        lblIconoClase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_clase.png"))); // NOI18N
 
-        jLabel1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(214, 222, 245));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Sin imagen");
+        lblImageAvatarCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblImageAvatarCombatiente.setForeground(new java.awt.Color(214, 222, 245));
+        lblImageAvatarCombatiente.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblImageAvatarCombatiente.setText("Sin imagen");
 
-        jComboBox1.setBackground(new java.awt.Color(7, 14, 32));
-        jComboBox1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jComboBox1.setForeground(new java.awt.Color(145, 154, 169));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        ComboClaseSelecionada.setBackground(new java.awt.Color(7, 14, 32));
+        ComboClaseSelecionada.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        ComboClaseSelecionada.setForeground(new java.awt.Color(145, 154, 169));
+        ComboClaseSelecionada.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jXLabel9.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel9.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel9.setText("Arma");
-        jXLabel9.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroArmaCombatiente.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroArmaCombatiente.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroArmaCombatiente.setText("Arma");
+        lblRegistroArmaCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_arrmas.png"))); // NOI18N
-        jLabel5.setText("jLabel5");
+        lblIconoArma.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_arrmas.png"))); // NOI18N
+        lblIconoArma.setText("jLabel5");
 
-        jXTextField6.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField6.setForeground(new java.awt.Color(145, 154, 169));
-        jXTextField6.addActionListener(new java.awt.event.ActionListener() {
+        TxtNombre.setBackground(new java.awt.Color(7, 14, 32));
+        TxtNombre.setForeground(new java.awt.Color(145, 154, 169));
+        TxtNombre.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField6ActionPerformed(evt);
+                TxtNombreActionPerformed(evt);
             }
         });
 
-        jXTextField7.setBackground(new java.awt.Color(7, 14, 32));
-        jXTextField7.setForeground(new java.awt.Color(65, 156, 187));
-        jXTextField7.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jXTextField7.addActionListener(new java.awt.event.ActionListener() {
+        TxtPoder.setBackground(new java.awt.Color(7, 14, 32));
+        TxtPoder.setForeground(new java.awt.Color(65, 156, 187));
+        TxtPoder.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        TxtPoder.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXTextField7ActionPerformed(evt);
+                TxtPoderActionPerformed(evt);
             }
         });
 
-        jXLabel10.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel10.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel10.setText("Defensa");
-        jXLabel10.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroDefensaCombatiente.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroDefensaCombatiente.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroDefensaCombatiente.setText("Defensa");
+        lblRegistroDefensaCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXLabel11.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel11.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel11.setText("Habilidad especial  1");
-        jXLabel11.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroHabilidadExtra1.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra1.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra1.setText("Habilidad especial  1");
+        lblRegistroHabilidadExtra1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jTextField1.setBackground(new java.awt.Color(7, 14, 32));
-        jTextField1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(145, 154, 169));
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        TxtHabilidadExtra4.setBackground(new java.awt.Color(7, 14, 32));
+        TxtHabilidadExtra4.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        TxtHabilidadExtra4.setForeground(new java.awt.Color(145, 154, 169));
+        TxtHabilidadExtra4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
+                TxtHabilidadExtra4ActionPerformed(evt);
             }
         });
 
-        jXLabel12.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel12.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel12.setText("Habilidad especial  3");
-        jXLabel12.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroHabilidadExtra3.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra3.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra3.setText("Habilidad especial  3");
+        lblRegistroHabilidadExtra3.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jTextField2.setBackground(new java.awt.Color(7, 14, 32));
-        jTextField2.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jTextField2.setForeground(new java.awt.Color(145, 154, 169));
-        jTextField2.addActionListener(new java.awt.event.ActionListener() {
+        TxtHabilidadExtra1.setBackground(new java.awt.Color(7, 14, 32));
+        TxtHabilidadExtra1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        TxtHabilidadExtra1.setForeground(new java.awt.Color(145, 154, 169));
+        TxtHabilidadExtra1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField2ActionPerformed(evt);
+                TxtHabilidadExtra1ActionPerformed(evt);
             }
         });
 
-        jXLabel13.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel13.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel13.setText("Habilidad especial  2");
-        jXLabel13.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroHabilidadExtra2.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra2.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra2.setText("Habilidad especial  2");
+        lblRegistroHabilidadExtra2.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jTextField3.setBackground(new java.awt.Color(7, 14, 32));
-        jTextField3.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jTextField3.setForeground(new java.awt.Color(145, 154, 169));
-        jTextField3.addActionListener(new java.awt.event.ActionListener() {
+        TxtHabilidadExtra2.setBackground(new java.awt.Color(7, 14, 32));
+        TxtHabilidadExtra2.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        TxtHabilidadExtra2.setForeground(new java.awt.Color(145, 154, 169));
+        TxtHabilidadExtra2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField3ActionPerformed(evt);
+                TxtHabilidadExtra2ActionPerformed(evt);
             }
         });
 
-        jXLabel14.setBackground(new java.awt.Color(145, 154, 169));
-        jXLabel14.setForeground(new java.awt.Color(145, 154, 169));
-        jXLabel14.setText("Habilidad especial  4");
-        jXLabel14.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        lblRegistroHabilidadExtra4.setBackground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra4.setForeground(new java.awt.Color(145, 154, 169));
+        lblRegistroHabilidadExtra4.setText("Habilidad especial  4");
+        lblRegistroHabilidadExtra4.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jTextField4.setBackground(new java.awt.Color(7, 14, 32));
-        jTextField4.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jTextField4.setForeground(new java.awt.Color(145, 154, 169));
-        jTextField4.addActionListener(new java.awt.event.ActionListener() {
+        TxtHabilidadExtra3.setBackground(new java.awt.Color(7, 14, 32));
+        TxtHabilidadExtra3.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        TxtHabilidadExtra3.setForeground(new java.awt.Color(145, 154, 169));
+        TxtHabilidadExtra3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField4ActionPerformed(evt);
+                TxtHabilidadExtra3ActionPerformed(evt);
             }
         });
 
-        jCheckBox1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jCheckBox1.setForeground(new java.awt.Color(145, 154, 169));
-        jCheckBox1.setText("habilidad boleana");
-        jCheckBox1.addActionListener(new java.awt.event.ActionListener() {
+        CheckBoxHabilidadBooleana.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        CheckBoxHabilidadBooleana.setForeground(new java.awt.Color(145, 154, 169));
+        CheckBoxHabilidadBooleana.setText("habilidad boleana");
+        CheckBoxHabilidadBooleana.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCheckBox1ActionPerformed(evt);
+                CheckBoxHabilidadBooleanaActionPerformed(evt);
             }
         });
 
-        jXButton1.setBackground(new java.awt.Color(24, 190, 138));
-        jXButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jXButton1.setText("Guardar");
-        jXButton1.setBorderPainted(false);
-        jXButton1.setFocusPainted(false);
-        jXButton1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jXButton1.addActionListener(new java.awt.event.ActionListener() {
+        BtnGuardar.setBackground(new java.awt.Color(24, 190, 138));
+        BtnGuardar.setForeground(new java.awt.Color(255, 255, 255));
+        BtnGuardar.setText("Guardar");
+        BtnGuardar.setBorderPainted(false);
+        BtnGuardar.setFocusPainted(false);
+        BtnGuardar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        BtnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXButton1ActionPerformed(evt);
+                BtnGuardarActionPerformed(evt);
             }
         });
 
-        jXButton2.setBackground(new java.awt.Color(242, 160, 0));
-        jXButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jXButton2.setText("Actualizar");
-        jXButton2.setBorderPainted(false);
-        jXButton2.setFocusPainted(false);
-        jXButton2.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        BtnActualizar.setBackground(new java.awt.Color(242, 160, 0));
+        BtnActualizar.setForeground(new java.awt.Color(255, 255, 255));
+        BtnActualizar.setText("Actualizar");
+        BtnActualizar.setBorderPainted(false);
+        BtnActualizar.setFocusPainted(false);
+        BtnActualizar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXButton3.setBackground(new java.awt.Color(178, 13, 32));
-        jXButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jXButton3.setText("Eliminar");
-        jXButton3.setBorderPainted(false);
-        jXButton3.setFocusPainted(false);
-        jXButton3.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        BtnEliminar.setBackground(new java.awt.Color(178, 13, 32));
+        BtnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        BtnEliminar.setText("Eliminar");
+        BtnEliminar.setBorderPainted(false);
+        BtnEliminar.setFocusPainted(false);
+        BtnEliminar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        jXButton4.setBackground(new java.awt.Color(45, 51, 73));
-        jXButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jXButton4.setText("Limpiar");
-        jXButton4.setBorderPainted(false);
-        jXButton4.setFocusPainted(false);
-        jXButton4.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jXButton4.addActionListener(new java.awt.event.ActionListener() {
+        BtnLimpiar.setBackground(new java.awt.Color(45, 51, 73));
+        BtnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
+        BtnLimpiar.setText("Limpiar");
+        BtnLimpiar.setBorderPainted(false);
+        BtnLimpiar.setFocusPainted(false);
+        BtnLimpiar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        BtnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jXButton4ActionPerformed(evt);
+                BtnLimpiarActionPerformed(evt);
             }
         });
+
+        BtnBuscar.setBackground(new java.awt.Color(59, 45, 92));
+        BtnBuscar.setForeground(new java.awt.Color(255, 255, 255));
+        BtnBuscar.setText("Buscar");
+        BtnBuscar.setBorderPainted(false);
+        BtnBuscar.setFocusPainted(false);
+        BtnBuscar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -326,90 +603,83 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(63, 63, 63)
-                        .addComponent(jXLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblRegistroCombatientes, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(90, 90, 90)
-                                .addComponent(jButton1))
+                                .addComponent(BtnSubirAvatar))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(23, 23, 23)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jXButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(BtnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblImageAvatarCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(60, 60, 60)
-                                .addComponent(jXButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jXButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(71, 71, 71)
-                                .addComponent(jXButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(21, 21, 21))
+                                .addGap(23, 23, 23)
+                                .addComponent(BtnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                                .addComponent(BtnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(73, 73, 73)
+                                .addComponent(BtnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(51, 51, 51)
+                                .addComponent(BtnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(23, 23, 23))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addComponent(jXLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(lblRegistroIdCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                                 .addComponent(jXLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))
                                             .addGroup(jPanel1Layout.createSequentialGroup()
                                                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                                 .addComponent(jXLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addComponent(jXTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addComponent(TxtId, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGap(82, 82, 82)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jXLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jXLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jXTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                            .addComponent(lblRegistroNombreCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(TxtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jXTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jXLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addComponent(TxtVida, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(lblRegistroHabilidadExtra1, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(TxtHabilidadExtra1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGap(82, 82, 82)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jXTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jXLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                            .addComponent(TxtFuerza, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(TxtHabilidadExtra2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(lblRegistroHabilidadExtra2, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))))
                                 .addGap(61, 61, 61)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 69, Short.MAX_VALUE)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jXLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jXTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jXTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jXLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jXTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel4)
+                                        .addComponent(lblIconoClase)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jXLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(68, 68, 68)
-                                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jXLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 0, Short.MAX_VALUE))
+                                        .addComponent(lblRegistroClaseCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(ComboClaseSelecionada, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblRegistroPoderCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TxtPoder, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblRegistroHabilidadExtra3, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TxtHabilidadExtra3, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(66, 66, 66)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(TxtHabilidadExtra4, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblRegistroDefensaCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TxtDefensa, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TxtArma, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jXLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jXLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(122, 122, 122))))
-                            .addComponent(jCheckBox1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                        .addComponent(lblIconoArma, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(lblRegistroArmaCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(lblRegistroHabilidadExtra4, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(CheckBoxHabilidadBooleana, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -419,62 +689,63 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(12, 12, 12)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jXLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegistroCombatientes, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2))
                         .addGap(32, 32, 32)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblImageAvatarCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(84, 84, 84)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jXLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4)
-                            .addComponent(jXLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblIconoClase)
+                            .addComponent(lblRegistroClaseCombatiente, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegistroArmaCombatiente, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(lblRegistroIdCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jXLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblRegistroNombreCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblIconoArma)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jXTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(TxtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(ComboClaseSelecionada, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtArma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(26, 26, 26)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jXLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel3)
                             .addComponent(jXLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblRegistroPoderCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegistroDefensaCombatiente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jXTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(TxtVida, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtFuerza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtDefensa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtPoder, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(34, 34, 34)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jXLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jXLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblRegistroHabilidadExtra1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegistroHabilidadExtra3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegistroHabilidadExtra2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegistroHabilidadExtra4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(TxtHabilidadExtra1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtHabilidadExtra2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtHabilidadExtra3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtHabilidadExtra4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jCheckBox1))
-                .addGap(18, 18, 18)
+                    .addComponent(BtnSubirAvatar)
+                    .addComponent(CheckBoxHabilidadBooleana))
+                .addGap(18, 33, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jXButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jXButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jXButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jXButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(15, 15, 15))
+                    .addComponent(BtnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnLimpiar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(BtnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_espadass.png"))); // NOI18N
@@ -487,14 +758,14 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
             .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
                 .addGroup(PanelFondoTituloForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
                         .addGap(26, 26, 26)
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(lblForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
         PanelFondoTituloForjaDePersonajesLayout.setVerticalGroup(
             PanelFondoTituloForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -505,7 +776,7 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
                     .addComponent(jLabel6))
                 .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         jPanel2.setBackground(new java.awt.Color(19, 27, 46));
@@ -514,7 +785,7 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1447, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -524,22 +795,34 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         jScrollPane1.setBackground(new java.awt.Color(19, 27, 46));
         jScrollPane1.setForeground(new java.awt.Color(19, 27, 46));
 
-        jTable1.setBackground(new java.awt.Color(19, 27, 46));
-        jTable1.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
-        jTable1.setForeground(new java.awt.Color(19, 27, 46));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        TableRegistroCombatientes.setBackground(new java.awt.Color(19, 27, 46));
+        TableRegistroCombatientes.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        TableRegistroCombatientes.setForeground(new java.awt.Color(255, 255, 255));
+        TableRegistroCombatientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+
             },
             new String [] {
                 "ID", "Nombre", "Clase", "Vida", "Fuerza", "Poder", "Defensa", "Habilidad"
             }
-        ));
-        jTable1.setGridColor(new java.awt.Color(19, 27, 46));
-        jScrollPane1.setViewportView(jTable1);
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, true, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        TableRegistroCombatientes.setGridColor(new java.awt.Color(19, 27, 46));
+        jScrollPane1.setViewportView(TableRegistroCombatientes);
 
         javax.swing.GroupLayout PanelFondoForjaDePersonajesLayout = new javax.swing.GroupLayout(PanelFondoForjaDePersonajes);
         PanelFondoForjaDePersonajes.setLayout(PanelFondoForjaDePersonajesLayout);
@@ -547,22 +830,21 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
             PanelFondoForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelFondoForjaDePersonajesLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(PanelFondoForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(PanelFondoTituloForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(PanelFondoForjaDePersonajesLayout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1425, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelFondoForjaDePersonajesLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(PanelFondoForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1470, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PanelFondoTituloForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
         PanelFondoForjaDePersonajesLayout.setVerticalGroup(
             PanelFondoForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelFondoForjaDePersonajesLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
                 .addComponent(PanelFondoTituloForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(47, 47, 47)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 267, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(90, 90, 90)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 262, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(136, 136, 136)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -573,126 +855,154 @@ public class PanelForjaDePersonajes extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 1469, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1481, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 959, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 806, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jXButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXButton1ActionPerformed
+    private void BtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGuardarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXButton1ActionPerformed
+    }//GEN-LAST:event_BtnGuardarActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void BtnSubirAvatarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSubirAvatarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_BtnSubirAvatarActionPerformed
 
-    private void jXTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField1ActionPerformed
+    private void TxtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtIdActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField1ActionPerformed
+    }//GEN-LAST:event_TxtIdActionPerformed
 
-    private void jXTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField2ActionPerformed
+    private void TxtVidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtVidaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField2ActionPerformed
+    }//GEN-LAST:event_TxtVidaActionPerformed
 
-    private void jXTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField3ActionPerformed
+    private void TxtArmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtArmaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField3ActionPerformed
+    }//GEN-LAST:event_TxtArmaActionPerformed
 
-    private void jXTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField4ActionPerformed
+    private void TxtDefensaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtDefensaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField4ActionPerformed
+    }//GEN-LAST:event_TxtDefensaActionPerformed
 
-    private void jXTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField5ActionPerformed
+    private void TxtFuerzaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtFuerzaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField5ActionPerformed
+    }//GEN-LAST:event_TxtFuerzaActionPerformed
 
-    private void jXTextField6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField6ActionPerformed
+    private void TxtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtNombreActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField6ActionPerformed
+    }//GEN-LAST:event_TxtNombreActionPerformed
 
-    private void jXTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXTextField7ActionPerformed
+    private void TxtPoderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtPoderActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXTextField7ActionPerformed
+    }//GEN-LAST:event_TxtPoderActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void TxtHabilidadExtra4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra4ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_TxtHabilidadExtra4ActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void TxtHabilidadExtra1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_TxtHabilidadExtra1ActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void TxtHabilidadExtra2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_TxtHabilidadExtra2ActionPerformed
 
-    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+    private void TxtHabilidadExtra3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra3ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField4ActionPerformed
+    }//GEN-LAST:event_TxtHabilidadExtra3ActionPerformed
 
-    private void jXButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXButton4ActionPerformed
+    private void BtnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLimpiarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jXButton4ActionPerformed
+    }//GEN-LAST:event_BtnLimpiarActionPerformed
 
-    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+    private void CheckBoxHabilidadBooleanaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CheckBoxHabilidadBooleanaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox1ActionPerformed
+    }//GEN-LAST:event_CheckBoxHabilidadBooleanaActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private org.jdesktop.swingx.JXButton BtnActualizar;
+    private org.jdesktop.swingx.JXButton BtnBuscar;
+    private org.jdesktop.swingx.JXButton BtnEliminar;
+    private org.jdesktop.swingx.JXButton BtnGuardar;
+    private org.jdesktop.swingx.JXButton BtnLimpiar;
+    private javax.swing.JButton BtnSubirAvatar;
+    private javax.swing.JCheckBox CheckBoxHabilidadBooleana;
+    private javax.swing.JComboBox<String> ComboClaseSelecionada;
     private javax.swing.JPanel PanelFondoForjaDePersonajes;
     private org.jdesktop.swingx.JXPanel PanelFondoTituloForjaDePersonajes;
     private javax.swing.JScrollPane ScrollPaneFondoForjaDePersonajes;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JTable TableRegistroCombatientes;
+    private org.jdesktop.swingx.JXTextField TxtArma;
+    private org.jdesktop.swingx.JXTextField TxtDefensa;
+    private org.jdesktop.swingx.JXTextField TxtFuerza;
+    private javax.swing.JTextField TxtHabilidadExtra1;
+    private javax.swing.JTextField TxtHabilidadExtra2;
+    private javax.swing.JTextField TxtHabilidadExtra3;
+    private javax.swing.JTextField TxtHabilidadExtra4;
+    private org.jdesktop.swingx.JXTextField TxtId;
+    private org.jdesktop.swingx.JXTextField TxtNombre;
+    private org.jdesktop.swingx.JXTextField TxtPoder;
+    private org.jdesktop.swingx.JXTextField TxtVida;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private org.jdesktop.swingx.JXButton jXButton1;
-    private org.jdesktop.swingx.JXButton jXButton2;
-    private org.jdesktop.swingx.JXButton jXButton3;
-    private org.jdesktop.swingx.JXButton jXButton4;
-    private org.jdesktop.swingx.JXLabel jXLabel1;
-    private org.jdesktop.swingx.JXLabel jXLabel10;
-    private org.jdesktop.swingx.JXLabel jXLabel11;
-    private org.jdesktop.swingx.JXLabel jXLabel12;
-    private org.jdesktop.swingx.JXLabel jXLabel13;
-    private org.jdesktop.swingx.JXLabel jXLabel14;
-    private org.jdesktop.swingx.JXLabel jXLabel2;
     private org.jdesktop.swingx.JXLabel jXLabel3;
     private org.jdesktop.swingx.JXLabel jXLabel4;
-    private org.jdesktop.swingx.JXLabel jXLabel5;
     private org.jdesktop.swingx.JXLabel jXLabel6;
-    private org.jdesktop.swingx.JXLabel jXLabel7;
-    private org.jdesktop.swingx.JXLabel jXLabel8;
-    private org.jdesktop.swingx.JXLabel jXLabel9;
-    private org.jdesktop.swingx.JXTextField jXTextField1;
-    private org.jdesktop.swingx.JXTextField jXTextField2;
-    private org.jdesktop.swingx.JXTextField jXTextField3;
-    private org.jdesktop.swingx.JXTextField jXTextField4;
-    private org.jdesktop.swingx.JXTextField jXTextField5;
-    private org.jdesktop.swingx.JXTextField jXTextField6;
-    private org.jdesktop.swingx.JXTextField jXTextField7;
     private org.jdesktop.swingx.JXLabel lblForjaDePersonajes;
+    private javax.swing.JLabel lblIconoArma;
+    private javax.swing.JLabel lblIconoClase;
+    private javax.swing.JLabel lblImageAvatarCombatiente;
+    private org.jdesktop.swingx.JXLabel lblRegistroArmaCombatiente;
+    private org.jdesktop.swingx.JXLabel lblRegistroClaseCombatiente;
+    private org.jdesktop.swingx.JXLabel lblRegistroCombatientes;
+    private org.jdesktop.swingx.JXLabel lblRegistroDefensaCombatiente;
+    private org.jdesktop.swingx.JXLabel lblRegistroHabilidadExtra1;
+    private org.jdesktop.swingx.JXLabel lblRegistroHabilidadExtra2;
+    private org.jdesktop.swingx.JXLabel lblRegistroHabilidadExtra3;
+    private org.jdesktop.swingx.JXLabel lblRegistroHabilidadExtra4;
+    private org.jdesktop.swingx.JXLabel lblRegistroIdCombatiente;
+    private org.jdesktop.swingx.JXLabel lblRegistroNombreCombatiente;
+    private org.jdesktop.swingx.JXLabel lblRegistroPoderCombatiente;
     // End of variables declaration//GEN-END:variables
+
+    public JXButton getBtnActualizar() {
+        return BtnActualizar;
+    }
+
+    public JXButton getBtnEliminar() {
+        return BtnEliminar;
+    }
+
+    public JXButton getBtnGuardar() {
+        return BtnGuardar;
+    }
+
+    public JXButton getBtnLimpiar() {
+        return BtnLimpiar;
+    }
+
+    public JButton getBtnSubirAvatar() {
+        return BtnSubirAvatar;
+    }
+
+    public JCheckBox getCheckBoxHabilidadBooleana() {
+        return CheckBoxHabilidadBooleana;
+    }
+
+    public JComboBox<String> getComboClaseSelecionada() {
+        return ComboClaseSelecionada;
+    }
+    
+
 }

@@ -57,7 +57,7 @@ public class PersonajeDAO {
         String sql = "UPDATE personajes SET nombre=?, vida=?, vida_maxima=?, fuerza=?, poder=?, defensa=?, arma=?, ruta_imagen=? WHERE id=?";
         // TODO: Implementar PreparedStatement y retornar ps.executeUpdate() > 0
         try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, p.getNombre());
             ps.setString(2, p.getTipoClase());

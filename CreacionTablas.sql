@@ -25,4 +25,4 @@ CREATE TABLE historial_batallas (
     fecha_registro DATETIME NOT NULL
 );
 
-select * from historial_batallas
+select * from personajes 
