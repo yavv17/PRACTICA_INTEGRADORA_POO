@@ -31,7 +31,9 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private List<JLabel> labelsExtra = new ArrayList<>();
     private List<JTextField> camposExtra = new ArrayList<>();
     private FechaUtilidades fechaUtilidades = new FechaUtilidades();
-    private PanelHistorialBatallas PanelHistorialBatallasNuevo;
+    private PanelForjaDePersonajes panelForjaDePersonajes;
+    private PanelCargaDeCombatientes panelCargaDeCombatientes;
+    private PanelHistorialBatallas panelHistorialBatallasNuevo;
     
  
     public String abrirSelectorImagen() { 
@@ -159,8 +161,12 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         restringirSoloNumeros(TxtFuerza);
         restringirSoloNumeros(TxtPoder);
         restringirSoloNumeros(TxtDefensa);
-        PanelHistorialBatallasNuevo = new PanelHistorialBatallas();
-        TabbedPaneArena.addTab("4. Historial Batallas",PanelHistorialBatallasNuevo);
+        panelForjaDePersonajes = new PanelForjaDePersonajes();
+        TabbedPaneArena.addTab("4.- Nuevo Forja de Personajes", panelForjaDePersonajes);
+        panelCargaDeCombatientes = new PanelCargaDeCombatientes();
+        TabbedPaneArena.addTab("5.- Nuevo Carga de Combatientes", panelCargaDeCombatientes);
+        panelHistorialBatallasNuevo = new PanelHistorialBatallas();
+        TabbedPaneArena.addTab("6.- Nuevo Historial Batallas",panelHistorialBatallasNuevo);
         TabbedPaneArena.revalidate();
         TabbedPaneArena.repaint();
         pack();
@@ -610,7 +616,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     }
 
     public PanelHistorialBatallas getPanelHistorialBatallas() {
-        return PanelHistorialBatallasNuevo;
+        return panelHistorialBatallasNuevo;
     }
 
     
@@ -641,7 +647,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     }
 
     public PanelHistorialBatallas getPanelHistorialBatallaNuevo() {
-        return PanelHistorialBatallasNuevo;
+        return panelHistorialBatallasNuevo;
     }
 
     

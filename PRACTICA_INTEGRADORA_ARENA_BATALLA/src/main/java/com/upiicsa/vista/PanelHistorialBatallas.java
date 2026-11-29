@@ -8,9 +8,19 @@ import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.modelo.HistorialBatalla;
 import com.upiicsa.modelo.PersonajeBase;
 import componentes.CombatienteCellRenderer;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
 import java.beans.PropertyChangeListener;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+import org.jdesktop.swingx.JXTableHeader;
+import org.jdesktop.swingx.decorator.ColorHighlighter;
+import org.jdesktop.swingx.decorator.HighlightPredicate;
 import utilidades.FechaUtilidades;
 
 public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
@@ -19,6 +29,8 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
     public PanelHistorialBatallas() {
         initComponents();
         configurarRenderizadores();
+        configurarHeaderTabla();
+        configurarEstiloTabla();
     }
 
     private void configurarRenderizadores() {
@@ -83,7 +95,87 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
             modeloTabla.addRow(fila);
         }
     }
+    
+    private void configurarHeaderTabla() {
 
+        JXTableHeader header =
+                (JXTableHeader) TableBitacora.getTableHeader();
+
+        header.setBackground(new Color(28, 36, 55));
+        header.setForeground(new Color(110, 146, 151));
+        header.setFont(new Font("Segoe UI", Font.BOLD, 12));
+
+        header.setOpaque(true);
+        header.setReorderingAllowed(false);
+
+        // Eliminar bordes del encabezado
+        header.setBorder(BorderFactory.createEmptyBorder());
+
+        // Eliminar el borde del renderizador de cada encabezado
+        for (int i = 0; i < header.getColumnModel().getColumnCount(); i++) {
+
+            header.getColumnModel().getColumn(i)
+                    .setHeaderRenderer((tabla, valor, seleccionado,
+                            tieneFoco, fila, columna) -> {
+
+                        JLabel etiqueta = new JLabel(valor.toString());
+
+                        etiqueta.setOpaque(true);
+                        etiqueta.setBackground(new Color(28, 36, 55));
+                        etiqueta.setForeground(new Color(110, 146, 151));
+                        etiqueta.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                        etiqueta.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
+
+                        return etiqueta;
+                    });
+        }
+    }
+    
+    private void configurarEstiloTabla() {
+       TableBitacora.setIntercellSpacing(new Dimension(0, 0));
+
+       // Quitar bordes de la tabla
+       TableBitacora.setBorder(BorderFactory.createEmptyBorder());
+
+       // Desactivar líneas divisorias
+       TableBitacora.setShowHorizontalLines(false);
+       TableBitacora.setShowVerticalLines(false);
+
+       // Quitar borde del encabezado
+       TableBitacora.getTableHeader().setBorder(
+               BorderFactory.createEmptyBorder()
+       );
+
+       // Desactivar separadores del encabezado
+       TableBitacora.getTableHeader().setResizingAllowed(false);
+
+       // Colores base
+       TableBitacora.setBackground(new Color(15, 23, 42));
+       TableBitacora.setForeground(new Color(110, 146, 151));
+
+       // Colores alternados
+       TableBitacora.setHighlighters(
+               new ColorHighlighter(
+                       HighlightPredicate.EVEN,
+                       new Color(15, 23, 42),
+                       null
+               ),
+               new ColorHighlighter(
+                       HighlightPredicate.ODD,
+                       new Color(19, 27, 46),
+                       null
+               )
+       );
+
+       // Quitar borde del JScrollPane
+       ScrollPaneTablaBitacora.setBorder(
+               BorderFactory.createEmptyBorder()
+       );
+
+        ScrollPaneTablaBitacora.setBorder(
+                BorderFactory.createEmptyBorder()
+        );
+   }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -238,9 +330,9 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
             .addGroup(PanelBitacoraLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addComponent(lblBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(ScrollPaneTablaBitacora)
-                .addContainerGap())
+                .addGap(18, 18, 18)
+                .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(55, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout PanelFondoHistorialBatallasLayout = new javax.swing.GroupLayout(PanelFondoHistorialBatallas);
@@ -269,7 +361,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                 .addComponent(PanelPodio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(PanelBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
         ScrollPaneFondoHistorialBatallas.setViewportView(PanelFondoHistorialBatallas);
