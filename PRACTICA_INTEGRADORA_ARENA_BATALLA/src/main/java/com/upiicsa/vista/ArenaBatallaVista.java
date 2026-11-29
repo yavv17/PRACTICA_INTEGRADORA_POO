@@ -746,11 +746,11 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Arena de Batalla POO - UPIICSA");
-        setBackground(new java.awt.Color(255, 19, 38));
+        setBackground(new java.awt.Color(7, 15, 34));
 
-        PanelFondoTabbedPane.setBackground(new java.awt.Color(255, 255, 255));
+        PanelFondoTabbedPane.setBackground(new java.awt.Color(7, 15, 34));
 
-        TabbedPaneArena.setBackground(new java.awt.Color(255, 155, 255));
+        TabbedPaneArena.setBackground(new java.awt.Color(19, 28, 48));
         TabbedPaneArena.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         TabbedPaneArena.setForeground(new java.awt.Color(241, 245, 249));
         TabbedPaneArena.setPreferredSize(new java.awt.Dimension(1475, 776));
@@ -780,6 +780,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        jScrollPane1.setViewportView(TableRegistroCombatientes);
 
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
@@ -1400,7 +1401,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
                                 .addGroup(PanelCargaCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(PanelCargaCombatientesLayout.createSequentialGroup()
                                         .addGap(13, 13, 13)
-                                        .addComponent(lblImageVersus, javax.swing.GroupLayout.DEFAULT_SIZE, 179, Short.MAX_VALUE)
+                                        .addComponent(lblImageVersus, javax.swing.GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE)
                                         .addGap(18, 18, 18)
                                         .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCargaCombatientesLayout.createSequentialGroup()
@@ -1481,7 +1482,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
                 .addGroup(PanelHistorialBatallasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(calendarioHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 864, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(566, Short.MAX_VALUE))
+                .addContainerGap(582, Short.MAX_VALUE))
         );
         PanelHistorialBatallasLayout.setVerticalGroup(
             PanelHistorialBatallasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1501,12 +1502,12 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         PanelFondoTabbedPane.setLayout(PanelFondoTabbedPaneLayout);
         PanelFondoTabbedPaneLayout.setHorizontalGroup(
             PanelFondoTabbedPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, 1491, Short.MAX_VALUE)
         );
         PanelFondoTabbedPaneLayout.setVerticalGroup(
             PanelFondoTabbedPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelFondoTabbedPaneLayout.createSequentialGroup()
-                .addComponent(TabbedPaneArena, javax.swing.GroupLayout.PREFERRED_SIZE, 797, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, 797, Short.MAX_VALUE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1514,11 +1515,13 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelFondoTabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, 1475, Short.MAX_VALUE)
+            .addComponent(PanelFondoTabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelFondoTabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, 776, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(PanelFondoTabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
