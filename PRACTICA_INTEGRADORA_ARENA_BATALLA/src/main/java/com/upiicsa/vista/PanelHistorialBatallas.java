@@ -5,19 +5,25 @@ import com.upiicsa.modelo.HistorialBatalla;
 import com.upiicsa.modelo.PersonajeBase;
 import componentes.CombatienteCellRenderer;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.beans.PropertyChangeListener;
+import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
+import org.jdesktop.swingx.JXMonthView;
 import org.jdesktop.swingx.JXTableHeader;
 import org.jdesktop.swingx.decorator.ColorHighlighter;
 import org.jdesktop.swingx.decorator.HighlightPredicate;
 import utilidades.FechaUtilidades;
 
 public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
+
     FechaUtilidades fechaUtilidades = new FechaUtilidades();
 
     public PanelHistorialBatallas() {
@@ -25,6 +31,94 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         configurarRenderizadores();
         configurarHeaderTabla();
         configurarEstiloTabla();
+        configurarPanelHoy();
+        configurarCalendario();
+        configurarBotonDatePicker();
+        configurarDatePicker();
+    }
+
+    public void setControlador(PropertyChangeListener listener) {
+        DatePickerFiltroFecha.addPropertyChangeListener("date", listener);
+    }
+
+    private void configurarBotonDatePicker() {
+        DatePickerFiltroFecha.putClientProperty(
+                "FlatLaf.style",
+                "buttonBackground: #1C2437;"
+                + "buttonArrowColor: #6E9297;"
+                + "buttonHoverArrowColor: #E2E8F0;"
+                + "buttonPressedArrowColor: #FFFFFF;"
+                + "arrowType: chevron;"
+                + "padding: 5, 8, 5, 8;"
+                + "borderColor: #334155;"
+        );
+    }
+
+    private void configurarDatePicker() {
+        DatePickerFiltroFecha.getEditor().setEditable(false);
+        
+        DatePickerFiltroFecha.setFormats(
+                new SimpleDateFormat(
+                        "d 'de' MMMM 'de' yyyy",
+                        new Locale("es", "MX")
+                )
+        );
+    }
+
+    private void configurarPanelHoy() {
+
+        // Obtener el panel inferior
+        JPanel panelHoy = DatePickerFiltroFecha.getLinkPanel();
+
+        panelHoy.setBackground(new Color(28, 36, 55));
+        panelHoy.setOpaque(true);
+
+        // Personalizar sus componentes
+        for (Component componente : panelHoy.getComponents()) {
+
+            if (componente instanceof JLabel etiqueta) {
+
+                etiqueta.setForeground(new Color(110, 146, 151));
+
+                etiqueta.setFont(
+                        new Font("Segoe UI", Font.PLAIN, 12)
+                );
+            }
+        }
+    }
+
+    private void configurarCalendario() {
+
+        JXMonthView calendario
+                = DatePickerFiltroFecha.getMonthView();
+
+        // Espaciado de las celdas
+        calendario.setBoxPaddingX(8);
+        calendario.setBoxPaddingY(8);
+
+        // Fondo general
+        calendario.setBackground(new Color(15, 23, 42));
+        calendario.setForeground(new Color(226, 232, 240));
+
+        // Encabezado del mes
+        calendario.setMonthStringBackground(new Color(28, 36, 55));
+        calendario.setMonthStringForeground(new Color(110, 146, 151));
+
+        // Días de la semana
+        calendario.setDaysOfTheWeekForeground(
+                new Color(110, 146, 151)
+        );
+
+        // Día seleccionado
+        calendario.setSelectionBackground(new Color(37, 99, 235));
+        calendario.setSelectionForeground(Color.WHITE);
+
+        // Día actual
+        calendario.setTodayBackground(new Color(56, 189, 248));
+
+        // Espaciado
+        calendario.setBoxPaddingY(5);
+
     }
 
     private void configurarRenderizadores() {
@@ -38,10 +132,6 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         TableBitacora.getColumnModel()
                 .getColumn(2)
                 .setCellRenderer(new CombatienteCellRenderer(false));
-    }
-    
-    public void agregarListenerFecha(PropertyChangeListener listener) {
-        DatePickerFiltroFecha.addPropertyChangeListener("date", listener);
     }
 
     public void agregarBatalla(
@@ -62,23 +152,23 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
             resumen
         });
     }
-    
-    public void refrescarTabla(List<HistorialBatalla> batallas,
-                               GestorArenaModelo modelo) {
 
-        DefaultTableModel modeloTabla =
-                (DefaultTableModel) TableBitacora.getModel();
+    public void refrescarTabla(List<HistorialBatalla> batallas,
+            GestorArenaModelo modelo) {
+
+        DefaultTableModel modeloTabla
+                = (DefaultTableModel) TableBitacora.getModel();
 
         modeloTabla.setRowCount(0);
 
         for (HistorialBatalla batalla : batallas) {
 
-            PersonajeBase ganador =
-                    modelo.buscarPorId(batalla.getIdGanador());
+            PersonajeBase ganador
+                    = modelo.buscarPorId(batalla.getIdGanador());
 
             Object[] fila = {
                 fechaUtilidades.fechaSqlAfechaNormal(
-                    batalla.getFechaRegistro()
+                batalla.getFechaRegistro()
                 ),
                 ganador,
                 batalla.getNombrePerdedor(),
@@ -89,11 +179,11 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
             modeloTabla.addRow(fila);
         }
     }
-    
+
     private void configurarHeaderTabla() {
 
-        JXTableHeader header =
-                (JXTableHeader) TableBitacora.getTableHeader();
+        JXTableHeader header
+                = (JXTableHeader) TableBitacora.getTableHeader();
 
         header.setBackground(new Color(28, 36, 55));
         header.setForeground(new Color(110, 146, 151));
@@ -124,52 +214,53 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                     });
         }
     }
-    
+
     private void configurarEstiloTabla() {
-       TableBitacora.setIntercellSpacing(new Dimension(0, 0));
+        TableBitacora.setIntercellSpacing(new Dimension(0, 0));
 
-       // Quitar bordes de la tabla
-       TableBitacora.setBorder(BorderFactory.createEmptyBorder());
+        // Quitar bordes de la tabla
+        TableBitacora.setBorder(BorderFactory.createEmptyBorder());
 
-       // Desactivar líneas divisorias
-       TableBitacora.setShowHorizontalLines(false);
-       TableBitacora.setShowVerticalLines(false);
+        // Desactivar líneas divisorias
+        TableBitacora.setShowHorizontalLines(false);
+        TableBitacora.setShowVerticalLines(false);
 
-       // Quitar borde del encabezado
-       TableBitacora.getTableHeader().setBorder(
-               BorderFactory.createEmptyBorder()
-       );
+        // Quitar borde del encabezado
+        TableBitacora.getTableHeader().setBorder(
+                BorderFactory.createEmptyBorder()
+        );
 
-       // Desactivar separadores del encabezado
-       TableBitacora.getTableHeader().setResizingAllowed(false);
+        // Desactivar separadores del encabezado
+        TableBitacora.getTableHeader().setResizingAllowed(false);
 
-       // Colores base
-       TableBitacora.setBackground(new Color(15, 23, 42));
-       TableBitacora.setForeground(new Color(110, 146, 151));
+        // Colores base
+        TableBitacora.setBackground(new Color(15, 23, 42));
+        TableBitacora.setForeground(new Color(110, 146, 151));
 
-       // Colores alternados
-       TableBitacora.setHighlighters(
-               new ColorHighlighter(
-                       HighlightPredicate.EVEN,
-                       new Color(15, 23, 42),
-                       null
-               ),
-               new ColorHighlighter(
-                       HighlightPredicate.ODD,
-                       new Color(19, 27, 46),
-                       null
-               )
-       );
+        // Colores alternados
+        TableBitacora.setHighlighters(
+                new ColorHighlighter(
+                        HighlightPredicate.EVEN,
+                        new Color(15, 23, 42),
+                        null
+                ),
+                new ColorHighlighter(
+                        HighlightPredicate.ODD,
+                        new Color(19, 27, 46),
+                        null
+                )
+        );
 
-       // Quitar borde del JScrollPane
-       ScrollPaneTablaBitacora.setBorder(
-               BorderFactory.createEmptyBorder()
-       );
+        // Quitar borde del JScrollPane
+        ScrollPaneTablaBitacora.setBorder(
+                BorderFactory.createEmptyBorder()
+        );
 
         ScrollPaneTablaBitacora.setBorder(
                 BorderFactory.createEmptyBorder()
         );
-   }
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -235,8 +326,9 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
 
         PanelFiltros.setBackground(new java.awt.Color(19, 27, 46));
 
-        DatePickerFiltroFecha.setBackground(new java.awt.Color(6, 14, 32));
+        DatePickerFiltroFecha.setBackground(new java.awt.Color(7, 14, 32));
         DatePickerFiltroFecha.setForeground(new java.awt.Color(255, 255, 255));
+        DatePickerFiltroFecha.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
 
         lblFiltrarPorFecha.setForeground(new java.awt.Color(134, 137, 125));
         lblFiltrarPorFecha.setText("FILTRAR POR FECHA ");
@@ -250,7 +342,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                 .addGap(28, 28, 28)
                 .addGroup(PanelFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblFiltrarPorFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(DatePickerFiltroFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(DatePickerFiltroFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 291, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         PanelFiltrosLayout.setVerticalGroup(

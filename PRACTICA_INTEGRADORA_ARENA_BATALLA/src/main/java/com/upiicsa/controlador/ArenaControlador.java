@@ -47,6 +47,8 @@ public class ArenaControlador implements ActionListener, ChangeListener{
                     ArenaException.validarNumeroPersonajes(personajesActuales.size());
                     vista.initLlenarCombosCombatientes(personajesActuales);
                     prepararCombate();
+                }else if(vista.esPestanaHistorialSeleccionada()){
+                    historialControlador.cargarHistorial();
                 }
             } catch (ArenaException ex) {
                     vista.mostrarAdvertencia(ex.getMessage());

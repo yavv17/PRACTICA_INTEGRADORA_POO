@@ -26,14 +26,22 @@ public class PanelHistorialBatallasControlador
         this.vista = vista;
 
         // Escuchar cambios en el calendario
-        this.vista.agregarListenerFecha(this);
+        this.vista.setControlador(this);
 
-        // Mostrar inicialmente todas las batallas
-        cargarHistorial();
     }
     
-    private void cargarHistorial() {
+    @Override
+    public void propertyChange(PropertyChangeEvent evento) {
 
+        if ("date".equals(evento.getPropertyName())) {
+
+            Date fecha = (Date) evento.getNewValue();
+
+            filtrarPorFecha(fecha);
+        }
+    }
+    
+    void cargarHistorial() {
         try {
             modelo.cargarCombates();
             refrescarTabla();
@@ -79,16 +87,5 @@ public class PanelHistorialBatallasControlador
         }
 
         vista.refrescarTabla(batallasFiltradas, modelo);
-    }
-
-    @Override
-    public void propertyChange(PropertyChangeEvent evento) {
-
-        if ("date".equals(evento.getPropertyName())) {
-
-            Date fecha = (Date) evento.getNewValue();
-
-            filtrarPorFecha(fecha);
-        }
     }
 }
