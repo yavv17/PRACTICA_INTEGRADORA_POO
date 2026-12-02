@@ -11,29 +11,29 @@ import java.util.Map;
 import utilidades.FabricaPersonajes;
 
 public class PersonajeDAO {
+
     private FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
 
     public void insertar(PersonajeBase p) throws SQLException {
         String sql = "INSERT INTO personajes (id, nombre, tipo_clase, vida, vida_maxima, "
-                   + "fuerza, poder, defensa, arma, ruta_imagen, atributos_extra) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "fuerza, poder, defensa, arma, ruta_imagen, atributos_extra) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
             // TODO: Asignar los 11 parámetros con ps.setString(...) y ps.setInt(...)
             // Tip: Usa p.getTipoClase() y serializa los atributos propios en 'atributos_extra'.
             ps.setString(1, p.getId());
             ps.setString(2, p.getNombre());
             ps.setString(3, p.getTipoClase());
             ps.setInt(4, p.getVida());
-            ps.setInt(5,p.getVidaMaxima());
+            ps.setInt(5, p.getVidaMaxima());
             ps.setInt(6, p.getFuerza());
-            ps.setInt(7,p.getPoder());
+            ps.setInt(7, p.getPoder());
             ps.setInt(8, p.getDefensa());
             ps.setString(9, p.getArma());
             ps.setString(10, p.getRutaImagen());
             ps.setString(11, p.getAtributosClaseSerializados());
-            
+
             ps.executeUpdate();
         }
     }
@@ -42,9 +42,7 @@ public class PersonajeDAO {
         List<PersonajeBase> lista = new ArrayList<>();
         String sql = "SELECT * FROM personajes ORDER BY id ASC";
 
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 // TODO: Invocar reconstruirSubclase(rs) y agregar el objeto a 'lista'
                 PersonajeBase nuevo = reconstruirSubclase(rs);
@@ -54,11 +52,31 @@ public class PersonajeDAO {
         return lista;
     }
 
+    public PersonajeBase buscarPorId(String id) throws SQLException {
+        String sql = "SELECT * FROM personajes WHERE id = ?";
+
+        try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return reconstruirSubclase(rs);
+                }
+            }
+        }
+
+        return null;
+    }
+
     public boolean actualizar(PersonajeBase p) throws SQLException {
-        String sql = "UPDATE personajes SET nombre=?, vida=?, vida_maxima=?, fuerza=?, poder=?, defensa=?, arma=?, ruta_imagen=? WHERE id=?";
+        String sql = "UPDATE personajes SET nombre=?, tipo_clase=?, vida=?, vida_maxima=?,"
+                + "fuerza=?, poder=?,defensa=?, arma=?, ruta_imagen=?,"
+                + "atributos_extra=? WHERE id=?";
         // TODO: Implementar PreparedStatement y retornar ps.executeUpdate() > 0
-        try (Connection con = ConexionBD.obtenerConexion();
-            PreparedStatement ps = con.prepareStatement(sql)) {
+
+        try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, p.getNombre());
             ps.setString(2, p.getTipoClase());
@@ -79,8 +97,7 @@ public class PersonajeDAO {
     public boolean eliminar(String id) throws SQLException {
         String sql = "DELETE FROM personajes WHERE id = ?";
         // TODO: Implementar PreparedStatement y retornar ps.executeUpdate() > 0
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, id);
 
             return ps.executeUpdate() > 0;
@@ -94,23 +111,23 @@ public class PersonajeDAO {
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 // TODO: Ejecutar el UPDATE para id1 y luego para id2; confirmar con con.commit()
                 ps.setString(1, armaNueva1);
-                ps.setString(2,id1);
-                
+                ps.setString(2, id1);
+
                 int resultado1 = ps.executeUpdate();
-                
-                if(resultado1 == 0){
+
+                if (resultado1 == 0) {
                     throw new SQLException("No se encontro al primer combatiente");
                 }
-                
+
                 ps.setString(1, armaNueva2);
-                ps.setString(2,id2);
-                
+                ps.setString(2, id2);
+
                 int resultado2 = ps.executeUpdate();
-                
-                if(resultado2 == 0){
+
+                if (resultado2 == 0) {
                     throw new SQLException("No se encontro al segundo combatiente");
                 }
-                
+
                 con.commit();
             } catch (SQLException ex) {
                 con.rollback(); // Revierte ambos cambios ante cualquier error
@@ -118,22 +135,20 @@ public class PersonajeDAO {
             }
         }
     }
-    
+
     public List<CombatientePodioDTO> obtenerTopTresVictorias() throws SQLException {
 
         List<CombatientePodioDTO> podio = new ArrayList<>();
 
         String sql = "SELECT p.*, COUNT(h.id) AS total_victorias "
-                   + "FROM personajes p "
-                   + "INNER JOIN historial_batallas h "
-                   + "ON p.id = h.id_ganador "
-                   + "GROUP BY p.id "
-                   + "ORDER BY total_victorias DESC, p.nombre ASC "
-                   + "LIMIT 3";
+                + "FROM personajes p "
+                + "INNER JOIN historial_batallas h "
+                + "ON p.id = h.id_ganador "
+                + "GROUP BY p.id "
+                + "ORDER BY total_victorias DESC, p.nombre ASC "
+                + "LIMIT 3";
 
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
 
@@ -148,7 +163,6 @@ public class PersonajeDAO {
         return podio;
     }
 
-
     private PersonajeBase reconstruirSubclase(ResultSet rs) throws SQLException {
 
         String tipo = rs.getString("tipo_clase");
@@ -159,7 +173,8 @@ public class PersonajeDAO {
         try {
             atributos = new ObjectMapper().readValue(
                     json,
-                    new TypeReference<Map<String, Object>>() {}
+                    new TypeReference<Map<String, Object>>() {
+            }
             );
 
         } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
@@ -182,5 +197,5 @@ public class PersonajeDAO {
                 atributos
         );
     }
-    
+
 }

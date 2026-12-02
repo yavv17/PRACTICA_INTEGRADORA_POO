@@ -131,8 +131,6 @@ public abstract class PersonajeBase {
         this.rutaImagen = rutaImagen;
     }
     
-    
-
     @Override
     public String toString() {
         return id + " " + nombre + " (" + getTipoClase() + ")" ;

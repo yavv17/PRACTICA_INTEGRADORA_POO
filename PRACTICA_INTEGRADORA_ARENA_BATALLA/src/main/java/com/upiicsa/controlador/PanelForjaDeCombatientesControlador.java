@@ -1,5 +1,6 @@
 package com.upiicsa.controlador;
 
+import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.validacion.ValidadorPersonaje;
 import com.upiicsa.vista.PanelForjaDePersonajes;
@@ -46,19 +47,22 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
                 String ruta = vista.abrirSelectorImagen();
 
-                if (ruta != null && ValidadorPersonaje.esImagenValida(ruta)) {
-                    rutaAvatarActual = ruta;
-                } else if (ruta == null) {
-                    rutaAvatarActual = "";
+                if (ruta != null) {
+
+                    if (ValidadorPersonaje.esImagenValida(ruta)) {
+                        rutaAvatarActual = ruta;
+                    } else {
+                        vista.mostrarAdvertencia("La imagen seleccionada no es valida.");
+                    }
                 }
 
             } else if (fuente == vista.getBtnGuardar()) {
 
-                registrarCombatiente();
+                gestionarCombatiente(false);
 
             } else if (fuente == vista.getBtnActualizar()) {
 
-                actualizarCombatiente();
+                gestionarCombatiente(true);
 
             } else if (fuente == vista.getBtnEliminar()) {
 
@@ -68,6 +72,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
                 limpiarFormulario();
 
+            } else if (fuente == vista.getBtnBuscar()) {
+                buscarPersonaje();
             } else if (fuente == vista.getComboClaseSelecionada()) {
                 vista.actualizarElementosClase();
             }
@@ -78,6 +84,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                     "Error numérico: Verifica que los campos no estén vacíos."
             );
 
+        }catch(PersonajeException ex){
+            vista.mostrarAdvertencia(ex.getMessage());
         } catch (IllegalArgumentException ex) {
 
             vista.mostrarAdvertencia(ex.getMessage());
@@ -88,48 +96,51 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         }
     }
 
-    private void registrarCombatiente() throws SQLException {
-
+    private void gestionarCombatiente(boolean actualizar) throws SQLException {
         String clase = vista.obtenerClaseSeleccionada();
         String id = asignarID();
+
+        // Comprobamos que el personaje exista cuando se trata de actualizar.
+        if (actualizar && modelo.buscarPorId(id) == null) {
+            vista.mostrarError(
+                    "Error: El ID " + id
+                    + " no se encuentra dentro de la lista."
+            );
+            return;
+        }
 
         String nombre = vista.obtenerNombreCapturado();
         int vida = vista.obtenerVidaCapturada();
         int fuerza = vista.obtenerFuerzaCapturada();
         int poder = vista.obtenerPoderCapturado();
         int defensa = vista.obtenerDefensaCapturada();
-
         String arma = vista.obtenerArmaCapturada();
 
-        String[] habilidades = vista.obtenerHabilidadesExtra();
-
-        String habilidadExtra1 = habilidades[0];
-        String habilidadExtra2 = habilidades[1];
-        String habilidadExtra3 = habilidades[2];
-        String habilidadExtra4 = habilidades[3];
-
-        String ruta = obtenerRutaImagen(clase);
-
-        if (!ValidadorPersonaje.esNombreValido(nombre)) {
-            throw new IllegalArgumentException("Nombre inválido.");
-        }
-
-        ValidadorPersonaje.validarEstadisticas(
-                clase,
-                vida,
-                fuerza,
-                poder,
-                defensa,
-                arma,
-                habilidadExtra1,
-                habilidadExtra2,
-                habilidadExtra3,
-                habilidadExtra4
+        // Validamos los datos generales.
+        validarDatosGenerales(
+                nombre, vida, fuerza, poder, defensa, arma
         );
 
+        // Obtenemos y validamos las habilidades específicas.
+        List<String> habilidades = validarHabilidadesEspeciales(clase);
+
+        String ruta = obtenerRutaImagen(clase);
         String urlImagen = subirAvatar(id);
 
-        PersonajeBase nuevo = crearInstanciaSegunClase(
+        if (urlImagen != null && !urlImagen.isBlank()) {
+            ruta = urlImagen;
+        } else if (rutaAvatarActual != null
+                && !rutaAvatarActual.isBlank()
+                && !rutaAvatarActual.startsWith("http://")
+                && !rutaAvatarActual.startsWith("https://")) {
+
+            throw new IllegalArgumentException(
+                    "No fue posible subir la imagen a ImageKit."
+            );
+        }
+
+        // Construimos el personaje con los datos capturados.
+        PersonajeBase personaje = crearInstanciaSegunClase(
                 clase,
                 id,
                 nombre,
@@ -139,46 +150,37 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                 defensa,
                 arma,
                 ruta,
-                habilidadExtra1,
-                habilidadExtra2,
-                habilidadExtra3,
-                habilidadExtra4
+                habilidades
         );
 
-        nuevo.setRutaImagen(urlImagen);
+        boolean resultado;
 
-        modelo.agregar(nuevo);
-
-        vista.mostrarMensaje(
-                "Combatiente registrado exitosamente."
-        );
-
-        vista.refrescarTabla(modelo.obtenerTodos());
-
-        limpiarFormulario();
-    }
-
-    private void actualizarCombatiente() throws SQLException {
-
-        String id = asignarID();
-
-        PersonajeBase actual = modelo.buscarPorId(id);
-
-        if (actual == null) {
-            vista.mostrarError(
-                    "Error: El ID " + id
-                    + " no se encuentra dentro de la lista."
-            );
-            return;
+        if (actualizar) {
+            resultado = modelo.actualizar(personaje);
+        } else {
+            modelo.agregar(personaje);
+            resultado = true;
         }
 
-        /*
-         * PENDIENTE:
-         * Aquí se implementará la actualización de los atributos
-         * del personaje existente.
-         *
-         * Tu código original todavía no contiene esa implementación.
-         */
+        if (resultado) {
+
+            vista.mostrarMensaje(
+                    actualizar
+                            ? "Combatiente actualizado exitosamente."
+                            : "Combatiente registrado exitosamente."
+            );
+
+            vista.refrescarTabla(modelo.obtenerTodos());
+            limpiarFormulario();
+
+        } else {
+
+            vista.mostrarError(
+                    actualizar
+                            ? "No fue posible actualizar el combatiente."
+                            : "No fue posible registrar el combatiente."
+            );
+        }
     }
 
     private void eliminarCombatiente() throws SQLException {
@@ -235,14 +237,33 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         }
     }
 
+    private void buscarPersonaje() throws SQLException {
+
+        String id = asignarID();
+
+        PersonajeBase personaje = modelo.buscarPersonajeBD(id);
+
+        if (personaje == null) {
+            vista.mostrarError(
+                    "No se encontró ningún combatiente con el ID " + id
+            );
+            return;
+        }
+        rutaAvatarActual = personaje.getRutaImagen();
+
+        vista.actualizarPersonajeBuscado(personaje);
+
+        vista.mostrarMensaje("Combatiente encontrado correctamente.");
+    }
+
     private String asignarID() {
 
         String id = vista.obtenerIdCapturado();
 
         if (!ValidadorPersonaje.esIdValido(id)) {
 
-            throw new IllegalArgumentException(
-                    "Formato de ID inválido. Utiliza PER-000."
+            throw new PersonajeException(
+                    "Formato de ID invalido. Utiliza PER-000."
             );
         }
 
@@ -272,10 +293,12 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             int defensa,
             String arma,
             String rutaImagen,
-            String habilidadExtra1,
-            String habilidadExtra2,
-            String habilidadExtra3,
-            String habilidadExtra4) {
+            List<String> habilidades) {
+
+        String habilidadExtra1 = habilidades.get(0);
+        String habilidadExtra2 = habilidades.get(1);
+        String habilidadExtra3 = habilidades.get(2);
+        String habilidadExtra4 = habilidades.get(3);
 
         Map<String, Object> atributos = new HashMap<>();
 
@@ -322,10 +345,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                 break;
 
             case "Polinene":
-                atributos.put(
-                        "cantidadPolimonedas",
-                        Integer.parseInt(habilidadExtra1)
-                );
+                atributos.put("cantidadPolimonedas", Integer.parseInt(habilidadExtra1));
                 atributos.put("inteligencia", Integer.parseInt(habilidadExtra2));
                 atributos.put("tamear", vista.obtenerHabilidadBooleana());
                 break;
@@ -366,7 +386,11 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     private String subirAvatar(String idPersonaje) {
 
-        if (rutaAvatarActual == null || rutaAvatarActual.isBlank()) {
+        if (rutaAvatarActual == null
+                || rutaAvatarActual.isBlank()
+                || rutaAvatarActual.startsWith("http://")
+                || rutaAvatarActual.startsWith("https://")) {
+
             return "";
         }
 
@@ -383,6 +407,36 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                 nuevoNombre
         );
     }
-    
-    
+
+    private void validarDatosGenerales(
+            String nombre,
+            int vida,
+            int fuerza,
+            int poder,
+            int defensa,
+            String arma) {
+
+        if (!ValidadorPersonaje.esNombreValido(nombre)) {
+            throw new PersonajeException("Nombre invalido.");
+        }
+
+        ValidadorPersonaje.validarEstadisticasGenerales(
+                vida,
+                fuerza,
+                poder,
+                defensa,
+                arma
+        );
+    }
+
+    private List<String> validarHabilidadesEspeciales(String clase) {
+        List<String> habilidadesCapturadas = vista.obtenerHabilidadesExtra();
+
+        ValidadorPersonaje.validarHabilidadesEspeciales(
+                clase,
+                habilidadesCapturadas
+        );
+
+        return habilidadesCapturadas;
+    }
 }

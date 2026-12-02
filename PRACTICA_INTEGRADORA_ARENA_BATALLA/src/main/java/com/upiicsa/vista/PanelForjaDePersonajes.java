@@ -1,7 +1,10 @@
 package com.upiicsa.vista;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.upiicsa.modelo.ClaseCombatiente;
 import com.upiicsa.modelo.PersonajeBase;
+import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.awt.Image;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -9,6 +12,7 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -20,11 +24,23 @@ import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import org.jdesktop.swingx.JXButton;
+import utilidades.ImagenUtilidades;
 
 public final class PanelForjaDePersonajes extends javax.swing.JPanel {
+
     private final DefaultTableModel modeloTabla;
     private final List<JLabel> labelsExtra = new ArrayList<>();
     private final List<JTextField> camposExtra = new ArrayList<>();
+    private final ImagenUtilidades imagenUtilidades = new ImagenUtilidades();
+
+    private final KeyAdapter listenerNumerico = new KeyAdapter() {
+        @Override
+        public void keyTyped(KeyEvent e) {
+            if (!Character.isDigit(e.getKeyChar())) {
+                e.consume();
+            }
+        }
+    };
 
     public PanelForjaDePersonajes() {
         initComponents();
@@ -72,14 +88,11 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
     }
 
     public void restringirSoloNumeros(JTextField campo) {
-        campo.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-                if (!Character.isDigit(e.getKeyChar())) {
-                    e.consume();
-                }
-            }
-        });
+        campo.addKeyListener(listenerNumerico);
+    }
+
+    public void permitirTexto(JTextField campo) {
+        campo.removeKeyListener(listenerNumerico);
     }
 
     public void refrescarTabla(List<PersonajeBase> lista) {
@@ -185,13 +198,18 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
 
         for (int i = 0; i < nHabExtra; i++) {
 
-            labelsExtra.get(i).setText(
-                    ClaseCombatiente.valueOf(claseSeleccionada.toUpperCase())
-                            .getAtributos()[i]
-            );
+            String atributo = atributos[i];
+
+            labelsExtra.get(i).setText(atributo);
 
             labelsExtra.get(i).setVisible(true);
             camposExtra.get(i).setVisible(true);
+
+            if (esAtributoNumerico(atributo)) {
+                restringirSoloNumeros(camposExtra.get(i));
+            } else {
+                permitirTexto(camposExtra.get(i));
+            }
         }
 
         for (int i = nHabExtra; i < nMaxExtra; i++) {
@@ -213,65 +231,90 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         repaint();
     }
 
-    public String obtenerIdCapturado() {
-        return TxtId.getText();
-    }
+    public void actualizarPersonajeBuscado(PersonajeBase personaje) {
 
-    public String obtenerClaseSeleccionada() {
-        return (String) getComboClaseSelecionada().getSelectedItem();
-    }
+        ComboClaseSelecionada.setSelectedItem(personaje.getTipoClase());
 
-    public String obtenerNombreCapturado() {
-        return TxtNombre.getText();
-    }
+        actualizarElementosClase();
 
-    public int obtenerVidaCapturada() {
-        return Integer.parseInt(TxtVida.getText());
-    }
+        TxtId.setText(personaje.getId());
+        TxtNombre.setText(personaje.getNombre());
+        TxtVida.setText(String.valueOf(personaje.getVida()));
+        TxtFuerza.setText(String.valueOf(personaje.getFuerza()));
+        TxtPoder.setText(String.valueOf(personaje.getPoder()));
+        TxtDefensa.setText(String.valueOf(personaje.getDefensa()));
+        TxtArma.setText(personaje.getArma());
 
-    public int obtenerFuerzaCapturada() {
-        return Integer.parseInt(TxtFuerza.getText());
-    }
+        try {
 
-    public int obtenerPoderCapturado() {
-        return Integer.parseInt(TxtPoder.getText());
-    }
+            ObjectMapper mapper = new ObjectMapper();
 
-    public int obtenerDefensaCapturada() {
-        return Integer.parseInt(TxtDefensa.getText());
-    }
+            Map<String, Object> atributos = mapper.readValue(
+                    personaje.getAtributosClaseSerializados(),
+                    new TypeReference<Map<String, Object>>() {
+            }
+            );
 
-    public String obtenerArmaCapturada() {
-        return TxtArma.getText();
-    }
+            String clase = personaje.getTipoClase();
 
-    public String[] obtenerHabilidadesExtra() {
+            // Cargar atributos adicionales.
+            for (int i = 0; i < ClaseCombatiente.valueOf(
+                    clase.toUpperCase()
+            ).getAtributos().length; i++) {
 
-        String[] habilidades = {
-            "Vacio", "Vacio", "Vacio", "Vacio"
-        };
+                String clave = obtenerClaveAtributo(clase, i);
 
-        if (TxtHabilidadExtra1.isVisible()) {
-            habilidades[0] = TxtHabilidadExtra1.getText();
+                camposExtra.get(i).setText(
+                        String.valueOf(atributos.get(clave))
+                );
+            }
+
+            // Cargar atributo booleano.
+            String claveBooleana = null;
+
+            switch (clase) {
+                case "Caballero":
+                    claveBooleana = "escudo";
+                    break;
+
+                case "Polinene":
+                    claveBooleana = "tamear";
+                    break;
+
+                case "Saiyan":
+                    claveBooleana = "cola";
+                    break;
+            }
+
+            if (claveBooleana != null) {
+                CheckBoxHabilidadBooleana.setSelected(
+                        Boolean.parseBoolean(
+                                String.valueOf(atributos.get(claveBooleana))
+                        )
+                );
+            }
+
+        } catch (Exception ex) {
+            mostrarError(
+                    "Error al recuperar los atributos: " + ex.getMessage()
+            );
+            return;
         }
 
-        if (TxtHabilidadExtra2.isVisible()) {
-            habilidades[1] = TxtHabilidadExtra2.getText();
+        ImageIcon avatar = imagenUtilidades.escalarImagen(
+                personaje.getRutaImagen(),
+                120,
+                120
+        );
+
+        if (avatar != null) {
+            lblImageAvatarCombatiente.setIcon(avatar);
+        } else {
+            lblImageAvatarCombatiente.setIcon(null);
         }
 
-        if (TxtHabilidadExtra3.isVisible()) {
-            habilidades[2] = TxtHabilidadExtra3.getText();
-        }
-
-        if (TxtHabilidadExtra4.isVisible()) {
-            habilidades[3] = TxtHabilidadExtra4.getText();
-        }
-
-        return habilidades;
-    }
-
-    public boolean obtenerHabilidadBooleana() {
-        return getCheckBoxHabilidadBooleana().isSelected();
+        revalidate();
+        repaint();
     }
 
     @SuppressWarnings("unchecked")
@@ -349,7 +392,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         lblRegistroCombatientes.setText("Registro de Combatiente");
         lblRegistroCombatientes.setFont(new java.awt.Font("Sora", 1, 18)); // NOI18N
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_primero.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_primero.png"))); // NOI18N
         jLabel2.setText("jLabel2");
 
         BtnSubirAvatar.setBackground(new java.awt.Color(23, 31, 50));
@@ -381,7 +424,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
             }
         });
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_vidav.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_vidav.png"))); // NOI18N
         jLabel3.setText("jLabel3");
 
         jXLabel4.setBackground(new java.awt.Color(145, 154, 169));
@@ -417,7 +460,6 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
 
         TxtDefensa.setBackground(new java.awt.Color(7, 14, 32));
         TxtDefensa.setForeground(new java.awt.Color(145, 154, 169));
-        TxtDefensa.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         TxtDefensa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TxtDefensaActionPerformed(evt);
@@ -431,7 +473,6 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
 
         TxtFuerza.setBackground(new java.awt.Color(7, 14, 32));
         TxtFuerza.setForeground(new java.awt.Color(199, 162, 107));
-        TxtFuerza.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         TxtFuerza.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TxtFuerzaActionPerformed(evt);
@@ -443,7 +484,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         lblRegistroNombreCombatiente.setText("Nombre");
         lblRegistroNombreCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        lblIconoClase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_clase.png"))); // NOI18N
+        lblIconoClase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_clase.png"))); // NOI18N
 
         lblImageAvatarCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
         lblImageAvatarCombatiente.setForeground(new java.awt.Color(214, 222, 245));
@@ -460,7 +501,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         lblRegistroArmaCombatiente.setText("Arma");
         lblRegistroArmaCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        lblIconoArma.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_arrmas.png"))); // NOI18N
+        lblIconoArma.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_arrmas.png"))); // NOI18N
         lblIconoArma.setText("jLabel5");
 
         TxtNombre.setBackground(new java.awt.Color(7, 14, 32));
@@ -473,7 +514,6 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
 
         TxtPoder.setBackground(new java.awt.Color(7, 14, 32));
         TxtPoder.setForeground(new java.awt.Color(65, 156, 187));
-        TxtPoder.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         TxtPoder.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TxtPoderActionPerformed(evt);
@@ -748,7 +788,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
                     .addComponent(BtnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_icono_espadass.png"))); // NOI18N
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_espadass.png"))); // NOI18N
         jLabel6.setText("jLabel6");
 
         javax.swing.GroupLayout PanelFondoTituloForjaDePersonajesLayout = new javax.swing.GroupLayout(PanelFondoTituloForjaDePersonajes);
@@ -1003,6 +1043,127 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
     public JComboBox<String> getComboClaseSelecionada() {
         return ComboClaseSelecionada;
     }
-    
+
+    public JXButton getBtnBuscar() {
+        return BtnBuscar;
+    }
+
+    public String obtenerIdCapturado() {
+        return TxtId.getText();
+    }
+
+    public String obtenerClaseSeleccionada() {
+        return (String) getComboClaseSelecionada().getSelectedItem();
+    }
+
+    public String obtenerNombreCapturado() {
+        return TxtNombre.getText();
+    }
+
+    public int obtenerVidaCapturada() {
+        return Integer.parseInt(TxtVida.getText());
+    }
+
+    public int obtenerFuerzaCapturada() {
+        return Integer.parseInt(TxtFuerza.getText());
+    }
+
+    public int obtenerPoderCapturado() {
+        return Integer.parseInt(TxtPoder.getText());
+    }
+
+    public int obtenerDefensaCapturada() {
+        return Integer.parseInt(TxtDefensa.getText());
+    }
+
+    public String obtenerArmaCapturada() {
+        return TxtArma.getText();
+    }
+
+    public List<String> obtenerHabilidadesExtra() {
+
+        List<String> habilidades = new ArrayList<>(
+                List.of("Vacio", "Vacio", "Vacio", "Vacio")
+        );
+
+        if (TxtHabilidadExtra1.isVisible()) {
+            habilidades.set(0, TxtHabilidadExtra1.getText());
+        }
+
+        if (TxtHabilidadExtra2.isVisible()) {
+            habilidades.set(1, TxtHabilidadExtra2.getText());
+        }
+
+        if (TxtHabilidadExtra3.isVisible()) {
+            habilidades.set(2, TxtHabilidadExtra3.getText());
+        }
+
+        if (TxtHabilidadExtra4.isVisible()) {
+            habilidades.set(3, TxtHabilidadExtra4.getText());
+        }
+
+        return habilidades;
+    }
+
+    public boolean obtenerHabilidadBooleana() {
+        return getCheckBoxHabilidadBooleana().isSelected();
+    }
+
+    private String obtenerClaveAtributo(String clase, int indice) {
+
+        switch (clase) {
+
+            case "Arquero":
+                return new String[]{"rango", "municion"}[indice];
+
+            case "Barbaro":
+                return new String[]{"estamina", "resistencia", "armaAdicional"}[indice];
+
+            case "Bardo":
+                return new String[]{"inspiracion"}[indice];
+
+            case "Caballero":
+                return new String[]{"armadura", "resistencia", "criaturaApoyo"}[indice];
+
+            case "Golem":
+                return new String[]{"resistencia", "elemento"}[indice];
+
+            case "Ninfa":
+                return new String[]{"elemento", "nivelSeduccion", "experiencia"}[indice];
+
+            case "Orco":
+                return new String[]{"colmillos", "tamano", "color", "aditamento"}[indice];
+
+            case "Polinene":
+                return new String[]{"cantidadPolimonedas", "inteligencia"}[indice];
+
+            case "Saiyan":
+                return new String[]{"celulasZ", "zenkai", "ki"}[indice];
+
+            case "Stand":
+                return new String[]{"rango", "tipo", "frase", "usuario"}[indice];
+
+            default:
+                throw new IllegalArgumentException("Clase desconocida: " + clase);
+        }
+    }
+
+    private boolean esAtributoNumerico(String atributo) {
+        try {
+            RangoEstadistica.valueOf(
+                    atributo.toUpperCase()
+                            .replace(" ", "_")
+                            .replace("Ó", "O")
+                            .replace("Í", "I")
+                            .replace("É", "E")
+                            .replace("Á", "A")
+                            .replace("Ú", "U")
+            );
+
+            return true;
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+    }
 
 }

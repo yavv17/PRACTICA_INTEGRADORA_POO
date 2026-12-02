@@ -360,7 +360,7 @@
                     <Component class="javax.swing.JLabel" name="jLabel2">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/imagenes/Image_icono_primero.png"/>
+                          <Image iconType="3" name="/iconos/Image_icono_primero.png"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="jLabel2"/>
                       </Properties>
@@ -427,7 +427,7 @@
                     <Component class="javax.swing.JLabel" name="jLabel3">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/imagenes/Image_icono_vidav.png"/>
+                          <Image iconType="3" name="/iconos/Image_icono_vidav.png"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="jLabel3"/>
                       </Properties>
@@ -508,7 +508,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="a9" green="9a" red="91" type="rgb"/>
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
                       </Properties>
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="TxtDefensaActionPerformed"/>
@@ -536,7 +535,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6b" green="a2" red="c7" type="rgb"/>
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
                       </Properties>
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="TxtFuerzaActionPerformed"/>
@@ -559,7 +557,7 @@
                     <Component class="javax.swing.JLabel" name="lblIconoClase">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/imagenes/Image_icono_clase.png"/>
+                          <Image iconType="3" name="/iconos/Image_icono_clase.png"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -616,7 +614,7 @@
                     <Component class="javax.swing.JLabel" name="lblIconoArma">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/imagenes/Image_icono_arrmas.png"/>
+                          <Image iconType="3" name="/iconos/Image_icono_arrmas.png"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="jLabel5"/>
                       </Properties>
@@ -642,7 +640,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="bb" green="9c" red="41" type="rgb"/>
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
                       </Properties>
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="TxtPoderActionPerformed"/>
@@ -887,7 +884,7 @@
                 <Component class="javax.swing.JLabel" name="jLabel6">
                   <Properties>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                      <Image iconType="3" name="/imagenes/Image_icono_espadass.png"/>
+                      <Image iconType="3" name="/iconos/Image_icono_espadass.png"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="jLabel6"/>
                   </Properties>
