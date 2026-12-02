@@ -2,18 +2,21 @@ package com.upiicsa.controlador;
 
 import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.modelo.HistorialBatalla;
+import com.upiicsa.persistencia.DTO.CombatientePodioDTO;
 import com.upiicsa.vista.PanelHistorialBatallas;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import javax.swing.JOptionPane;
 
 public class PanelHistorialBatallasControlador
-        implements PropertyChangeListener {
+    implements PropertyChangeListener {
 
     private final GestorArenaModelo modelo;
     private final PanelHistorialBatallas vista;
@@ -62,6 +65,9 @@ public class PanelHistorialBatallasControlador
         List<HistorialBatalla> batallas = modelo.obtenerCombates();
 
         vista.refrescarTabla(batallas, modelo);
+        
+        actualizarDatosEstadisticasBatallas();
+        actualizarPodio();
     }
 
     private void filtrarPorFecha(Date fecha) {
@@ -87,5 +93,42 @@ public class PanelHistorialBatallasControlador
         }
 
         vista.refrescarTabla(batallasFiltradas, modelo);
+    }
+    
+    private void actualizarDatosEstadisticasBatallas() {
+        List<HistorialBatalla> batallas = modelo.obtenerCombates();
+
+        // Total de batallas registradas.
+        vista.actualizarTotalBatallas(batallas.size());
+
+        // Buscar la batalla con mayor cantidad de turnos.
+        HistorialBatalla batallaMasLarga = null;
+
+        for (HistorialBatalla batalla : batallas) {
+
+            if (batallaMasLarga == null
+                    || batalla.getTurnosTotales()
+                    > batallaMasLarga.getTurnosTotales()) {
+
+                batallaMasLarga = batalla;
+            }
+        }
+
+        vista.actualizarBatallaMasLarga(batallaMasLarga);
+    }
+    
+    
+    private void actualizarPodio(){
+        try{
+            List<CombatientePodioDTO> podio = modelo.obtenerTopTres();
+            vista.actualizarPodio(podio);
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(
+                    vista,
+                    "Error al obtener el podio : " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 }

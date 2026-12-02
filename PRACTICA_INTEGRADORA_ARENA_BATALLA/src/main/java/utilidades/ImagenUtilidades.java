@@ -1,7 +1,13 @@
+
 package utilidades;
 
 import java.awt.Image;
+import java.io.File;
+import java.net.URI;
+import java.net.URL;
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+import java.awt.image.BufferedImage;
 
 public class ImagenUtilidades {
 
@@ -10,30 +16,47 @@ public class ImagenUtilidades {
             int anchoMaximo,
             int altoMaximo) {
 
-        ImageIcon iconoOriginal = new ImageIcon(ruta);
-
-        int anchoOriginal = iconoOriginal.getIconWidth();
-        int altoOriginal = iconoOriginal.getIconHeight();
-
-        if (anchoOriginal <= 0 || altoOriginal <= 0) {
+        if (ruta == null || ruta.isBlank()) {
             return null;
         }
 
-        double escala = Math.min(
-                (double) anchoMaximo / anchoOriginal,
-                (double) altoMaximo / altoOriginal
-        );
+        try {
+            BufferedImage imagenOriginal;
 
-        int nuevoAncho = (int) (anchoOriginal * escala);
-        int nuevoAlto = (int) (altoOriginal * escala);
+            if (ruta.startsWith("http://") || ruta.startsWith("https://")) {
+                URL url = URI.create(ruta).toURL();
+                imagenOriginal = ImageIO.read(url);
+            } else {
+                imagenOriginal = ImageIO.read(new File(ruta));
+            }
 
-        Image imagenEscalada = iconoOriginal.getImage()
-                .getScaledInstance(
-                        nuevoAncho,
-                        nuevoAlto,
-                        Image.SCALE_SMOOTH
-                );
+            if (imagenOriginal == null) {
+                return null;
+            }
 
-        return new ImageIcon(imagenEscalada);
+            int anchoOriginal = imagenOriginal.getWidth();
+            int altoOriginal = imagenOriginal.getHeight();
+
+            double escala = Math.min(
+                    (double) anchoMaximo / anchoOriginal,
+                    (double) altoMaximo / altoOriginal
+            );
+
+            int nuevoAncho = Math.max(1, (int) (anchoOriginal * escala));
+            int nuevoAlto = Math.max(1, (int) (altoOriginal * escala));
+
+            Image imagenEscalada = imagenOriginal.getScaledInstance(
+                    nuevoAncho,
+                    nuevoAlto,
+                    Image.SCALE_SMOOTH
+            );
+
+            return new ImageIcon(imagenEscalada);
+
+        } catch (Exception e) {
+            System.err.println("Error al cargar imagen: " + ruta);
+            e.printStackTrace();
+            return null;
+        }
     }
 }

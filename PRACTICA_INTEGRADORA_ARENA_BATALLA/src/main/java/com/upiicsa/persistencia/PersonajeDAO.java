@@ -6,6 +6,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import com.upiicsa.modelo.*;
+import com.upiicsa.persistencia.DTO.CombatientePodioDTO;
 import java.util.Map;
 import utilidades.FabricaPersonajes;
 
@@ -116,6 +117,35 @@ public class PersonajeDAO {
                 throw ex;
             }
         }
+    }
+    
+    public List<CombatientePodioDTO> obtenerTopTresVictorias() throws SQLException {
+
+        List<CombatientePodioDTO> podio = new ArrayList<>();
+
+        String sql = "SELECT p.*, COUNT(h.id) AS total_victorias "
+                   + "FROM personajes p "
+                   + "INNER JOIN historial_batallas h "
+                   + "ON p.id = h.id_ganador "
+                   + "GROUP BY p.id "
+                   + "ORDER BY total_victorias DESC, p.nombre ASC "
+                   + "LIMIT 3";
+
+        try (Connection con = ConexionBD.obtenerConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                PersonajeBase personaje = reconstruirSubclase(rs);
+
+                long victorias = rs.getLong("total_victorias");
+
+                podio.add(new CombatientePodioDTO(personaje, victorias));
+            }
+        }
+
+        return podio;
     }
 
 
