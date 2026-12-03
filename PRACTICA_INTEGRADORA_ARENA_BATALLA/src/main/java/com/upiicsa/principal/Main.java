@@ -4,8 +4,11 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import com.upiicsa.controlador.ArenaControlador;
 import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.vista.ArenaBatallaVista;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JFrame;
 import javax.swing.UIManager;
 import servicios.ImageKitServicio;
@@ -61,7 +64,11 @@ public class Main {
             );
 
 
-            ArenaControlador controlador = new ArenaControlador(modelo, vista);
+            try {
+                ArenaControlador controlador = new ArenaControlador(modelo, vista);
+            } catch (IOException ex) {
+                Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+            }
 
             vista.setLocationRelativeTo(null);
             vista.setVisible(true);

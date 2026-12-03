@@ -178,4 +178,39 @@ public class GestorArenaModelo {
         return personajeDAO.obtenerTopTresVictorias();
     }
 
+    public void intercambiarArmas() throws SQLException {
+
+        if (combatiente1 == null || combatiente2 == null) {
+            throw new IllegalStateException(
+                    "No hay dos combatientes seleccionados."
+            );
+        }
+
+        // Obtener las armas actuales
+        String arma1 = combatiente1.getArma();
+        String arma2 = combatiente2.getArma();
+
+        // Persistir el intercambio en la base de datos
+        personajeDAO.intercambiarArmas(
+                combatiente1.getId(), arma2,
+                combatiente2.getId(), arma1
+        );
+
+        // Actualizar las copias utilizadas durante el combate
+        combatiente1.setArma(arma2);
+        combatiente2.setArma(arma1);
+
+        // Actualizar los personajes originales del roster
+        PersonajeBase original1 = buscarPorId(combatiente1.getId());
+        PersonajeBase original2 = buscarPorId(combatiente2.getId());
+
+        if (original1 != null) {
+            original1.setArma(arma2);
+        }
+
+        if (original2 != null) {
+            original2.setArma(arma1);
+        }
+    }
+
 }

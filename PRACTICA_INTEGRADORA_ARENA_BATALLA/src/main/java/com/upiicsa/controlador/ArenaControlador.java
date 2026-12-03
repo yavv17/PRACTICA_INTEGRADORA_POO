@@ -16,6 +16,7 @@ public class ArenaControlador implements ActionListener, ChangeListener{
     private final ArenaBatallaVista vista;
     private final PanelForjaDeCombatientesControlador forjaControlador;
     private final PanelHistorialBatallasControlador historialControlador;
+    private final PanelCargaDeCombatientesControlador cargaDeCombatientesControlador;
     private boolean actualizandoCombos = false;
     private boolean turnoCombatiente1 = true;
     private boolean combateEnCurso = false;
@@ -23,7 +24,7 @@ public class ArenaControlador implements ActionListener, ChangeListener{
     private HistorialBatalla batallaActual;
     private String resumenCombate = "";
 
-    public ArenaControlador(GestorArenaModelo modelo, ArenaBatallaVista vista) {
+    public ArenaControlador(GestorArenaModelo modelo, ArenaBatallaVista vista) throws IOException {
         this.modelo = modelo;
         this.vista = vista;
         this.vista.setControlador(this, this);
@@ -34,6 +35,10 @@ public class ArenaControlador implements ActionListener, ChangeListener{
         historialControlador = new PanelHistorialBatallasControlador(
                 modelo,
                 vista.getPanelHistorialBatallas()
+        );
+        cargaDeCombatientesControlador = new PanelCargaDeCombatientesControlador(
+                modelo,
+                vista.getPanelCargaCombatientes()
         );
     }
 
