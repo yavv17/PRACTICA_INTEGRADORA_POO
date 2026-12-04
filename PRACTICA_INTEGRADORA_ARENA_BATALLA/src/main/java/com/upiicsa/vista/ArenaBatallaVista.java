@@ -5,7 +5,7 @@ import java.awt.*;
 import javax.swing.event.ChangeListener;
 
 public final class ArenaBatallaVista extends javax.swing.JFrame {
-    private final PanelForjaDePersonajes panelForjaDePersonajes;
+    private final NewBeanForm newBeanForm;
     private final PanelCargaDeCombatientes panelCargaDeCombatientes;
     private final PanelHistorialBatallas panelHistorialBatallasNuevo;
 
@@ -14,8 +14,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         initComponents();
         configurarEstiloTabbedPane();
         TabbedPaneArena.updateUI();
-        panelForjaDePersonajes = new PanelForjaDePersonajes();
-        TabbedPaneArena.addTab("1.- Nuevo Forja de Personajes", panelForjaDePersonajes);
+        newBeanForm = new NewBeanForm();
+        TabbedPaneArena.addTab("1.- Nuevo Forja de Personajes", newBeanForm);
         panelCargaDeCombatientes = new PanelCargaDeCombatientes();
         TabbedPaneArena.addTab("2.- Nuevo Carga de Combatientes", panelCargaDeCombatientes);
         panelHistorialBatallasNuevo = new PanelHistorialBatallas();
@@ -78,8 +78,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         return panelHistorialBatallasNuevo;
     }
     
-    public PanelForjaDePersonajes getPanelForjaDePersonajes() {
-        return panelForjaDePersonajes;
+    public NewBeanForm getNewBeanForm() {
+        return newBeanForm;
     }
     
     public PanelCargaDeCombatientes getPanelCargaCombatientes() {

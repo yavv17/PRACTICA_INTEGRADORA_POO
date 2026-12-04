@@ -3,7 +3,7 @@ package com.upiicsa.controlador;
 import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.validacion.ValidadorPersonaje;
-import com.upiicsa.vista.PanelForjaDePersonajes;
+import com.upiicsa.vista.NewBeanForm;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -18,7 +18,7 @@ import com.upiicsa.componentes.DialogoCarga;
 public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     private final GestorArenaModelo modelo;
-    private final PanelForjaDePersonajes vista;
+    private final NewBeanForm vista;
     private final DialogoCarga dialogoCarga;
 
     private final ImageKitServicio imageKit = new ImageKitServicio();
@@ -28,7 +28,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     public PanelForjaDeCombatientesControlador(
             GestorArenaModelo modelo,
-            PanelForjaDePersonajes vista,
+            NewBeanForm vista,
             DialogoCarga dialogoCarga) {
 
         this.modelo = modelo;

@@ -26,8 +26,7 @@ import javax.swing.table.DefaultTableModel;
 import org.jdesktop.swingx.JXButton;
 import com.upiicsa.utilidades.ImagenUtilidades;
 
-public final class PanelForjaDePersonajes extends javax.swing.JPanel {
-
+public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     private final DefaultTableModel modeloTabla;
     private final List<JLabel> labelsExtra = new ArrayList<>();
     private final List<JTextField> camposExtra = new ArrayList<>();
@@ -793,21 +792,20 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         PanelFondoTituloForjaDePersonajesLayout.setHorizontalGroup(
             PanelFondoTituloForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(PanelFondoTituloForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
-                        .addGap(26, 26, 26)
+                        .addGap(45, 45, 45)
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(58, Short.MAX_VALUE))
         );
         PanelFondoTituloForjaDePersonajesLayout.setVerticalGroup(
             PanelFondoTituloForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelFondoTituloForjaDePersonajesLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(42, 42, 42)
                 .addGroup(PanelFondoTituloForjaDePersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6))
@@ -892,73 +890,79 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1481, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 1469, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 797, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 785, Short.MAX_VALUE)
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void BtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGuardarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BtnGuardarActionPerformed
-
-    private void BtnSubirAvatarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSubirAvatarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BtnSubirAvatarActionPerformed
-
-    private void TxtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtIdActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtIdActionPerformed
-
-    private void TxtVidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtVidaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtVidaActionPerformed
-
-    private void TxtArmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtArmaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtArmaActionPerformed
-
-    private void TxtDefensaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtDefensaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtDefensaActionPerformed
-
-    private void TxtFuerzaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtFuerzaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtFuerzaActionPerformed
-
-    private void TxtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtNombreActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtNombreActionPerformed
-
-    private void TxtPoderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtPoderActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtPoderActionPerformed
-
-    private void TxtHabilidadExtra4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtHabilidadExtra4ActionPerformed
-
-    private void TxtHabilidadExtra1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtHabilidadExtra1ActionPerformed
-
-    private void TxtHabilidadExtra2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtHabilidadExtra2ActionPerformed
-
-    private void TxtHabilidadExtra3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TxtHabilidadExtra3ActionPerformed
 
     private void BtnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLimpiarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_BtnLimpiarActionPerformed
 
+    private void BtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGuardarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnGuardarActionPerformed
+
     private void CheckBoxHabilidadBooleanaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CheckBoxHabilidadBooleanaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_CheckBoxHabilidadBooleanaActionPerformed
+
+    private void TxtHabilidadExtra3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtHabilidadExtra3ActionPerformed
+
+    private void TxtHabilidadExtra2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtHabilidadExtra2ActionPerformed
+
+    private void TxtHabilidadExtra1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtHabilidadExtra1ActionPerformed
+
+    private void TxtHabilidadExtra4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtHabilidadExtra4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtHabilidadExtra4ActionPerformed
+
+    private void TxtPoderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtPoderActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtPoderActionPerformed
+
+    private void TxtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtNombreActionPerformed
+
+    private void TxtFuerzaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtFuerzaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtFuerzaActionPerformed
+
+    private void TxtDefensaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtDefensaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtDefensaActionPerformed
+
+    private void TxtArmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtArmaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtArmaActionPerformed
+
+    private void TxtVidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtVidaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtVidaActionPerformed
+
+    private void TxtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtIdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtIdActionPerformed
+
+    private void BtnSubirAvatarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSubirAvatarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnSubirAvatarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

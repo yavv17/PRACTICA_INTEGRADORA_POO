@@ -32,7 +32,7 @@ public class ArenaControlador implements ChangeListener {
 
         forjaControlador = new PanelForjaDeCombatientesControlador(
                 modelo,
-                vista.getPanelForjaDePersonajes(),
+                vista.getNewBeanForm(),
                 this.dialogoCarga
         );
         historialControlador = new PanelHistorialBatallasControlador(
