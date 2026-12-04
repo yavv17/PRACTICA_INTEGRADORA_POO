@@ -6,25 +6,17 @@ public enum RangoEstadistica {
     FUERZA("Fuerza", 10, 250),
     PODER("Poder", 10, 250),
     DEFENSA("Defensa", 0, 150),
-
     RANGO("Rango", 1, 10),
-
     ESTAMINA("Estamina", 0, 100),
     RESISTENCIA("Resistencia", 0, 150),
-
-    INSPIRACION("Inspiración", 1, 100),
-
+    INSPIRACION("Inspiracion", 1, 100),
     ARMADURA("Armadura", 0, 150),
-
-    NIVEL_SEDUCCION("Nivel de Seducción", 1, 100),
+    NIVEL_SEDUCCION("Nivel de Seduccion", 1, 100),
     EXPERIENCIA("Experiencia", 0, 10000),
-
     COLMILLOS("Colmillos", 1, 20),
-
-    POLIMONEDAS("Cantidad de Polimonedas", 0, 100000),
+    POLIMONEDAS("Cantidad Polimonedas", 0, 100000),
     INTELIGENCIA("Inteligencia", 1, 100),
-
-    CELULAS_Z("Células Z", 0, 10),
+    CELULAS_Z("CelulasZ", 0, 10),
     ZENKAI("Zenkai", 0, 100),
     KI("Ki", 0, 1000);
 
@@ -48,5 +40,17 @@ public enum RangoEstadistica {
 
     public int getMaximo() {
         return maximo;
+    }
+
+    public static RangoEstadistica buscarPorNombre(String nombre) {
+
+        for (RangoEstadistica rango : values()) {
+
+            if (rango.getNombreAtributo().equalsIgnoreCase(nombre.trim())) {
+                return rango;
+            }
+        }
+
+        return null;
     }
 }

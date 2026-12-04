@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.upiicsa.modelo.PersonajeBase;
 import com.upiicsa.componentes.CombatienteComboRenderer;
-import com.upiicsa.modelo.ClaseCombatiente;
+import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import java.awt.Color;
 import java.awt.Image;
 import java.awt.event.ActionListener;
@@ -769,6 +769,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         FondoCombateTurno.setBackground(new java.awt.Color(17, 25, 44));
 
         ComboSeleccionarCombatiente2.setBackground(new java.awt.Color(8, 16, 35));
+        ComboSeleccionarCombatiente2.setMaximumRowCount(5);
+        ComboSeleccionarCombatiente2.setAutoscrolls(true);
 
         lblComboSeleccionarCombatiente2.setForeground(new java.awt.Color(254, 184, 94));
         lblComboSeleccionarCombatiente2.setText("COMBATIENTE 2  /// OPONENTE");
@@ -798,6 +800,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         FondoSeleccionarCombatiente1.setBackground(new java.awt.Color(17, 25, 44));
 
         ComboSeleccionarCombatiente1.setBackground(new java.awt.Color(8, 16, 35));
+        ComboSeleccionarCombatiente1.setMaximumRowCount(5);
+        ComboSeleccionarCombatiente1.setAutoscrolls(true);
         ComboSeleccionarCombatiente1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ComboSeleccionarCombatiente1ActionPerformed(evt);
@@ -2155,7 +2159,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoCargaDeCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, 949, Short.MAX_VALUE)
+            .addComponent(ScrollPaneFondoCargaDeCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, 943, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 

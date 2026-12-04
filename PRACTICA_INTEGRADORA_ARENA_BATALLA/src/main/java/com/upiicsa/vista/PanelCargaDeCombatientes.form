@@ -26,7 +26,7 @@
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="ScrollPaneFondoCargaDeCombatientes" alignment="0" pref="949" max="32767" attributes="0"/>
+          <Component id="ScrollPaneFondoCargaDeCombatientes" alignment="0" pref="943" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
   </Layout>
@@ -158,6 +158,8 @@
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="23" green="10" red="8" type="rgb"/>
                         </Property>
+                        <Property name="maximumRowCount" type="int" value="5"/>
+                        <Property name="autoscrolls" type="boolean" value="true"/>
                       </Properties>
                     </Component>
                     <Component class="org.jdesktop.swingx.JXLabel" name="lblComboSeleccionarCombatiente2">
@@ -211,6 +213,8 @@
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="23" green="10" red="8" type="rgb"/>
                         </Property>
+                        <Property name="maximumRowCount" type="int" value="5"/>
+                        <Property name="autoscrolls" type="boolean" value="true"/>
                       </Properties>
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ComboSeleccionarCombatiente1ActionPerformed"/>

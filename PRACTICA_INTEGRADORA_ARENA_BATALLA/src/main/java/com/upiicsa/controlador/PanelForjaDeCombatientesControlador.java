@@ -1,9 +1,9 @@
 package com.upiicsa.controlador;
 
+import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.validacion.ValidadorPersonaje;
-import com.upiicsa.vista.PanelForjaDePersonajes;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -14,6 +14,7 @@ import java.util.Map;
 import com.upiicsa.servicios.ImageKitServicio;
 import com.upiicsa.utilidades.FabricaPersonajes;
 import com.upiicsa.componentes.DialogoCarga;
+import com.upiicsa.vista.PanelForjaDePersonajes;
 
 public class PanelForjaDeCombatientesControlador implements ActionListener {
 
@@ -78,7 +79,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
             } else if (fuente == vista.getBtnBuscar()) {
                 buscarPersonaje();
-            } else if (fuente == vista.getComboClaseSelecionada()) {
+            } else if (fuente == vista.getComboClaseSeleccionada()) {
                 vista.actualizarElementosClase();
             }
 

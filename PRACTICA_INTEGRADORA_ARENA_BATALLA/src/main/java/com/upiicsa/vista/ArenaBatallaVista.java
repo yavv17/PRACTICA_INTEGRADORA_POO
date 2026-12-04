@@ -78,9 +78,9 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         return panelHistorialBatallasNuevo;
     }
     
-    public PanelForjaDePersonajes getPanelForjaDePersonajes() {
+     public PanelForjaDePersonajes getPanelForjaDePersonajes() {
         return panelForjaDePersonajes;
-    }
+     }
     
     public PanelCargaDeCombatientes getPanelCargaCombatientes() {
         return panelCargaDeCombatientes;
