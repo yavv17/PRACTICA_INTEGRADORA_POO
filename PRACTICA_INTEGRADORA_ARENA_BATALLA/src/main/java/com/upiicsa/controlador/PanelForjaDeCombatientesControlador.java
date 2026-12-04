@@ -4,7 +4,6 @@ import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.validacion.ValidadorPersonaje;
-import com.upiicsa.vista.NewBeanForm;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
