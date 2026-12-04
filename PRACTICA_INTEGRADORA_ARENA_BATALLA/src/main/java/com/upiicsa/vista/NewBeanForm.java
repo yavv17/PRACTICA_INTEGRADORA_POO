@@ -2,7 +2,7 @@ package com.upiicsa.vista;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.upiicsa.modelo.ClaseCombatiente;
+import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import com.upiicsa.modelo.PersonajeBase;
 import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.awt.Image;

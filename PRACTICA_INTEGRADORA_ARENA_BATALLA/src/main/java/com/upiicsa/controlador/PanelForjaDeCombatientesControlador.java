@@ -1,5 +1,6 @@
 package com.upiicsa.controlador;
 
+import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.validacion.ValidadorPersonaje;
@@ -79,7 +80,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
             } else if (fuente == vista.getBtnBuscar()) {
                 buscarPersonaje();
-            } else if (fuente == vista.getComboClaseSelecionada()) {
+            } else if (fuente == vista.getComboClaseSeleccionada()) {
                 vista.actualizarElementosClase();
             }
 

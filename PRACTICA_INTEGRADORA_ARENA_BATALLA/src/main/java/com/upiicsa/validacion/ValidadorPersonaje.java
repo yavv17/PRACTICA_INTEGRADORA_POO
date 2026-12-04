@@ -1,7 +1,7 @@
 package com.upiicsa.validacion;
 
 import com.upiicsa.excepciones.PersonajeException;
-import com.upiicsa.modelo.ClaseCombatiente;
+import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
