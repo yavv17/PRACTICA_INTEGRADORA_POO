@@ -1,5 +1,5 @@
 
-package utilidades;
+package com.upiicsa.utilidades;
 
 import java.awt.Image;
 import java.io.File;

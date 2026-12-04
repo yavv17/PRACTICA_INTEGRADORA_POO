@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package utilidades;
+package com.upiicsa.utilidades;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

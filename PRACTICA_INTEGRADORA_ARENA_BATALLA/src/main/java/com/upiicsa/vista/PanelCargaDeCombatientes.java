@@ -3,7 +3,8 @@ package com.upiicsa.vista;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.upiicsa.modelo.PersonajeBase;
-import componentes.CombatienteComboRenderer;
+import com.upiicsa.componentes.CombatienteComboRenderer;
+import com.upiicsa.modelo.ClaseCombatiente;
 import java.awt.Color;
 import java.awt.Image;
 import java.awt.event.ActionListener;
@@ -30,8 +31,18 @@ import org.jdesktop.swingx.JXLabel;
 
 public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
-    public static final String RUTA_IMAGEN_VERSUS = "src/main/resources/imagenes/Image_Versus.png";
     public static final String RUTA_IMAGEN_PERSONAJE_MUERTO = "src/main/resources/imagenes/Image_Avatar_Muerto.png";
+    private static final Color COLOR_SELECCIONAR_ATAQUE
+            = new Color(66, 214, 156);
+
+    private static final Color COLOR_ESPERANDO_ATAQUE
+            = new Color(254, 184, 94);
+
+    private static final ImageIcon ICONO_SELECCIONAR_ATAQUE
+            = new ImageIcon("src/main/resources/iconos/labels_20X20/Image_icono_shield.png");
+
+    private static final ImageIcon ICONO_ESPERANDO_ATAQUE
+            = new ImageIcon("src/main/resources/iconos/labels_20X20/Image_icono_reloj_arena.png");
 
     public PanelCargaDeCombatientes() {
         initComponents();
@@ -189,8 +200,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 }
         );
 
-        BtnHabilidadEspecialCombatiente1.setText(
-                combatiente1.getHabilidadEspecial()
+        actualizarBotonHabilidadEspecial(
+                BtnHabilidadEspecialCombatiente1,
+                combatiente1
         );
 
         // ==========================================
@@ -248,8 +260,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 }
         );
 
-        BtnHabilidadEspecialCombatiente2.setText(
-                combatiente2.getHabilidadEspecial()
+        actualizarBotonHabilidadEspecial(
+                BtnHabilidadEspecialCombatiente2,
+                combatiente2
         );
 
         limpiarBitacora();
@@ -466,6 +479,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             boolean combateEnCurso,
             int nTurno,
             boolean turnoCombatiente1) {
+
         lblTurnoCombate.setText("TURNO " + nTurno);
 
         if (!combateEnCurso) {
@@ -476,8 +490,11 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             lblEstadoAtaqueCombatiente1.setText("Esperando combate");
             lblEstadoAtaqueCombatiente2.setText("Esperando combate");
 
-            lblEstadoAtaqueCombatiente1.setForeground(Color.BLACK);
-            lblEstadoAtaqueCombatiente2.setForeground(Color.BLACK);
+            lblEstadoAtaqueCombatiente1.setForeground(COLOR_ESPERANDO_ATAQUE);
+            lblEstadoAtaqueCombatiente2.setForeground(COLOR_ESPERANDO_ATAQUE);
+
+            lblEstadoAtaqueCombatiente1.setIcon(ICONO_ESPERANDO_ATAQUE);
+            lblEstadoAtaqueCombatiente2.setIcon(ICONO_ESPERANDO_ATAQUE);
 
             return;
         }
@@ -487,18 +504,22 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         if (turnoCombatiente1) {
 
             lblEstadoAtaqueCombatiente1.setText("Selecciona ataque");
-            lblEstadoAtaqueCombatiente1.setForeground(Color.GREEN);
+            lblEstadoAtaqueCombatiente1.setForeground(COLOR_SELECCIONAR_ATAQUE);
+            lblEstadoAtaqueCombatiente1.setIcon(ICONO_SELECCIONAR_ATAQUE);
 
             lblEstadoAtaqueCombatiente2.setText("Esperando ataque");
-            lblEstadoAtaqueCombatiente2.setForeground(Color.BLACK);
+            lblEstadoAtaqueCombatiente2.setForeground(COLOR_ESPERANDO_ATAQUE);
+            lblEstadoAtaqueCombatiente2.setIcon(ICONO_ESPERANDO_ATAQUE);
 
         } else {
 
             lblEstadoAtaqueCombatiente1.setText("Esperando ataque");
-            lblEstadoAtaqueCombatiente1.setForeground(Color.BLACK);
+            lblEstadoAtaqueCombatiente1.setForeground(COLOR_ESPERANDO_ATAQUE);
+            lblEstadoAtaqueCombatiente1.setIcon(ICONO_ESPERANDO_ATAQUE);
 
             lblEstadoAtaqueCombatiente2.setText("Selecciona ataque");
-            lblEstadoAtaqueCombatiente2.setForeground(Color.GREEN);
+            lblEstadoAtaqueCombatiente2.setForeground(COLOR_SELECCIONAR_ATAQUE);
+            lblEstadoAtaqueCombatiente2.setIcon(ICONO_SELECCIONAR_ATAQUE);
         }
     }
 
@@ -585,6 +606,35 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         );
     }
 
+    private void actualizarBotonHabilidadEspecial(
+            JXButton boton,
+            PersonajeBase personaje) {
+
+        ClaseCombatiente clase = ClaseCombatiente.valueOf(
+                personaje.getTipoClase().toUpperCase()
+        );
+
+        // Obtener nombre de la habilidad y separar las palabras
+        String habilidad = personaje.getHabilidadEspecial();
+
+        String textoHTML = "<html><center>";
+
+        String[] palabras = habilidad.trim().split("\\s+");
+
+        if (palabras.length > 4) {
+            textoHTML += String.join("<br>", palabras);
+        } else {
+            textoHTML += habilidad;
+        }
+
+        textoHTML += "</center></html>";
+
+        boton.setText(textoHTML);
+
+        // Obtener y asignar el icono correspondiente a la clase
+        boton.setIcon(new ImageIcon(clase.getRutaIconoHabilidad()));
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -608,6 +658,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         jXPanel2 = new org.jdesktop.swingx.JXPanel();
         BtnReiniciarCombate = new org.jdesktop.swingx.JXButton();
         BtnGuardarEnBD = new org.jdesktop.swingx.JXButton();
+        jXLabel1 = new org.jdesktop.swingx.JXLabel();
         FondoCombatientes = new org.jdesktop.swingx.JXPanel();
         FondoCombatiente1 = new org.jdesktop.swingx.JXPanel();
         FondoHabilidades2Combatiente1 = new org.jdesktop.swingx.JXPanel();
@@ -701,7 +752,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         FondoAvatarCombatiente2 = new org.jdesktop.swingx.JXPanel();
         lblNombreCombatiente2 = new org.jdesktop.swingx.JXLabel();
         lblImageAvatarCombatiente2 = new org.jdesktop.swingx.JXLabel();
-        lblVersus = new org.jdesktop.swingx.JXLabel();
+        jXLabel2 = new org.jdesktop.swingx.JXLabel();
 
         setPreferredSize(new java.awt.Dimension(1481, 797));
 
@@ -795,7 +846,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         FondoSeleccionarCombatiente2.setLayout(FondoSeleccionarCombatiente2Layout);
         FondoSeleccionarCombatiente2Layout.setHorizontalGroup(
             FondoSeleccionarCombatiente2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblCombateEnCurso, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE)
+            .addComponent(lblCombateEnCurso, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lblTurnoCombate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         FondoSeleccionarCombatiente2Layout.setVerticalGroup(
@@ -827,9 +878,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addContainerGap(10, Short.MAX_VALUE)
                 .addGroup(FondoSeleccionCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(FondoSeleccionarCombatiente1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, FondoSeleccionCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(FondoCombateTurno, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(FondoSeleccionarCombatiente2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(FondoCombateTurno, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(FondoSeleccionarCombatiente2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -839,6 +889,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         lblBitacoraCombate.setText("Bitácora del Combate");
         lblBitacoraCombate.setFont(new java.awt.Font("Sora", 0, 14)); // NOI18N
 
+        TextPaneBitacora.setEditable(false);
         TextPaneBitacora.setBackground(new java.awt.Color(6, 14, 32));
         jScrollPane1.setViewportView(TextPaneBitacora);
 
@@ -846,6 +897,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnReiniciarCombate.setBackground(new java.awt.Color(45, 52, 73));
         BtnReiniciarCombate.setForeground(new java.awt.Color(255, 255, 255));
+        BtnReiniciarCombate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_reiniciar.png"))); // NOI18N
         BtnReiniciarCombate.setText("Reiniciar Combate");
         BtnReiniciarCombate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -855,6 +907,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnGuardarEnBD.setBackground(new java.awt.Color(27, 189, 133));
         BtnGuardarEnBD.setForeground(new java.awt.Color(255, 255, 255));
+        BtnGuardarEnBD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_guardar.png"))); // NOI18N
         BtnGuardarEnBD.setText("Guardar en BD");
 
         javax.swing.GroupLayout jXPanel2Layout = new javax.swing.GroupLayout(jXPanel2);
@@ -878,6 +931,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
+        jXLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_console.png"))); // NOI18N
+        jXLabel1.setToolTipText("");
+
         javax.swing.GroupLayout FondoBitacoraLayout = new javax.swing.GroupLayout(FondoBitacora);
         FondoBitacora.setLayout(FondoBitacoraLayout);
         FondoBitacoraLayout.setHorizontalGroup(
@@ -889,7 +945,10 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                     .addGroup(FondoBitacoraLayout.createSequentialGroup()
                         .addGroup(FondoBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jXPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblBitacoraCombate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(FondoBitacoraLayout.createSequentialGroup()
+                                .addComponent(jXLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblBitacoraCombate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -897,7 +956,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             FondoBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(FondoBitacoraLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addComponent(lblBitacoraCombate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(FondoBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblBitacoraCombate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jXLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -937,7 +998,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(lblHabilidad2Combatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblValorHabilidad2Combatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(lblValorHabilidad2Combatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         FondoHabilidad4Combatiente1.setBackground(new java.awt.Color(17, 25, 45));
@@ -967,7 +1028,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(lblHabilidad4Combatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblValorHabilidad4Combatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, 22, Short.MAX_VALUE))
+                .addComponent(lblValorHabilidad4Combatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         FondoHabilidad3Combatiente1.setBackground(new java.awt.Color(17, 25, 45));
@@ -1028,8 +1089,10 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnAtacarCombatiente1.setBackground(new java.awt.Color(168, 35, 41));
         BtnAtacarCombatiente1.setForeground(new java.awt.Color(255, 255, 255));
-        BtnAtacarCombatiente1.setText("Atacar (Fisico)");
-        BtnAtacarCombatiente1.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
+        BtnAtacarCombatiente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_grandes_40X40/Image_icono_Swords.png"))); // NOI18N
+        BtnAtacarCombatiente1.setText("<html><center>Atacar<br>(Físico)</center></html>");
+        BtnAtacarCombatiente1.setActionCommand("");
+        BtnAtacarCombatiente1.setFont(new java.awt.Font("Sora", 0, 24)); // NOI18N
         BtnAtacarCombatiente1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnAtacarCombatiente1ActionPerformed(evt);
@@ -1038,8 +1101,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnIntercambiarArmaCombatiente1.setBackground(new java.awt.Color(254, 184, 94));
         BtnIntercambiarArmaCombatiente1.setForeground(new java.awt.Color(255, 255, 255));
-        BtnIntercambiarArmaCombatiente1.setText("Intercambiar Arma");
-        BtnIntercambiarArmaCombatiente1.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
+        BtnIntercambiarArmaCombatiente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_grandes_40X40/Image_icono_exchange.png"))); // NOI18N
+        BtnIntercambiarArmaCombatiente1.setText("<html><center>Intercambiar<br>Arma</center></html>");
+        BtnIntercambiarArmaCombatiente1.setFont(new java.awt.Font("Sora", 0, 22)); // NOI18N
         BtnIntercambiarArmaCombatiente1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnIntercambiarArmaCombatiente1ActionPerformed(evt);
@@ -1050,7 +1114,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         BtnHabilidadEspecialCombatiente1.setForeground(new java.awt.Color(255, 255, 255));
         BtnHabilidadEspecialCombatiente1.setText("Habilidad Especial");
         BtnHabilidadEspecialCombatiente1.setToolTipText("");
-        BtnHabilidadEspecialCombatiente1.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
+        BtnHabilidadEspecialCombatiente1.setFont(new java.awt.Font("Sora", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout FondoAccionesCombatiente1Layout = new javax.swing.GroupLayout(FondoAccionesCombatiente1);
         FondoAccionesCombatiente1.setLayout(FondoAccionesCombatiente1Layout);
@@ -1062,7 +1126,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(BtnHabilidadEspecialCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BtnIntercambiarArmaCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(BtnIntercambiarArmaCombatiente1)
                 .addContainerGap())
         );
         FondoAccionesCombatiente1Layout.setVerticalGroup(
@@ -1070,9 +1134,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(FondoAccionesCombatiente1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(FondoAccionesCombatiente1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(BtnAtacarCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(BtnHabilidadEspecialCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(BtnIntercambiarArmaCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(BtnIntercambiarArmaCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                    .addComponent(BtnAtacarCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -1086,7 +1150,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         lblEstadoAtaqueCombatiente1.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
 
         lblIconoEstadoAtaqueCombatiente1.setForeground(new java.awt.Color(255, 255, 255));
-        lblIconoEstadoAtaqueCombatiente1.setText("jXLabel8");
 
         FondolblIdCombatiente1.setBackground(new java.awt.Color(41, 58, 78));
 
@@ -1118,7 +1181,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             FondoEstadoCombatiente1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(FondoEstadoCombatiente1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblIconoEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblIconoEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1131,9 +1194,11 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(FondoEstadoCombatiente1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(FondolblIdCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(FondoEstadoCombatiente1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lblEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblIconoEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(FondoEstadoCombatiente1Layout.createSequentialGroup()
+                        .addGroup(FondoEstadoCombatiente1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblIconoEstadoAtaqueCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(4, 4, 4)))
                 .addContainerGap())
         );
 
@@ -1236,7 +1301,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, FondoAtributosBaseCombatiente1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(FondoFuerzaCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
                 .addComponent(FondoPoderCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(38, 38, 38)
                 .addComponent(FondoDefensaCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1254,7 +1319,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         );
 
         lblIconSaludCombatiente1.setForeground(new java.awt.Color(255, 255, 255));
-        lblIconSaludCombatiente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_vida_vacio.png"))); // NOI18N
+        lblIconSaludCombatiente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_vida_vacio.png"))); // NOI18N
 
         BarraVidaCombatiente1.setBackground(new java.awt.Color(17, 25, 44));
         BarraVidaCombatiente1.setForeground(new java.awt.Color(66, 214, 156));
@@ -1373,8 +1438,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                     .addComponent(lblSaludHPCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblSaludCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BarraVidaCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(BarraVidaCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoAtributosBaseCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(FondoHabilidades1Combatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1459,7 +1524,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(FondoCombatiente1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(FondoCombatiente1Sup1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoHabilidades2Combatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoAccionesCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1566,7 +1631,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, FondoHabilidades2Combatiente2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(FondoHabilidad2Combatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(FondoHabilidad3Combatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39)
                 .addComponent(FondoHabilidad4Combatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1587,8 +1652,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnAtacarCombatiente2.setBackground(new java.awt.Color(168, 35, 41));
         BtnAtacarCombatiente2.setForeground(new java.awt.Color(255, 255, 255));
-        BtnAtacarCombatiente2.setText("Atacar (Fisico)");
-        BtnAtacarCombatiente2.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
+        BtnAtacarCombatiente2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_grandes_40X40/Image_icono_Swords.png"))); // NOI18N
+        BtnAtacarCombatiente2.setText("<html><center>Atacar<br>(Físico)</center></html>");
+        BtnAtacarCombatiente2.setFont(new java.awt.Font("Sora", 0, 24)); // NOI18N
         BtnAtacarCombatiente2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnAtacarCombatiente2ActionPerformed(evt);
@@ -1597,8 +1663,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnIntercambiarArmaCombatiente2.setBackground(new java.awt.Color(254, 184, 94));
         BtnIntercambiarArmaCombatiente2.setForeground(new java.awt.Color(255, 255, 255));
-        BtnIntercambiarArmaCombatiente2.setText("Intercambiar Arma");
-        BtnIntercambiarArmaCombatiente2.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
+        BtnIntercambiarArmaCombatiente2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_grandes_40X40/Image_icono_exchange.png"))); // NOI18N
+        BtnIntercambiarArmaCombatiente2.setText("<html><center>Intercambiar<br>Arma</center></html>");
+        BtnIntercambiarArmaCombatiente2.setFont(new java.awt.Font("Sora", 0, 22)); // NOI18N
         BtnIntercambiarArmaCombatiente2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnIntercambiarArmaCombatiente2ActionPerformed(evt);
@@ -1609,7 +1676,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         BtnHabilidadEspecialCombatiente2.setForeground(new java.awt.Color(255, 255, 255));
         BtnHabilidadEspecialCombatiente2.setText("Habilidad Especial");
         BtnHabilidadEspecialCombatiente2.setToolTipText("");
-        BtnHabilidadEspecialCombatiente2.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
+        BtnHabilidadEspecialCombatiente2.setFont(new java.awt.Font("Sora", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout FondoAccionesCombatiente2Layout = new javax.swing.GroupLayout(FondoAccionesCombatiente2);
         FondoAccionesCombatiente2.setLayout(FondoAccionesCombatiente2Layout);
@@ -1621,7 +1688,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(BtnHabilidadEspecialCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BtnIntercambiarArmaCombatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(BtnIntercambiarArmaCombatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)
                 .addContainerGap())
         );
         FondoAccionesCombatiente2Layout.setVerticalGroup(
@@ -1629,9 +1696,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(FondoAccionesCombatiente2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(FondoAccionesCombatiente2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(BtnAtacarCombatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(BtnHabilidadEspecialCombatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(BtnIntercambiarArmaCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(BtnIntercambiarArmaCombatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                    .addComponent(BtnAtacarCombatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -1641,11 +1708,10 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         FondoEstadoCombatiente2.setForeground(new java.awt.Color(17, 25, 44));
 
         lblEstadoAtaqueCombatiente2.setForeground(new java.awt.Color(255, 255, 255));
-        lblEstadoAtaqueCombatiente2.setText("SELECCIONANDO ATAQUE");
+        lblEstadoAtaqueCombatiente2.setText("Esperando ATAQUE...");
         lblEstadoAtaqueCombatiente2.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
 
         lblIconoEstadoAtaqueCombatiente2.setForeground(new java.awt.Color(255, 255, 255));
-        lblIconoEstadoAtaqueCombatiente2.setText("jXLabel8");
 
         FondolblIdCombatiente2.setBackground(new java.awt.Color(41, 58, 78));
 
@@ -1679,7 +1745,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(FondolblIdCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblIconoEstadoAtaqueCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblIconoEstadoAtaqueCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblEstadoAtaqueCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -1689,10 +1755,10 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, FondoEstadoCombatiente2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(FondoEstadoCombatiente2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(FondoEstadoCombatiente2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(FondolblIdCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(FondoEstadoCombatiente2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(lblEstadoAtaqueCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblIconoEstadoAtaqueCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(FondolblIdCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblIconoEstadoAtaqueCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
         );
 
         FondoEstadisticas1Combatiente2.setBackground(new java.awt.Color(17, 25, 44));
@@ -1702,7 +1768,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         lblSaludHPCombatiente2.setFont(new java.awt.Font("Sora", 0, 12)); // NOI18N
 
         lblIconSaludCombatiente2.setForeground(new java.awt.Color(255, 255, 255));
-        lblIconSaludCombatiente2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_vida_vacio.png"))); // NOI18N
+        lblIconSaludCombatiente2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_vida_vacio.png"))); // NOI18N
 
         FondoAtributosBaseCombatiente2.setBackground(new java.awt.Color(8, 16, 35));
 
@@ -1931,8 +1997,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                     .addComponent(lblSaludHPCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblSaludCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BarraVidaCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(BarraVidaCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoAtributosBaseCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(FondoHabilidades1Combatiente2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -2015,14 +2081,17 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         FondoCombatiente2Layout.setVerticalGroup(
             FondoCombatiente2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(FondoCombatiente2Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(12, 12, 12)
                 .addComponent(FondoCombatiente2Sup, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoHabilidades2Combatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoAccionesCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        jXLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jXLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Image_Versus.png"))); // NOI18N
 
         javax.swing.GroupLayout FondoCombatientesLayout = new javax.swing.GroupLayout(FondoCombatientes);
         FondoCombatientes.setLayout(FondoCombatientesLayout);
@@ -2031,8 +2100,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(FondoCombatientesLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(FondoCombatiente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblVersus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jXLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FondoCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -2045,13 +2114,11 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(FondoCombatientesLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(FondoCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(FondoCombatientesLayout.createSequentialGroup()
-                        .addGroup(FondoCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(FondoCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(FondoCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(lblVersus, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
+                    .addComponent(FondoCombatiente2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(FondoCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(FondoCombatiente1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jXLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout PanelFondoCargaDeCombatientesLayout = new javax.swing.GroupLayout(PanelFondoCargaDeCombatientes);
@@ -2061,12 +2128,10 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             .addGroup(PanelFondoCargaDeCombatientesLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(PanelFondoCargaDeCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelFondoCargaDeCombatientesLayout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(FondoCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(FondoSeleccionCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(FondoBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
+            .addComponent(FondoCombatientes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         PanelFondoCargaDeCombatientesLayout.setVerticalGroup(
             PanelFondoCargaDeCombatientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2077,7 +2142,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 .addComponent(FondoCombatientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(24, 24, 24)
                 .addComponent(FondoBitacora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(32, Short.MAX_VALUE))
+                .addContainerGap(49, Short.MAX_VALUE))
         );
 
         ScrollPaneFondoCargaDeCombatientes.setViewportView(PanelFondoCargaDeCombatientes);
@@ -2090,7 +2155,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoCargaDeCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, 991, Short.MAX_VALUE)
+            .addComponent(ScrollPaneFondoCargaDeCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, 949, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -2178,6 +2243,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     private javax.swing.JScrollPane ScrollPaneFondoCargaDeCombatientes;
     private javax.swing.JTextPane TextPaneBitacora;
     private javax.swing.JScrollPane jScrollPane1;
+    private org.jdesktop.swingx.JXLabel jXLabel1;
+    private org.jdesktop.swingx.JXLabel jXLabel2;
     private org.jdesktop.swingx.JXPanel jXPanel2;
     private org.jdesktop.swingx.JXLabel lblArmaCombatiente1;
     private org.jdesktop.swingx.JXLabel lblArmaCombatiente2;
@@ -2232,7 +2299,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     private org.jdesktop.swingx.JXLabel lblValorHabilidad4Combatiente2;
     private org.jdesktop.swingx.JXLabel lblValorPoderCombatiente1;
     private org.jdesktop.swingx.JXLabel lblValorPoderCombatiente2;
-    private org.jdesktop.swingx.JXLabel lblVersus;
     // End of variables declaration//GEN-END:variables
 
     public JProgressBar getBarraVidaCombatiente1() {

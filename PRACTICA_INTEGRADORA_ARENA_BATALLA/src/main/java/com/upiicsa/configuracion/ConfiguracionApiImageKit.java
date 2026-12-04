@@ -1,4 +1,4 @@
-package configuracion;
+package com.upiicsa.configuracion;
 
 import java.io.FileInputStream;
 import java.io.IOException;

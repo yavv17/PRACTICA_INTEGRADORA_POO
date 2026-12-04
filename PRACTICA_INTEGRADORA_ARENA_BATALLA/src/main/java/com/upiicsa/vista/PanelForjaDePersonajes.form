@@ -424,9 +424,8 @@
                     <Component class="javax.swing.JLabel" name="jLabel3">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/iconos/Image_icono_vidav.png"/>
+                          <Image iconType="3" name="/iconos/labels_20X20/Image_icono_vidav.png"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="jLabel3"/>
                       </Properties>
                     </Component>
                     <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel4">
@@ -554,7 +553,7 @@
                     <Component class="javax.swing.JLabel" name="lblIconoClase">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/iconos/Image_icono_clase.png"/>
+                          <Image iconType="3" name="/iconos/labels_20X20/Image_icono_clase.png"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -611,9 +610,8 @@
                     <Component class="javax.swing.JLabel" name="lblIconoArma">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/iconos/Image_icono_arrmas.png"/>
+                          <Image iconType="3" name="/iconos/labels_20X20/Image_icono_arrmas.png"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="jLabel5"/>
                       </Properties>
                     </Component>
                     <Component class="org.jdesktop.swingx.JXTextField" name="TxtNombre">
@@ -883,7 +881,6 @@
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/iconos/Image_icono_espadass.png"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="jLabel6"/>
                   </Properties>
                 </Component>
               </SubComponents>

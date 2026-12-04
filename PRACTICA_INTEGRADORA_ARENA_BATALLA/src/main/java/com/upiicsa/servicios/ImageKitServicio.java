@@ -1,6 +1,6 @@
-package servicios;
+package com.upiicsa.servicios;
 
-import configuracion.ConfiguracionApiImageKit;
+import com.upiicsa.configuracion.ConfiguracionApiImageKit;
 import io.imagekit.client.ImageKitClient;
 import io.imagekit.client.okhttp.ImageKitOkHttpClient;
 import io.imagekit.models.files.FileUploadParams;

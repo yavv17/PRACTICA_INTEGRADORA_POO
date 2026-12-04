@@ -11,13 +11,15 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import servicios.ImageKitServicio;
-import utilidades.FabricaPersonajes;
+import com.upiicsa.servicios.ImageKitServicio;
+import com.upiicsa.utilidades.FabricaPersonajes;
+import com.upiicsa.componentes.DialogoCarga;
 
 public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     private final GestorArenaModelo modelo;
     private final PanelForjaDePersonajes vista;
+    private final DialogoCarga dialogoCarga;
 
     private final ImageKitServicio imageKit = new ImageKitServicio();
     private final FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
@@ -26,10 +28,12 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     public PanelForjaDeCombatientesControlador(
             GestorArenaModelo modelo,
-            PanelForjaDePersonajes vista) {
+            PanelForjaDePersonajes vista,
+            DialogoCarga dialogoCarga) {
 
         this.modelo = modelo;
         this.vista = vista;
+        this.dialogoCarga = dialogoCarga;
 
         this.vista.setControlador(this);
 

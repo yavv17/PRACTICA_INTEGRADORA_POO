@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import org.jdesktop.swingx.JXButton;
-import utilidades.ImagenUtilidades;
+import com.upiicsa.utilidades.ImagenUtilidades;
 
 public final class PanelForjaDePersonajes extends javax.swing.JPanel {
 
@@ -424,8 +424,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
             }
         });
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_vidav.png"))); // NOI18N
-        jLabel3.setText("jLabel3");
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_vidav.png"))); // NOI18N
 
         jXLabel4.setBackground(new java.awt.Color(145, 154, 169));
         jXLabel4.setForeground(new java.awt.Color(62, 119, 110));
@@ -484,7 +483,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         lblRegistroNombreCombatiente.setText("Nombre");
         lblRegistroNombreCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        lblIconoClase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_clase.png"))); // NOI18N
+        lblIconoClase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_clase.png"))); // NOI18N
 
         lblImageAvatarCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
         lblImageAvatarCombatiente.setForeground(new java.awt.Color(214, 222, 245));
@@ -501,8 +500,7 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         lblRegistroArmaCombatiente.setText("Arma");
         lblRegistroArmaCombatiente.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
-        lblIconoArma.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_arrmas.png"))); // NOI18N
-        lblIconoArma.setText("jLabel5");
+        lblIconoArma.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_arrmas.png"))); // NOI18N
 
         TxtNombre.setBackground(new java.awt.Color(7, 14, 32));
         TxtNombre.setForeground(new java.awt.Color(145, 154, 169));
@@ -789,7 +787,6 @@ public final class PanelForjaDePersonajes extends javax.swing.JPanel {
         );
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/Image_icono_espadass.png"))); // NOI18N
-        jLabel6.setText("jLabel6");
 
         javax.swing.GroupLayout PanelFondoTituloForjaDePersonajesLayout = new javax.swing.GroupLayout(PanelFondoTituloForjaDePersonajes);
         PanelFondoTituloForjaDePersonajes.setLayout(PanelFondoTituloForjaDePersonajesLayout);

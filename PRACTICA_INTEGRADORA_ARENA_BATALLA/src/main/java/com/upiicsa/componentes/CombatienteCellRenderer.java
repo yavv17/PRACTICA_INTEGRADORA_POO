@@ -1,5 +1,5 @@
 
-package componentes;
+package com.upiicsa.componentes;
 
 import com.upiicsa.modelo.PersonajeBase;
 import java.awt.BorderLayout;
@@ -16,7 +16,7 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.TableCellRenderer;
 import java.awt.Image;
-import utilidades.ImagenUtilidades;
+import com.upiicsa.utilidades.ImagenUtilidades;
 
 public class CombatienteCellRenderer extends JPanel implements TableCellRenderer {
 

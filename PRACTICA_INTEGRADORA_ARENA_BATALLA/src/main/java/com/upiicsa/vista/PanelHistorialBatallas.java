@@ -4,7 +4,7 @@ import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.modelo.HistorialBatalla;
 import com.upiicsa.modelo.PersonajeBase;
 import com.upiicsa.persistencia.DTO.CombatientePodioDTO;
-import componentes.CombatienteCellRenderer;
+import com.upiicsa.componentes.CombatienteCellRenderer;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -22,8 +22,8 @@ import org.jdesktop.swingx.JXMonthView;
 import org.jdesktop.swingx.JXTableHeader;
 import org.jdesktop.swingx.decorator.ColorHighlighter;
 import org.jdesktop.swingx.decorator.HighlightPredicate;
-import utilidades.FechaUtilidades;
-import utilidades.ImagenUtilidades;
+import com.upiicsa.utilidades.FechaUtilidades;
+import com.upiicsa.utilidades.ImagenUtilidades;
 
 public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
 

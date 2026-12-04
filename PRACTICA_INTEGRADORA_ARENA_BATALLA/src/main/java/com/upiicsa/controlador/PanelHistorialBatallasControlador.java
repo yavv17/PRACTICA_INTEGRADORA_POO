@@ -4,6 +4,7 @@ import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.modelo.HistorialBatalla;
 import com.upiicsa.persistencia.DTO.CombatientePodioDTO;
 import com.upiicsa.vista.PanelHistorialBatallas;
+import com.upiicsa.componentes.DialogoCarga;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -20,13 +21,16 @@ public class PanelHistorialBatallasControlador
 
     private final GestorArenaModelo modelo;
     private final PanelHistorialBatallas vista;
+    private final DialogoCarga dialogoCarga;
 
     public PanelHistorialBatallasControlador(
             GestorArenaModelo modelo,
-            PanelHistorialBatallas vista) {
+            PanelHistorialBatallas vista,
+            DialogoCarga dialogoCarga) {
 
         this.modelo = modelo;
         this.vista = vista;
+        this.dialogoCarga = dialogoCarga;
 
         // Escuchar cambios en el calendario
         this.vista.setControlador(this);

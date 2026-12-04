@@ -26,7 +26,7 @@
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="ScrollPaneFondoCargaDeCombatientes" alignment="0" pref="991" max="32767" attributes="0"/>
+          <Component id="ScrollPaneFondoCargaDeCombatientes" alignment="0" pref="949" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
   </Layout>
@@ -61,15 +61,12 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="102" attributes="0">
-                              <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
-                              <Component id="FondoCombatientes" max="32767" attributes="0"/>
-                          </Group>
                           <Component id="FondoSeleccionCombatientes" max="32767" attributes="0"/>
                           <Component id="FondoBitacora" alignment="0" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
+                  <Component id="FondoCombatientes" alignment="1" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
@@ -81,7 +78,7 @@
                       <Component id="FondoCombatientes" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                       <Component id="FondoBitacora" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="32" max="32767" attributes="0"/>
+                      <EmptySpace pref="49" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -114,10 +111,8 @@
                           <EmptySpace pref="10" max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="FondoSeleccionarCombatiente1" alignment="1" min="-2" max="-2" attributes="0"/>
-                              <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                                  <Component id="FondoCombateTurno" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  <Component id="FondoSeleccionarCombatiente2" alignment="1" min="-2" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="FondoCombateTurno" alignment="1" min="-2" max="-2" attributes="0"/>
+                              <Component id="FondoSeleccionarCombatiente2" alignment="1" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
@@ -251,7 +246,7 @@
                   <Layout>
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblCombateEnCurso" alignment="1" pref="196" max="32767" attributes="0"/>
+                          <Component id="lblCombateEnCurso" alignment="1" max="32767" attributes="0"/>
                           <Component id="lblTurnoCombate" alignment="0" max="32767" attributes="0"/>
                       </Group>
                     </DimensionLayout>
@@ -313,7 +308,11 @@
                               <Group type="102" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jXPanel2" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblBitacoraCombate" min="-2" max="-2" attributes="0"/>
+                                      <Group type="102" attributes="0">
+                                          <Component id="jXLabel1" min="-2" max="-2" attributes="0"/>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Component id="lblBitacoraCombate" min="-2" max="-2" attributes="0"/>
+                                      </Group>
                                   </Group>
                                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                               </Group>
@@ -326,7 +325,10 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                          <Component id="lblBitacoraCombate" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="lblBitacoraCombate" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="jXLabel1" min="-2" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="jScrollPane1" min="-2" pref="160" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
@@ -357,6 +359,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JTextPane" name="TextPaneBitacora">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="20" green="e" red="6" type="rgb"/>
                         </Property>
@@ -405,6 +408,9 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
+                        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                          <Image iconType="3" name="/iconos/botones_peque&#xf1;os_20X20/Image_icono_reiniciar.png"/>
+                        </Property>
                         <Property name="text" type="java.lang.String" value="Reiniciar Combate"/>
                       </Properties>
                       <Events>
@@ -419,11 +425,22 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
+                        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                          <Image iconType="3" name="/iconos/botones_peque&#xf1;os_20X20/Image_icono_guardar.png"/>
+                        </Property>
                         <Property name="text" type="java.lang.String" value="Guardar en BD"/>
                       </Properties>
                     </Component>
                   </SubComponents>
                 </Container>
+                <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel1">
+                  <Properties>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/iconos/labels_20X20/Image_icono_console.png"/>
+                    </Property>
+                    <Property name="toolTipText" type="java.lang.String" value=""/>
+                  </Properties>
+                </Component>
               </SubComponents>
             </Container>
             <Container class="org.jdesktop.swingx.JXPanel" name="FondoCombatientes">
@@ -439,8 +456,8 @@
                       <Group type="102" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="FondoCombatiente1" linkSize="1" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="lblVersus" max="32767" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="jXLabel2" max="32767" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="FondoCombatiente2" linkSize="1" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
@@ -449,19 +466,16 @@
                 </DimensionLayout>
                 <DimensionLayout dim="1">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
+                      <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="FondoCombatiente1" max="32767" attributes="0"/>
-                                      <Component id="FondoCombatiente2" min="-2" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                              <Component id="FondoCombatiente2" min="-2" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="FondoCombatiente1" max="32767" attributes="0"/>
+                                  <Component id="jXLabel2" max="32767" attributes="0"/>
                               </Group>
-                              <Component id="lblVersus" alignment="1" max="32767" attributes="0"/>
                           </Group>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -493,7 +507,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" max="-2" attributes="0"/>
                               <Component id="FondoCombatiente1Sup1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                               <Component id="FondoHabilidades2Combatiente1" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="FondoAccionesCombatiente1" min="-2" max="-2" attributes="0"/>
@@ -559,7 +573,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="lblHabilidad2Combatiente1" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="lblValorHabilidad2Combatiente1" max="32767" attributes="0"/>
+                                      <Component id="lblValorHabilidad2Combatiente1" min="-2" pref="22" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -612,7 +626,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="lblHabilidad4Combatiente1" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="lblValorHabilidad4Combatiente1" pref="22" max="32767" attributes="0"/>
+                                      <Component id="lblValorHabilidad4Combatiente1" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -728,9 +742,9 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="BtnAtacarCombatiente1" alignment="0" max="32767" attributes="0"/>
                                       <Component id="BtnHabilidadEspecialCombatiente1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="BtnIntercambiarArmaCombatiente1" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                                      <Component id="BtnIntercambiarArmaCombatiente1" alignment="0" pref="100" max="32767" attributes="0"/>
+                                      <Component id="BtnAtacarCombatiente1" alignment="0" pref="100" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
@@ -746,9 +760,13 @@
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Atacar (Fisico)"/>
+                            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                              <Image iconType="3" name="/iconos/botones_grandes_40X40/Image_icono_Swords.png"/>
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;center&gt;Atacar&lt;br&gt;(F&#xed;sico)&lt;/center&gt;&lt;/html&gt;"/>
+                            <Property name="actionCommand" type="java.lang.String" value=""/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Sora" size="12" style="0"/>
+                              <Font name="Sora" size="24" style="0"/>
                             </Property>
                           </Properties>
                           <Events>
@@ -763,9 +781,12 @@
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Intercambiar Arma"/>
+                            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                              <Image iconType="3" name="/iconos/botones_grandes_40X40/Image_icono_exchange.png"/>
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;center&gt;Intercambiar&lt;br&gt;Arma&lt;/center&gt;&lt;/html&gt;"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Sora" size="12" style="0"/>
+                              <Font name="Sora" size="22" style="0"/>
                             </Property>
                           </Properties>
                           <Events>
@@ -783,7 +804,7 @@
                             <Property name="text" type="java.lang.String" value="Habilidad Especial"/>
                             <Property name="toolTipText" type="java.lang.String" value=""/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Sora" size="12" style="0"/>
+                              <Font name="Sora" size="18" style="0"/>
                             </Property>
                           </Properties>
                         </Component>
@@ -849,7 +870,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="lblIconoEstadoAtaqueCombatiente1" min="-2" pref="34" max="-2" attributes="0"/>
+                                      <Component id="lblIconoEstadoAtaqueCombatiente1" min="-2" pref="22" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="lblEstadoAtaqueCombatiente1" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="32767" attributes="0"/>
@@ -864,9 +885,12 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="1" attributes="0">
                                           <Component id="FondolblIdCombatiente1" alignment="1" min="-2" max="-2" attributes="0"/>
-                                          <Group type="103" alignment="1" groupAlignment="3" attributes="0">
-                                              <Component id="lblEstadoAtaqueCombatiente1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="lblIconoEstadoAtaqueCombatiente1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Group type="102" alignment="1" attributes="0">
+                                              <Group type="103" groupAlignment="1" attributes="0">
+                                                  <Component id="lblEstadoAtaqueCombatiente1" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="lblIconoEstadoAtaqueCombatiente1" min="-2" max="-2" attributes="0"/>
+                                              </Group>
+                                              <EmptySpace min="4" pref="4" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
@@ -891,7 +915,6 @@
                                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="jXLabel8"/>
                               </Properties>
                             </Component>
                             <Container class="org.jdesktop.swingx.JXPanel" name="FondolblIdCombatiente1">
@@ -978,8 +1001,8 @@
                                           <Component id="lblSaludCombatiente1" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="BarraVidaCombatiente1" min="-2" pref="20" max="-2" attributes="0"/>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="BarraVidaCombatiente1" min="-2" pref="26" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
                                       <Component id="FondoAtributosBaseCombatiente1" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                       <Component id="FondoHabilidades1Combatiente1" max="32767" attributes="0"/>
@@ -1013,7 +1036,7 @@
                                       <Group type="102" alignment="1" attributes="0">
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="FondoFuerzaCombatiente1" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace max="32767" attributes="0"/>
+                                          <EmptySpace pref="65" max="32767" attributes="0"/>
                                           <Component id="FondoPoderCombatiente1" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
                                           <Component id="FondoDefensaCombatiente1" min="-2" max="-2" attributes="0"/>
@@ -1200,7 +1223,7 @@
                                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                 </Property>
                                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                                  <Image iconType="3" name="/iconos/Image_icono_vida_vacio.png"/>
+                                  <Image iconType="3" name="/iconos/labels_20X20/Image_icono_vida_vacio.png"/>
                                 </Property>
                               </Properties>
                             </Component>
@@ -1454,13 +1477,13 @@
                     <DimensionLayout dim="1">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               <Component id="FondoCombatiente2Sup" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                               <Component id="FondoHabilidades2Combatiente2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="FondoAccionesCombatiente2" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace pref="24" max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -1479,7 +1502,7 @@
                               <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="FondoHabilidad2Combatiente2" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="60" max="32767" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0"/>
                                   <Component id="FondoHabilidad3Combatiente2" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
                                   <Component id="FondoHabilidad4Combatiente2" min="-2" max="-2" attributes="0"/>
@@ -1681,7 +1704,7 @@
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                   <Component id="BtnHabilidadEspecialCombatiente2" min="-2" pref="198" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="BtnIntercambiarArmaCombatiente2" max="32767" attributes="0"/>
+                                  <Component id="BtnIntercambiarArmaCombatiente2" pref="229" max="32767" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
@@ -1691,9 +1714,9 @@
                               <Group type="102" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="BtnAtacarCombatiente2" max="32767" attributes="0"/>
                                       <Component id="BtnHabilidadEspecialCombatiente2" max="32767" attributes="0"/>
-                                      <Component id="BtnIntercambiarArmaCombatiente2" min="-2" pref="100" max="-2" attributes="0"/>
+                                      <Component id="BtnIntercambiarArmaCombatiente2" pref="100" max="32767" attributes="0"/>
+                                      <Component id="BtnAtacarCombatiente2" alignment="0" pref="100" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
@@ -1709,9 +1732,12 @@
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Atacar (Fisico)"/>
+                            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                              <Image iconType="3" name="/iconos/botones_grandes_40X40/Image_icono_Swords.png"/>
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;center&gt;Atacar&lt;br&gt;(F&#xed;sico)&lt;/center&gt;&lt;/html&gt;"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Sora" size="12" style="0"/>
+                              <Font name="Sora" size="24" style="0"/>
                             </Property>
                           </Properties>
                           <Events>
@@ -1726,9 +1752,12 @@
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Intercambiar Arma"/>
+                            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                              <Image iconType="3" name="/iconos/botones_grandes_40X40/Image_icono_exchange.png"/>
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;center&gt;Intercambiar&lt;br&gt;Arma&lt;/center&gt;&lt;/html&gt;"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Sora" size="12" style="0"/>
+                              <Font name="Sora" size="22" style="0"/>
                             </Property>
                           </Properties>
                           <Events>
@@ -1746,7 +1775,7 @@
                             <Property name="text" type="java.lang.String" value="Habilidad Especial"/>
                             <Property name="toolTipText" type="java.lang.String" value=""/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Sora" size="12" style="0"/>
+                              <Font name="Sora" size="18" style="0"/>
                             </Property>
                           </Properties>
                         </Component>
@@ -1814,7 +1843,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="FondolblIdCombatiente2" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="32767" attributes="0"/>
-                                      <Component id="lblIconoEstadoAtaqueCombatiente2" min="-2" pref="34" max="-2" attributes="0"/>
+                                      <Component id="lblIconoEstadoAtaqueCombatiente2" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                       <Component id="lblEstadoAtaqueCombatiente2" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
@@ -1826,11 +1855,11 @@
                                   <Group type="102" alignment="1" attributes="0">
                                       <EmptySpace min="-2" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="lblEstadoAtaqueCombatiente2" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="lblIconoEstadoAtaqueCombatiente2" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
                                           <Component id="FondolblIdCombatiente2" min="-2" max="-2" attributes="0"/>
+                                          <Group type="103" alignment="0" groupAlignment="1" attributes="0">
+                                              <Component id="lblEstadoAtaqueCombatiente2" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lblIconoEstadoAtaqueCombatiente2" min="-2" max="-2" attributes="0"/>
+                                          </Group>
                                       </Group>
                                   </Group>
                               </Group>
@@ -1842,7 +1871,7 @@
                                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="SELECCIONANDO ATAQUE"/>
+                                <Property name="text" type="java.lang.String" value="Esperando ATAQUE..."/>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Sora" size="12" style="0"/>
                                 </Property>
@@ -1853,7 +1882,6 @@
                                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="jXLabel8"/>
                               </Properties>
                             </Component>
                             <Container class="org.jdesktop.swingx.JXPanel" name="FondolblIdCombatiente2">
@@ -1940,8 +1968,8 @@
                                           <Component id="lblSaludCombatiente2" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="BarraVidaCombatiente2" min="-2" pref="20" max="-2" attributes="0"/>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="BarraVidaCombatiente2" min="-2" pref="26" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
                                       <Component id="FondoAtributosBaseCombatiente2" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                       <Component id="FondoHabilidades1Combatiente2" max="32767" attributes="0"/>
@@ -1968,7 +1996,7 @@
                                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                 </Property>
                                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                                  <Image iconType="3" name="/iconos/Image_icono_vida_vacio.png"/>
+                                  <Image iconType="3" name="/iconos/labels_20X20/Image_icono_vida_vacio.png"/>
                                 </Property>
                               </Properties>
                             </Component>
@@ -2392,7 +2420,13 @@
                     </Container>
                   </SubComponents>
                 </Container>
-                <Component class="org.jdesktop.swingx.JXLabel" name="lblVersus">
+                <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel2">
+                  <Properties>
+                    <Property name="horizontalAlignment" type="int" value="0"/>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/Image_Versus.png"/>
+                    </Property>
+                  </Properties>
                 </Component>
               </SubComponents>
             </Container>

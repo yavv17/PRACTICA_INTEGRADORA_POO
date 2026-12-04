@@ -1,4 +1,4 @@
-package utilidades;
+package com.upiicsa.utilidades;
 
 import com.upiicsa.modelo.*;
 

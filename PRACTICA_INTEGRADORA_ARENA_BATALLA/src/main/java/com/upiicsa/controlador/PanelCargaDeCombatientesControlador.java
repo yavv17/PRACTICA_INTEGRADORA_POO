@@ -3,17 +3,21 @@ package com.upiicsa.controlador;
 import com.upiicsa.excepciones.ArenaException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.vista.PanelCargaDeCombatientes;
+import com.upiicsa.componentes.DialogoCarga;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class PanelCargaDeCombatientesControlador implements ActionListener {
 
     private final GestorArenaModelo modelo;
     private final PanelCargaDeCombatientes vista;
+    private final DialogoCarga dialogoCarga;
 
     private boolean actualizandoCombos = false;
     private boolean turnoCombatiente1 = true;
@@ -24,14 +28,27 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
     private HistorialBatalla batallaActual;
     private String resumenCombate = "";
 
+    private static final Color COLOR_FECHA = new Color(0x818E92);
+    private static final Color COLOR_MENSAJE = new Color(0xB6C3C7);
+
+    private static final Color COLOR_ATAQUE = new Color(0xA82329);
+    private static final Color COLOR_HABILIDAD = new Color(0x16BDDB);
+    private static final Color COLOR_INTERCAMBIO = new Color(0xFEB85E);
+
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
     public PanelCargaDeCombatientesControlador(
             GestorArenaModelo modelo,
-            PanelCargaDeCombatientes vista) throws IOException {
+            PanelCargaDeCombatientes vista,
+            DialogoCarga dialogoCarga) throws IOException, Exception {
         this.modelo = modelo;
         this.vista = vista;
         this.vista.setControlador(this);
+        this.dialogoCarga = dialogoCarga;
 
-        List<PersonajeBase> personajesActuales = modelo.obtenerTodos();
+        List<PersonajeBase> personajesActuales = dialogoCarga.ejecutar(
+                () -> modelo.obtenerTodos()
+        );
         ArenaException.validarNumeroPersonajes(personajesActuales.size());
         vista.initLlenarCombosCombatientes(personajesActuales);
         prepararCombate();
@@ -40,7 +57,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         Object fuente = e.getSource();
-        String id;
         String mensajeExito = "";
         try {
             if (fuente == vista.getBtnAtacarCombatiente1()) {
@@ -55,7 +71,10 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 prepararCombate();
                 vista.habilitarRegistroBatalla(false);
             } else if (fuente == vista.getBtnGuardarEnBD()) {
-                modelo.agregarCombate(batallaActual);
+                dialogoCarga.ejecutar(() -> {
+                    modelo.agregarCombate(batallaActual);
+                    return null;
+                });
                 mensajeExito = "La batalla se guardo correctamente";
                 vista.habilitarRegistroBatalla(false);
                 vista.mostrarMensaje(mensajeExito);
@@ -76,14 +95,17 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                     PersonajeBase seleccionado
                             = vista.obtenerCombatienteSeleccionado(fuente);
 
+                    List<PersonajeBase> personajes = dialogoCarga.ejecutar(
+                            () -> modelo.obtenerTodos()
+                    );
+
                     vista.actualizarComboOpuesto(
                             fuente,
-                            modelo.obtenerTodos(),
+                            personajes,
                             seleccionado
                     );
 
                     prepararCombate();
-
                 } finally {
                     actualizandoCombos = false;
                 }
@@ -96,8 +118,10 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         } catch (IllegalArgumentException ex) {
             vista.mostrarAdvertencia(ex.getMessage());
         } catch (IOException ex) {
-            vista.mostrarAdvertencia(ex.getMessage());
+            vista.mostrarError(ex.getMessage());
         } catch (SQLException ex) {
+            vista.mostrarError(ex.getMessage());
+        } catch (Exception ex) {
             vista.mostrarError(ex.getMessage());
         }
     }
@@ -186,16 +210,22 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             }
         }
 
-        String mensaje = "[Turno " + nTurno + "] : " + resultado + "\n";
+        String accion = ataqueNormal
+                ? "ATAQUE NORMAL"
+                : "HABILIDAD ESPECIAL";
+
+        Color colorAccion = ataqueNormal
+                ? COLOR_ATAQUE
+                : COLOR_HABILIDAD;
+
+        registrarEntradaBitacora(
+                nTurno,
+                accion,
+                resultado,
+                colorAccion
+        );
 
         nTurno++;
-
-        Color colorMensaje = ataqueNormal
-                ? new Color(168, 35, 41)
-                : new Color(22, 189, 219);
-
-        vista.actualizarBitacora(mensaje, colorMensaje);
-
         vista.actualizarEstadisticasCombate(combatiente1, combatiente2);
 
         if (verificarEstadoCombate()) {
@@ -247,10 +277,14 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                         nTurno);
             }
 
-            String mensajeFinal = "[Turno " + (nTurno - 1) + "] : " + mensaje;
-
             batallaActual.setResumenCombate(resumenCombate);
-            vista.actualizarBitacora(mensajeFinal);
+
+            registrarEntradaBitacora(
+                    nTurno,
+                    "FIN DEL COMBATE",
+                    mensaje,
+                    Color.WHITE
+            );
             vista.habilitarRegistroBatalla(true);
 
             vista.mostrarResultadoCombate(mensaje);
@@ -285,7 +319,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 + ". Duracion: " + turnosTotales + " turnos.";
     }
 
-    private void intercambiarArmas() throws SQLException {
+    private void intercambiarArmas() throws SQLException, Exception {
 
         if (!combateEnCurso) {
             return;
@@ -299,7 +333,10 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         }
 
         // Intercambiar armas en el modelo y en la BD
-        modelo.intercambiarArmas();
+        dialogoCarga.ejecutar(() -> {
+            modelo.intercambiarArmas();
+            return null;
+        });
 
         // Actualizar labels
         vista.actualizarArmasCombate(
@@ -307,16 +344,16 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 combatiente2
         );
 
-        // Registrar acción
-        String mensaje = "[Turno " + nTurno + "] : "
-                + combatiente1.getNombre()
+        String mensaje = combatiente1.getNombre()
                 + " y "
                 + combatiente2.getNombre()
-                + " intercambian sus armas.\n";
+                + " intercambian sus armas.";
 
-        vista.actualizarBitacora(
+        registrarEntradaBitacora(
+                nTurno,
+                "INTERCAMBIO DE ARMAS",
                 mensaje,
-                new Color(254, 184, 94)
+                COLOR_INTERCAMBIO
         );
 
         // Consumir turno
@@ -326,6 +363,34 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         turnoCombatiente1 = !turnoCombatiente1;
 
         actualizarAccionesCombatienteTurno();
+    
+    }
+
+    private void registrarEntradaBitacora(
+            int turno,
+            String accion,
+            String mensaje,
+            Color colorAccion) {
+
+        String fecha = LocalDateTime.now().format(FORMATO_FECHA);
+
+        // Fecha y separador
+        vista.actualizarBitacora(
+                "[Turno " + turno + " | " + fecha + "] >> ",
+                COLOR_FECHA
+        );
+
+        // Nombre de la acción
+        vista.actualizarBitacora(
+                accion,
+                colorAccion
+        );
+
+        // Descripción del acontecimiento
+        vista.actualizarBitacora(
+                " : " + mensaje + "\n",
+                COLOR_MENSAJE
+        );
     }
 
 }

@@ -8,7 +8,7 @@ import java.util.List;
 import com.upiicsa.modelo.*;
 import com.upiicsa.persistencia.DTO.CombatientePodioDTO;
 import java.util.Map;
-import utilidades.FabricaPersonajes;
+import com.upiicsa.utilidades.FabricaPersonajes;
 
 public class PersonajeDAO {
 
