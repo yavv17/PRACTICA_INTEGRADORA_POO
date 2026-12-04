@@ -14,11 +14,12 @@ import java.util.Map;
 import com.upiicsa.servicios.ImageKitServicio;
 import com.upiicsa.utilidades.FabricaPersonajes;
 import com.upiicsa.componentes.DialogoCarga;
+import com.upiicsa.vista.PanelForjaDePersonajes;
 
 public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     private final GestorArenaModelo modelo;
-    private final NewBeanForm vista;
+    private final PanelForjaDePersonajes vista;
     private final DialogoCarga dialogoCarga;
 
     private final ImageKitServicio imageKit = new ImageKitServicio();
@@ -28,7 +29,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     public PanelForjaDeCombatientesControlador(
             GestorArenaModelo modelo,
-            NewBeanForm vista,
+            PanelForjaDePersonajes vista,
             DialogoCarga dialogoCarga) {
 
         this.modelo = modelo;

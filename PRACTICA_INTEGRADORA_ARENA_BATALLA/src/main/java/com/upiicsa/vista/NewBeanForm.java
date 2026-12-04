@@ -26,7 +26,7 @@ import javax.swing.table.DefaultTableModel;
 import org.jdesktop.swingx.JXButton;
 import com.upiicsa.utilidades.ImagenUtilidades;
 
-public class NewBeanForm extends org.jdesktop.swingx.JXPanel {
+public final class NewBeanForm extends org.jdesktop.swingx.JXPanel {
     private final DefaultTableModel modeloTabla;
     private final List<JLabel> labelsExtra = new ArrayList<>();
     private final List<JTextField> camposExtra = new ArrayList<>();
@@ -54,6 +54,18 @@ public class NewBeanForm extends org.jdesktop.swingx.JXPanel {
         restringirSoloNumeros(TxtFuerza);
         restringirSoloNumeros(TxtPoder);
         restringirSoloNumeros(TxtDefensa);
+    javax.swing.SwingUtilities.invokeLater(() -> {
+
+        System.out.println("Viewport: "
+                + ScrollPaneFondoForjaDePersonajes
+                        .getViewport().getExtentSize());
+
+        System.out.println("Contenido: "
+                + PanelFondoForjaDePersonajes.getSize());
+
+        System.out.println("Preferido: "
+                + PanelFondoForjaDePersonajes.getPreferredSize());
+    });
     }
 
     public void setControlador(ActionListener actionListener) {
@@ -368,11 +380,12 @@ public class NewBeanForm extends org.jdesktop.swingx.JXPanel {
         ScrollPaneFondoForjaDePersonajes.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         ScrollPaneFondoForjaDePersonajes.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         ScrollPaneFondoForjaDePersonajes.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        ScrollPaneFondoForjaDePersonajes.setPreferredSize(new java.awt.Dimension(10, 0));
+        ScrollPaneFondoForjaDePersonajes.setPreferredSize(new java.awt.Dimension(1447, 756));
         ScrollPaneFondoForjaDePersonajes.setViewportView(PanelFondoForjaDePersonajes);
 
         PanelFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
         PanelFondoForjaDePersonajes.setForeground(new java.awt.Color(7, 15, 34));
+        PanelFondoForjaDePersonajes.setPreferredSize(new java.awt.Dimension(1437, 1100));
 
         jXPanel2.setBackground(new java.awt.Color(17, 25, 44));
 
@@ -751,8 +764,6 @@ public class NewBeanForm extends org.jdesktop.swingx.JXPanel {
                 .addContainerGap(167, Short.MAX_VALUE))
         );
 
-        jScrollPane1.getAccessibleContext().setAccessibleParent(TableRegistroCombatientes);
-
         javax.swing.GroupLayout PanelFondoForjaDePersonajesLayout = new javax.swing.GroupLayout(PanelFondoForjaDePersonajes);
         PanelFondoForjaDePersonajes.setLayout(PanelFondoForjaDePersonajesLayout);
         PanelFondoForjaDePersonajesLayout.setHorizontalGroup(
@@ -784,7 +795,9 @@ public class NewBeanForm extends org.jdesktop.swingx.JXPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 990, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.PREFERRED_SIZE, 864, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
