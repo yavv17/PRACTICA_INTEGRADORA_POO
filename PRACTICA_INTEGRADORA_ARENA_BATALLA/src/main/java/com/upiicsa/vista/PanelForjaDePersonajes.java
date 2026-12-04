@@ -19,7 +19,6 @@ import java.util.Map;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -29,15 +28,11 @@ import javax.swing.table.DefaultTableModel;
 import org.jdesktop.swingx.JXButton;
 import com.upiicsa.utilidades.ImagenUtilidades;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Font;
 import java.awt.event.KeyListener;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
-import javax.swing.table.TableCellRenderer;
-import javax.swing.table.TableColumn;
 import org.jdesktop.swingx.JXComboBox;
-import org.jdesktop.swingx.JXLabel;
 import org.jdesktop.swingx.JXTable;
 
 public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
@@ -244,11 +239,6 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
             } else {
                 permitirTexto(camposExtra.get(i));
             }
-
-            System.out.println(
-                    atributo + " | ¿Numérico?: " + esAtributoNumerico(atributo)
-                    + " | KeyListeners: " + camposExtra.get(i).getKeyListeners().length
-            );
         }
 
         for (int i = nHabExtra; i < nMaxExtra; i++) {
@@ -806,6 +796,11 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         BtnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_buscar.png"))); // NOI18N
         BtnBuscar.setText("Buscar");
         BtnBuscar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
+        BtnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBuscarActionPerformed(evt);
+            }
+        });
 
         BtnGuardar.setBackground(new java.awt.Color(24, 190, 138));
         BtnGuardar.setForeground(new java.awt.Color(255, 255, 255));
@@ -823,18 +818,21 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         jXPanel8Layout.setHorizontalGroup(
             jXPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jXPanel8Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
+                .addGap(19, 19, 19)
                 .addComponent(BtnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(55, 55, 55)
+                .addGap(57, 57, 57)
                 .addComponent(BtnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(58, 58, 58)
+                .addGap(42, 42, 42)
                 .addComponent(BtnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(61, 61, 61)
+                .addGap(35, 35, 35)
                 .addComponent(BtnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(45, 45, 45)
                 .addComponent(BtnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
+
+        jXPanel8Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {BtnActualizar, BtnBuscar, BtnEliminar, BtnGuardar, BtnLimpiar});
+
         jXPanel8Layout.setVerticalGroup(
             jXPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jXPanel8Layout.createSequentialGroup()
@@ -847,6 +845,8 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
                     .addComponent(BtnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
+
+        jXPanel8Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {BtnActualizar, BtnBuscar, BtnEliminar, BtnGuardar, BtnLimpiar});
 
         jXLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/labels_20X20/Image_icono_primero.png"))); // NOI18N
 
@@ -1085,6 +1085,10 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_ComboFiltroClaseActionPerformed
 
+    private void BtnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBuscarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnBuscarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private org.jdesktop.swingx.JXButton BtnActualizar;
@@ -1178,7 +1182,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     }
     
     public void actualizarTotalCombatientes(int nCombatientes){
-        lblTotalCombatientes.setText("Total : " + nCombatientes);
+        lblTotalCombatientes.setText("Total : " + nCombatientes + " combatientes");
     }
     
 

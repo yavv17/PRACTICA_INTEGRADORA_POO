@@ -823,17 +823,17 @@
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
-                              <Component id="BtnGuardar" min="-2" pref="250" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
-                              <Component id="BtnBuscar" min="-2" pref="230" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="58" max="-2" attributes="0"/>
-                              <Component id="BtnActualizar" min="-2" pref="230" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="61" max="-2" attributes="0"/>
-                              <Component id="BtnEliminar" min="-2" pref="250" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
+                              <Component id="BtnGuardar" linkSize="1" min="-2" pref="250" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
+                              <Component id="BtnBuscar" linkSize="1" min="-2" pref="230" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
+                              <Component id="BtnActualizar" linkSize="1" min="-2" pref="230" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
+                              <Component id="BtnEliminar" linkSize="1" min="-2" pref="250" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
-                              <Component id="BtnLimpiar" min="-2" pref="250" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <Component id="BtnLimpiar" linkSize="1" min="-2" pref="250" max="-2" attributes="0"/>
+                              <EmptySpace pref="48" max="32767" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -842,11 +842,11 @@
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="BtnActualizar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                                  <Component id="BtnEliminar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                                  <Component id="BtnLimpiar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                                  <Component id="BtnBuscar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                                  <Component id="BtnGuardar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                                  <Component id="BtnActualizar" linkSize="2" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                                  <Component id="BtnEliminar" linkSize="2" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                                  <Component id="BtnLimpiar" linkSize="2" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                                  <Component id="BtnBuscar" linkSize="2" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                                  <Component id="BtnGuardar" linkSize="2" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
@@ -924,6 +924,9 @@
                           <Font name="Sora" size="12" style="1"/>
                         </Property>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnBuscarActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="org.jdesktop.swingx.JXButton" name="BtnGuardar">
                       <Properties>

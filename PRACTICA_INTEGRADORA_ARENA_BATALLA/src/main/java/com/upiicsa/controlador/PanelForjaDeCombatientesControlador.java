@@ -31,14 +31,16 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             GestorArenaModelo modelo,
             PanelForjaDePersonajes vista,
             DialogoCarga dialogoCarga) {
-
         this.modelo = modelo;
         this.vista = vista;
         this.dialogoCarga = dialogoCarga;
-
         this.vista.setControlador(this);
 
+    }
+
+    public void initForjaCombatientes() {
         cargarPersonajes();
+        filtrarPorClase();
     }
 
     @Override
@@ -102,21 +104,15 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         } catch (SQLException ex) {
 
             vista.mostrarAdvertencia(ex.getMessage());
+        } catch (Exception ex) {
+            vista.mostrarError(ex.getMessage());
         }
     }
 
-    private void gestionarCombatiente(boolean actualizar) throws SQLException {
+    private void gestionarCombatiente(boolean actualizar) throws Exception {
+
         String clase = vista.obtenerClaseSeleccionada();
         String id = asignarID();
-
-        // Comprobamos que el personaje exista cuando se trata de actualizar.
-        if (actualizar && modelo.buscarPorId(id) == null) {
-            vista.mostrarError(
-                    "Error: El ID " + id
-                    + " no se encuentra dentro de la lista."
-            );
-            return;
-        }
 
         String nombre = vista.obtenerNombreCapturado();
         int vida = vista.obtenerVidaCapturada();
@@ -125,50 +121,79 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         int defensa = vista.obtenerDefensaCapturada();
         String arma = vista.obtenerArmaCapturada();
 
-        // Validamos los datos generales.
+        boolean habilidadBooleana = vista.obtenerHabilidadBooleana();
+
         validarDatosGenerales(
                 nombre, vida, fuerza, poder, defensa, arma
         );
 
-        // Obtenemos y validamos las habilidades específicas.
         List<String> habilidades = validarHabilidadesEspeciales(clase);
 
-        String ruta = obtenerRutaImagen(clase);
-        String urlImagen = subirAvatar(id);
-
-        if (urlImagen != null && !urlImagen.isBlank()) {
-            ruta = urlImagen;
-        } else if (rutaAvatarActual != null
-                && !rutaAvatarActual.isBlank()
-                && !rutaAvatarActual.startsWith("http://")
-                && !rutaAvatarActual.startsWith("https://")) {
-
-            throw new IllegalArgumentException(
-                    "No fue posible subir la imagen a ImageKit."
-            );
-        }
-
-        // Construimos el personaje con los datos capturados.
-        PersonajeBase personaje = crearInstanciaSegunClase(
-                clase,
-                id,
-                nombre,
-                vida,
-                fuerza,
-                poder,
-                defensa,
-                arma,
-                ruta,
-                habilidades
+        dialogoCarga.cambiarMensaje(
+                actualizar
+                        ? "Actualizando combatiente..."
+                        : "Guardando combatiente..."
         );
 
-        boolean resultado;
+        Boolean resultado = dialogoCarga.ejecutar(() -> {
 
-        if (actualizar) {
-            resultado = modelo.actualizar(personaje);
-        } else {
-            modelo.agregar(personaje);
-            resultado = true;
+            // Comprobar existencia al actualizar.
+            if (actualizar && modelo.buscarPorId(id) == null) {
+                return null;
+            }
+
+            // Obtener ruta de imagen.
+            String ruta = obtenerRutaImagen(clase);
+
+            // Subir avatar si se seleccionó una imagen local.
+            String urlImagen = subirAvatar(id);
+
+            if (urlImagen != null && !urlImagen.isBlank()) {
+
+                ruta = urlImagen;
+
+            } else if (rutaAvatarActual != null
+                    && !rutaAvatarActual.isBlank()
+                    && !rutaAvatarActual.startsWith("http://")
+                    && !rutaAvatarActual.startsWith("https://")) {
+
+                throw new IllegalArgumentException(
+                        "No fue posible subir la imagen a ImageKit."
+                );
+            }
+
+            // Construir el personaje.
+            PersonajeBase personaje = crearInstanciaSegunClase(
+                    clase,
+                    id,
+                    nombre,
+                    vida,
+                    fuerza,
+                    poder,
+                    defensa,
+                    arma,
+                    ruta,
+                    habilidades,
+                    habilidadBooleana
+            );
+
+            // Guardar o actualizar.
+            if (actualizar) {
+                return modelo.actualizar(personaje);
+            } else {
+                modelo.agregar(personaje);
+                return true;
+            }
+        });
+
+        if (resultado == null) {
+
+            vista.mostrarError(
+                    "Error: El ID " + id
+                    + " no se encuentra dentro de la lista."
+            );
+
+            return;
         }
 
         if (resultado) {
@@ -176,7 +201,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             vista.mostrarMensaje(
                     actualizar
                             ? "Combatiente actualizado exitosamente."
-                            : "Combatiente registrado exitosamente."
+                            : "Combatiente guardado exitosamente."
             );
 
             vista.refrescarTabla(modelo.obtenerTodos());
@@ -187,16 +212,19 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             vista.mostrarError(
                     actualizar
                             ? "No fue posible actualizar el combatiente."
-                            : "No fue posible registrar el combatiente."
+                            : "No fue posible guardar el combatiente."
             );
         }
     }
 
-    private void eliminarCombatiente() throws SQLException {
-
+    private void eliminarCombatiente() throws SQLException, Exception {
         String id = asignarID();
 
-        boolean eliminado = modelo.eliminar(id);
+        dialogoCarga.cambiarMensaje("Eliminando combatiente...");
+        
+        boolean eliminado = dialogoCarga.ejecutar(
+                () -> modelo.eliminar(id)
+        );
 
         if (eliminado) {
 
@@ -223,20 +251,15 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
     }
 
     private void cargarPersonajes() {
-
         try {
-
-            modelo.cargarRoster();
-
-            List<PersonajeBase> personajes = modelo.obtenerTodos();
+            dialogoCarga.cambiarMensaje("Cargando combatientes...");
+            
+            List<PersonajeBase> personajes = dialogoCarga.ejecutar(() -> {
+                modelo.cargarRoster();
+                return modelo.obtenerTodos();
+            });
 
             vista.refrescarTabla(personajes);
-
-        } catch (SQLException ex) {
-
-            vista.mostrarError(
-                    "Error al cargar los personajes: " + ex.getMessage()
-            );
 
         } catch (Exception ex) {
 
@@ -246,18 +269,24 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         }
     }
 
-    private void buscarPersonaje() throws SQLException {
-
+    private void buscarPersonaje() throws SQLException, Exception {
         String id = asignarID();
 
-        PersonajeBase personaje = modelo.buscarPersonajeBD(id);
+        dialogoCarga.cambiarMensaje("Buscando combatiente...");
+        
+        PersonajeBase personaje = dialogoCarga.ejecutar(
+                () -> modelo.buscarPersonajeBD(id)
+        );
 
         if (personaje == null) {
+
             vista.mostrarError(
                     "No se encontró ningún combatiente con el ID " + id
             );
+
             return;
         }
+
         rutaAvatarActual = personaje.getRutaImagen();
 
         vista.actualizarPersonajeBuscado(personaje);
@@ -302,7 +331,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             int defensa,
             String arma,
             String rutaImagen,
-            List<String> habilidades) {
+            List<String> habilidades,
+            boolean habilidadBooleana) {
 
         String habilidadExtra1 = habilidades.get(0);
         String habilidadExtra2 = habilidades.get(1);
@@ -331,7 +361,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             case "Caballero":
                 atributos.put("armadura", Integer.parseInt(habilidadExtra1));
                 atributos.put("resistencia", Integer.parseInt(habilidadExtra2));
-                atributos.put("escudo", vista.obtenerHabilidadBooleana());
+                atributos.put("escudo", habilidadBooleana);
                 atributos.put("criaturaApoyo", habilidadExtra3);
                 break;
 
@@ -356,11 +386,11 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             case "Polinene":
                 atributos.put("cantidadPolimonedas", Integer.parseInt(habilidadExtra1));
                 atributos.put("inteligencia", Integer.parseInt(habilidadExtra2));
-                atributos.put("tamear", vista.obtenerHabilidadBooleana());
+                atributos.put("tamear", habilidadBooleana);
                 break;
 
             case "Saiyan":
-                atributos.put("cola", vista.obtenerHabilidadBooleana());
+                atributos.put("cola", habilidadBooleana);
                 atributos.put("celulasZ", Integer.parseInt(habilidadExtra1));
                 atributos.put("zenkai", Integer.parseInt(habilidadExtra2));
                 atributos.put("ki", Integer.parseInt(habilidadExtra3));
@@ -450,7 +480,6 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
     }
 
     private void filtrarPorClase() {
-
         String claseSeleccionada = vista.obtenerClaseFiltroSeleccionada();
 
         List<PersonajeBase> personajesFiltrados = new java.util.ArrayList<>();

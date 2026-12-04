@@ -1,14 +1,11 @@
 package com.upiicsa.controlador;
 
 import com.upiicsa.excepciones.ArenaException;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import com.upiicsa.modelo.*;
 import com.upiicsa.vista.ArenaBatallaVista;
 import com.upiicsa.componentes.DialogoCarga;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import java.util.List;
 import java.io.IOException;
 
 public class ArenaControlador implements ChangeListener {
@@ -35,6 +32,9 @@ public class ArenaControlador implements ChangeListener {
                 vista.getPanelForjaDePersonajes(),
                 this.dialogoCarga
         );
+        
+        forjaControlador.initForjaCombatientes();
+        
         historialControlador = new PanelHistorialBatallasControlador(
                 modelo,
                 vista.getPanelHistorialBatallas(),
@@ -52,11 +52,12 @@ public class ArenaControlador implements ChangeListener {
         Object fuente = e.getSource();
         if (fuente == vista.getTabbedPaneArena()) {
             try {
-                if (vista.esPestanaCombateSeleccionada()) {
-
-                } else if (vista.esPestanaHistorialSeleccionada()) {
-                    historialControlador.limpiarFiltroFecha();
-                    historialControlador.cargarHistorial();
+                if (vista.esPestanaForjaSeleccionada()) {
+                    forjaControlador.initForjaCombatientes();
+                }else if(vista.esPestanaCombateSeleccionada()){
+                    cargaDeCombatientesControlador.initCargaDeCombatientes();
+                }else if (vista.esPestanaHistorialSeleccionada()) {
+                    historialControlador.initHistorialBatallas();
                 }
             } catch (ArenaException ex) {
                 vista.mostrarAdvertencia(ex.getMessage());

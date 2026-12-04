@@ -20,14 +20,13 @@ public class DialogoCarga extends JDialog {
 
     private static final Color COLOR_FONDO = new Color(8, 16, 35);
     private static final Color COLOR_TEXTO = new Color(182, 195, 199);
-    private static final Color COLOR_ACENTO = new Color(70, 199, 229);
 
     private final JXBusyLabel indicadorCarga;
     private final JLabel lblMensaje;
 
     public DialogoCarga(Window propietario, String mensaje) {
 
-        super(propietario, "Procesando...", ModalityType.APPLICATION_MODAL);
+        super(propietario, "Consultando base de datos en linea", ModalityType.APPLICATION_MODAL);
 
         indicadorCarga = new JXBusyLabel();
         lblMensaje = new JLabel(mensaje);
@@ -127,5 +126,9 @@ public class DialogoCarga extends JDialog {
 
             throw new RuntimeException(causa);
         }
+    }
+
+    public void cambiarMensaje(String mensaje) {
+        lblMensaje.setText(mensaje);
     }
 }

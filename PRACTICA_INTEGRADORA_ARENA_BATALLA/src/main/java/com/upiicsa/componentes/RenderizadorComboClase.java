@@ -1,4 +1,3 @@
-
 package com.upiicsa.componentes;
 
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;

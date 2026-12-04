@@ -1,4 +1,3 @@
-
 package com.upiicsa.utilidades;
 
 import java.awt.Image;

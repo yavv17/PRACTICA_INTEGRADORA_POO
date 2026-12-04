@@ -40,18 +40,36 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
     public PanelCargaDeCombatientesControlador(
             GestorArenaModelo modelo,
             PanelCargaDeCombatientes vista,
-            DialogoCarga dialogoCarga) throws IOException, Exception {
+            DialogoCarga dialogoCarga) {
         this.modelo = modelo;
         this.vista = vista;
         this.vista.setControlador(this);
         this.dialogoCarga = dialogoCarga;
+    }
 
-        List<PersonajeBase> personajesActuales = dialogoCarga.ejecutar(
-                () -> modelo.obtenerTodos()
-        );
-        ArenaException.validarNumeroPersonajes(personajesActuales.size());
-        vista.initLlenarCombosCombatientes(personajesActuales);
-        prepararCombate();
+    public void initCargaDeCombatientes() {
+        try {
+            dialogoCarga.cambiarMensaje(
+                    "Cargando combatientes para el combate..."
+            );
+
+            List<PersonajeBase> personajesActuales = dialogoCarga.ejecutar(
+                    () -> modelo.obtenerTodos()
+            );
+
+            ArenaException.validarNumeroPersonajes(
+                    personajesActuales.size()
+            );
+
+            vista.initLlenarCombosCombatientes(personajesActuales);
+
+            prepararCombate();
+
+        } catch (Exception ex) {
+            vista.mostrarError(
+                    "Error al inicializar el combate: " + ex.getMessage()
+            );
+        }
     }
 
     @Override
@@ -71,6 +89,9 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 prepararCombate();
                 vista.habilitarRegistroBatalla(false);
             } else if (fuente == vista.getBtnGuardarEnBD()) {
+                dialogoCarga.cambiarMensaje(
+                        "Guardando resultado de batalla..."
+                );
                 dialogoCarga.ejecutar(() -> {
                     modelo.agregarCombate(batallaActual);
                     return null;
@@ -94,6 +115,10 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 try {
                     PersonajeBase seleccionado
                             = vista.obtenerCombatienteSeleccionado(fuente);
+
+                    dialogoCarga.cambiarMensaje(
+                            "Actualizando combatientes disponibles..."
+                    );
 
                     List<PersonajeBase> personajes = dialogoCarga.ejecutar(
                             () -> modelo.obtenerTodos()
@@ -256,16 +281,17 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             actualizarAccionesCombatienteTurno();
 
             String mensaje;
+            int turnosTotales = nTurno - 1;
 
             if (muerto1) {
                 mensaje = "¡" + combatiente2.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente2.getId(), combatiente2.getNombre(), combatiente1.getNombre(), nTurno);
+                batallaActual = new HistorialBatalla(combatiente2.getId(), combatiente2.getNombre(), combatiente1.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
                         combatiente2,
                         combatiente2,
-                        nTurno);
+                        turnosTotales);
             } else {
                 mensaje = "¡" + combatiente1.getNombre()
                         + " ha ganado el combate!";
@@ -280,7 +306,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             batallaActual.setResumenCombate(resumenCombate);
 
             registrarEntradaBitacora(
-                    nTurno,
                     "FIN DEL COMBATE",
                     mensaje,
                     Color.WHITE
@@ -332,6 +357,10 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             return;
         }
 
+        dialogoCarga.cambiarMensaje(
+                "Intercambiando armas..."
+        );
+
         // Intercambiar armas en el modelo y en la BD
         dialogoCarga.ejecutar(() -> {
             modelo.intercambiarArmas();
@@ -363,7 +392,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         turnoCombatiente1 = !turnoCombatiente1;
 
         actualizarAccionesCombatienteTurno();
-    
+
     }
 
     private void registrarEntradaBitacora(
@@ -387,6 +416,29 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         );
 
         // Descripción del acontecimiento
+        vista.actualizarBitacora(
+                " : " + mensaje + "\n",
+                COLOR_MENSAJE
+        );
+    }
+
+    private void registrarEntradaBitacora(
+            String accion,
+            String mensaje,
+            Color colorAccion) {
+
+        String fecha = LocalDateTime.now().format(FORMATO_FECHA);
+
+        vista.actualizarBitacora(
+                "[" + fecha + "] >> ",
+                COLOR_FECHA
+        );
+
+        vista.actualizarBitacora(
+                accion,
+                colorAccion
+        );
+
         vista.actualizarBitacora(
                 " : " + mensaje + "\n",
                 COLOR_MENSAJE

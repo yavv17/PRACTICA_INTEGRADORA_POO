@@ -1,4 +1,3 @@
-
 package com.upiicsa.componentes;
 
 import java.awt.Color;

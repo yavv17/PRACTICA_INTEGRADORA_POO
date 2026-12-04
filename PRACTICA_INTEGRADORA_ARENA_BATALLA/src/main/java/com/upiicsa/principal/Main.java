@@ -13,38 +13,25 @@ import javax.swing.UIManager;
 public class Main {
 
     public static void main(String[] args) {
-
         java.awt.EventQueue.invokeLater(() -> {
             FlatDarkLaf.setup();
             JFrame.setDefaultLookAndFeelDecorated(true);
             UIManager.put("TitlePane.background", new java.awt.Color(11, 19, 38));
             UIManager.put("TitlePane.foreground", java.awt.Color.WHITE);
 
-//            try {
-//                UIManager.setLookAndFeel(
-//                    UIManager.getSystemLookAndFeelClassName()
-//                );
-//            } catch (Exception e) {
-//                System.err.println(
-//                    "No se pudo cargar Radiance: " + e.getMessage()
-//                );
-//            }
             GestorArenaModelo modelo = new GestorArenaModelo();
 
             ArenaBatallaVista vista = new ArenaBatallaVista();
             
-            // Activar las decoraciones de FlatLaf para esta ventana
             vista.getRootPane().putClientProperty(
                 "JRootPane.useWindowDecorations", Boolean.TRUE
             );
 
-            // Color de la barra de título
             vista.getRootPane().putClientProperty(
                 "JRootPane.titleBarBackground",
                 new java.awt.Color(11, 19, 38)
             );
 
-            // Color del título y los iconos
             vista.getRootPane().putClientProperty(
                 "JRootPane.titleBarForeground",
                 java.awt.Color.WHITE
@@ -59,8 +46,6 @@ public class Main {
                 "RootPane.inactiveBorderColor",
                 new java.awt.Color(11, 19, 38)
             );
-
-
             try {
                 ArenaControlador controlador = new ArenaControlador(modelo, vista);
             } catch (IOException ex) {

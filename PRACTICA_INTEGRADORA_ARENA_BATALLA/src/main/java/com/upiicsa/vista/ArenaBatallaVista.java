@@ -53,6 +53,11 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         );
     }
 
+        
+    public boolean esPestanaForjaSeleccionada(){
+        return getTabbedPaneArena().getSelectedIndex() == 0;
+    }
+    
     public boolean esPestanaCombateSeleccionada() {
         return getTabbedPaneArena().getSelectedIndex() == 1;
     }

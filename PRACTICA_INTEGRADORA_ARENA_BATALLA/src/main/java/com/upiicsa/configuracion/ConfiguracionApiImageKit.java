@@ -5,9 +5,7 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class ConfiguracionApiImageKit {
-
     private static final Properties propiedades = new Properties();
-
     static {
         try {
             FileInputStream archivo = new FileInputStream("api.properties");
