@@ -55,6 +55,7 @@ public class ArenaControlador implements ChangeListener {
                 if (vista.esPestanaCombateSeleccionada()) {
 
                 } else if (vista.esPestanaHistorialSeleccionada()) {
+                    historialControlador.limpiarFiltroFecha();
                     historialControlador.cargarHistorial();
                 }
             } catch (ArenaException ex) {

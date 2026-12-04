@@ -17,7 +17,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 
 public class PanelHistorialBatallasControlador
-    implements PropertyChangeListener {
+        implements PropertyChangeListener {
 
     private final GestorArenaModelo modelo;
     private final PanelHistorialBatallas vista;
@@ -36,7 +36,7 @@ public class PanelHistorialBatallasControlador
         this.vista.setControlador(this);
 
     }
-    
+
     @Override
     public void propertyChange(PropertyChangeEvent evento) {
 
@@ -47,7 +47,7 @@ public class PanelHistorialBatallasControlador
             filtrarPorFecha(fecha);
         }
     }
-    
+
     void cargarHistorial() {
         try {
             modelo.cargarCombates();
@@ -69,7 +69,7 @@ public class PanelHistorialBatallasControlador
         List<HistorialBatalla> batallas = modelo.obtenerCombates();
 
         vista.refrescarTabla(batallas, modelo);
-        
+
         actualizarDatosEstadisticasBatallas();
         actualizarPodio();
     }
@@ -98,7 +98,7 @@ public class PanelHistorialBatallasControlador
 
         vista.refrescarTabla(batallasFiltradas, modelo);
     }
-    
+
     private void actualizarDatosEstadisticasBatallas() {
         List<HistorialBatalla> batallas = modelo.obtenerCombates();
 
@@ -120,13 +120,12 @@ public class PanelHistorialBatallasControlador
 
         vista.actualizarBatallaMasLarga(batallaMasLarga);
     }
-    
-    
-    private void actualizarPodio(){
-        try{
+
+    private void actualizarPodio() {
+        try {
             List<CombatientePodioDTO> podio = modelo.obtenerTopTres();
             vista.actualizarPodio(podio);
-        }catch(SQLException e){
+        } catch (SQLException e) {
             JOptionPane.showMessageDialog(
                     vista,
                     "Error al obtener el podio : " + e.getMessage(),
@@ -134,5 +133,9 @@ public class PanelHistorialBatallasControlador
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    public void limpiarFiltroFecha() {
+        vista.limpiarDatePicker();
     }
 }
