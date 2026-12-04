@@ -81,6 +81,10 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                 buscarPersonaje();
             } else if (fuente == vista.getComboClaseSeleccionada()) {
                 vista.actualizarElementosClase();
+            } else if (fuente == vista.getComboFiltroClase()) {
+
+                filtrarPorClase();
+
             }
 
         } catch (NumberFormatException ex) {
@@ -89,7 +93,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                     "Error numérico: Verifica que los campos no estén vacíos."
             );
 
-        }catch(PersonajeException ex){
+        } catch (PersonajeException ex) {
             vista.mostrarAdvertencia(ex.getMessage());
         } catch (IllegalArgumentException ex) {
 
@@ -443,5 +447,25 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         );
 
         return habilidadesCapturadas;
+    }
+
+    private void filtrarPorClase() {
+
+        String claseSeleccionada = vista.obtenerClaseFiltroSeleccionada();
+
+        List<PersonajeBase> personajesFiltrados = new java.util.ArrayList<>();
+
+        for (PersonajeBase personaje : modelo.obtenerTodos()) {
+
+            if (claseSeleccionada == null
+                    || claseSeleccionada.equalsIgnoreCase("Todas las clases")
+                    || personaje.getClass().getSimpleName()
+                            .equalsIgnoreCase(claseSeleccionada)) {
+
+                personajesFiltrados.add(personaje);
+            }
+        }
+        vista.actualizarTotalCombatientes(personajesFiltrados.size());
+        vista.refrescarTabla(personajesFiltrados);
     }
 }
