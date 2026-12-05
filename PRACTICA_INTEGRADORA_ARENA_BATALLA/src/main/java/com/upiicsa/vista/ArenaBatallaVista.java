@@ -135,12 +135,16 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         PanelFondoTabbedPaneLayout.setVerticalGroup(
-            PanelFondoTabbedPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelFondoTabbedPaneLayout.createSequentialGroup()
-                .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            PanelFondoTabbedPaneLayout.createParallelGroup(
+                javax.swing.GroupLayout.Alignment.LEADING
+            )
+            .addComponent(
+                TabbedPaneArena,
+                javax.swing.GroupLayout.DEFAULT_SIZE,
+                javax.swing.GroupLayout.DEFAULT_SIZE,
+                Short.MAX_VALUE
+            )
         );
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -189,4 +193,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
                 + panelForjaDePersonajes.getScrollPaneFondoForjaDePersonajes().getViewport().getSize()
         );
     }
+
+    public PanelCargaDeCombatientes getPanelCargaDeCombatientes() {
+        return panelCargaDeCombatientes;
+    }
+
+    public PanelHistorialBatallas getPanelHistorialBatallasNuevo() {
+        return panelHistorialBatallasNuevo;
+    }
+    
+    
 }

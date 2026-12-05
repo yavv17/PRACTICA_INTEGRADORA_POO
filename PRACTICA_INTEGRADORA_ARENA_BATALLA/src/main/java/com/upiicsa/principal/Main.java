@@ -66,6 +66,7 @@ public class Main {
             vista.addWindowStateListener(e -> {
                 if (e.getNewState() == JFrame.MAXIMIZED_BOTH) {
                     SwingUtilities.invokeLater(vista::diagnosticarDimensiones);
+                    SwingUtilities.invokeLater(vista.getPanelHistorialBatallasNuevo()::diagnosticarDimensiones);
                 }
             });
         });
