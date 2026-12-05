@@ -15,7 +15,7 @@ public class ValidadorPersonaje {
             = Pattern.compile("^PER-\\d{3}$");
 
     private static final Pattern PATRON_NOMBRE
-            = Pattern.compile("^[A-ZÁÉÍÓÚÑ][a-zA-ZáéíóúñÑ09\\s]{2,24}$");
+            = Pattern.compile("^[A-ZÁÉÍÓÚÑ][a-zA-ZáéíóúñÑ0-9\\s]{2,24}$");
 
     private static final Pattern PATRON_IMAGEN
             = Pattern.compile("^.+\\.(png|jpg|jpeg)$", Pattern.CASE_INSENSITIVE);

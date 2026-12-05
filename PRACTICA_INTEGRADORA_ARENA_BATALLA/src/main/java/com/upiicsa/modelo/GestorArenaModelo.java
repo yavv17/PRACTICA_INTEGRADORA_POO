@@ -102,45 +102,10 @@ public class GestorArenaModelo {
         personajes.addAll(personajess);
     }
 
-    public PersonajeBase crearCopia(PersonajeBase original) {
-        if (original instanceof Arquero) {
-            return new Arquero((Arquero) original);
-        }
-        if (original instanceof Barbaro) {
-            return new Barbaro((Barbaro) original);
-        }
-        if (original instanceof Bardo) {
-            return new Bardo((Bardo) original);
-        }
-        if (original instanceof Caballero) {
-            return new Caballero((Caballero) original);
-        }
-        if (original instanceof Golem) {
-            return new Golem((Golem) original);
-        }
-        if (original instanceof Ninfa) {
-            return new Ninfa((Ninfa) original);
-        }
-        if (original instanceof Orco) {
-            return new Orco((Orco) original);
-        }
-        if (original instanceof Polinene) {
-            return new Polinene((Polinene) original);
-        }
-        if (original instanceof Saiyan) {
-            return new Saiyan((Saiyan) original);
-        }
-        if (original instanceof Stand) {
-            return new Stand((Stand) original);
-        }
-
-        throw new IllegalArgumentException("Tipo de personajes desconocido");
-    }
-
     public void iniciarCombate(PersonajeBase original1,
             PersonajeBase original2) {
-        combatiente1 = crearCopia(original1);
-        combatiente2 = crearCopia(original2);
+        combatiente1 = original1.crearCopia();
+        combatiente2 = original1.crearCopia();
     }
 
     public PersonajeBase getCombatiente1() {

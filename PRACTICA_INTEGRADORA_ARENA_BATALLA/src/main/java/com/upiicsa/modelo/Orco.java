@@ -105,6 +105,11 @@ public class Orco extends PersonajeBase {
             throw new RuntimeException("Error al serializar atributos del orco", e);
         }
     }
+    
+    @Override
+    public PersonajeBase crearCopia(){
+        return new Orco(this);
+    }
 
     public int getColmillos() {
         return colmillos;

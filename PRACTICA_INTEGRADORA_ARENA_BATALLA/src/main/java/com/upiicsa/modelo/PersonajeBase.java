@@ -36,6 +36,7 @@ public abstract class PersonajeBase {
         this.arma = original.getArma(); 
         this.rutaImagen = original.getRutaImagen(); 
     }
+    
 
     public String recibirDano(int danoBruto) { 
         // TODO: Calcular el daño neto descontando parte de 'this.defensa' 
@@ -57,6 +58,7 @@ public abstract class PersonajeBase {
     public abstract String getHabilidadEspecial();
     public abstract String getEstadisticasClase();
     public abstract String getAtributosClaseSerializados();
+    public abstract PersonajeBase crearCopia();
     // TODO: Completar getters y setters encapsulados necesarios para la JTable, DAO y Controlador 
 
     public String getId() {

@@ -5,15 +5,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Bardo extends PersonajeBase {
-    
+
     private int inspiracion;
 
-    public Bardo(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int inspiracion) {
+    public Bardo(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int inspiracion) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.inspiracion = inspiracion;
     }
-    
-    public Bardo(Bardo original){
+
+    public Bardo(Bardo original) {
         super((PersonajeBase) original);
         this.inspiracion = original.getInspiracion();
     }
@@ -21,9 +21,7 @@ public class Bardo extends PersonajeBase {
     public Bardo(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
-    
+
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getPoder() + getFuerza() / 2
@@ -32,12 +30,11 @@ public class Bardo extends PersonajeBase {
         return getNombre() + " ejecuta una melodía ofensiva. "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Buff e inspirar";
     }
-
 
     @Override
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
@@ -71,12 +68,12 @@ public class Bardo extends PersonajeBase {
     public String getTipoClase() {
         return "Bardo";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
         return "Inspiracion: " + getInspiracion();
     }
-    
+
     @Override
     public String getAtributosClaseSerializados() {
         try {
@@ -90,6 +87,11 @@ public class Bardo extends PersonajeBase {
         } catch (Exception e) {
             throw new RuntimeException("Error al serializar atributos del bardo", e);
         }
+    }
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Bardo(this);
     }
 
     public int getInspiracion() {

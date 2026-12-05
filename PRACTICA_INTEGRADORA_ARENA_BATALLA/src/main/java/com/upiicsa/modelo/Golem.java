@@ -5,17 +5,17 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Golem extends PersonajeBase {
-    
+
     private int resistencia;
     private String elemento;
 
-    public Golem(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int resistencia, String elemento) {
+    public Golem(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int resistencia, String elemento) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.resistencia = resistencia;
         this.elemento = elemento;
     }
-    
-    public Golem(Golem original){
+
+    public Golem(Golem original) {
         super((PersonajeBase) original);
         this.resistencia = original.getResistencia();
         this.elemento = original.getElemento();
@@ -24,10 +24,7 @@ public class Golem extends PersonajeBase {
     public Golem(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
 
-    
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getFuerza() + getPoder()
@@ -37,12 +34,11 @@ public class Golem extends PersonajeBase {
                 + getElemento() + ". "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Mitosis y Hivenmind";
     }
-
 
     @Override
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
@@ -73,12 +69,12 @@ public class Golem extends PersonajeBase {
     public String getTipoClase() {
         return "Golem";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
         return "Resistencia: " + getResistencia() + " | Elemento: " + getElemento();
     }
-    
+
     @Override
     public String getAtributosClaseSerializados() {
         try {
@@ -93,6 +89,11 @@ public class Golem extends PersonajeBase {
         } catch (Exception e) {
             throw new RuntimeException("Error al serializar atributos del golem", e);
         }
+    }
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Golem(this);
     }
 
     public int getResistencia() {

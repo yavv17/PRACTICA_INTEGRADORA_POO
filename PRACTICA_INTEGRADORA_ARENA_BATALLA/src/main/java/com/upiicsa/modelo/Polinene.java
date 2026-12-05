@@ -5,19 +5,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Polinene extends PersonajeBase {
-   
+
     private int cantidadPolimonedas;
     private int inteligencia;
     private boolean tamear;
 
-    public Polinene(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int cantidadPolimonedas, int inteligencia, boolean tamear) {
+    public Polinene(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int cantidadPolimonedas, int inteligencia, boolean tamear) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.cantidadPolimonedas = cantidadPolimonedas;
         this.inteligencia = inteligencia;
         this.tamear = tamear;
     }
-    
-    public Polinene(Polinene original){
+
+    public Polinene(Polinene original) {
         super((PersonajeBase) original);
         this.cantidadPolimonedas = original.getCantidadPolimonedas();
         this.inteligencia = original.getInteligencia();
@@ -27,14 +27,12 @@ public class Polinene extends PersonajeBase {
     public Polinene(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Estudiar y tamear burrito";
     }
-    
+
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getPoder() + getInteligencia()
@@ -54,7 +52,7 @@ public class Polinene extends PersonajeBase {
             setTamear(true);
             return getNombre()
                     + " no puede ejecutar la habilidad porque todavía no ha tameado a su burrito.";
-        }else{
+        } else {
             setTamear(false);
         }
 
@@ -87,17 +85,17 @@ public class Polinene extends PersonajeBase {
     public String getTipoClase() {
         return "Polinene";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
         String tamea;
-        if(isTamear()){
+        if (isTamear()) {
             tamea = "Tameando";
-        }else{
+        } else {
             tamea = "Sin tamear";
         }
-        return "Cantidad polimonedas: " + getCantidadPolimonedas()+ 
-                " | Inteligencia: " + getInteligencia()+ " | Tamear: " + tamea;
+        return "Cantidad polimonedas: " + getCantidadPolimonedas()
+                + " | Inteligencia: " + getInteligencia() + " | Tamear: " + tamea;
     }
 
     @Override
@@ -116,7 +114,12 @@ public class Polinene extends PersonajeBase {
             throw new RuntimeException("Error al serializar atributos del polinene", e);
         }
     }
-    
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Polinene(this);
+    }
+
     public int getCantidadPolimonedas() {
         return cantidadPolimonedas;
     }
@@ -141,5 +144,4 @@ public class Polinene extends PersonajeBase {
         this.tamear = tamear;
     }
 
-    
 }

@@ -5,21 +5,21 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Saiyan extends PersonajeBase {
-    
+
     private boolean cola;
     private int celulasZ;
     private int zenkai;
     private int ki;
 
-    public Saiyan(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,boolean cola, int celulasZ, int zenkai, int ki) {
+    public Saiyan(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, boolean cola, int celulasZ, int zenkai, int ki) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.cola = cola;
         this.celulasZ = celulasZ;
         this.zenkai = zenkai;
         this.ki = ki;
     }
-    
-    public Saiyan(Saiyan original){
+
+    public Saiyan(Saiyan original) {
         super((PersonajeBase) original);
         this.cola = original.isCola();
         this.celulasZ = original.getCelulasZ();
@@ -30,8 +30,6 @@ public class Saiyan extends PersonajeBase {
     public Saiyan(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
@@ -41,7 +39,7 @@ public class Saiyan extends PersonajeBase {
         return getNombre() + " lanza un ataque de energía Saiyan. "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Cargar ki y transformar";
@@ -99,20 +97,20 @@ public class Saiyan extends PersonajeBase {
     public String getTipoClase() {
         return "Saiyan";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
         String hayCola;
-        if(isCola()){
+        if (isCola()) {
             hayCola = "Tiene cola";
-        }else{
+        } else {
             hayCola = "Sin cola";
         }
-        return "Cola: " + hayCola + " | CelulasZ: " + 
-                getCelulasZ()+ " | Zenkai: " + getZenkai()+
-                " | Ki: " + getKi();
+        return "Cola: " + hayCola + " | CelulasZ: "
+                + getCelulasZ() + " | Zenkai: " + getZenkai()
+                + " | Ki: " + getKi();
     }
-    
+
     @Override
     public String getAtributosClaseSerializados() {
         try {
@@ -129,6 +127,11 @@ public class Saiyan extends PersonajeBase {
         } catch (Exception e) {
             throw new RuntimeException("Error al serializar atributos del saiyan", e);
         }
+    }
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Saiyan(this);
     }
 
     public boolean isCola() {
@@ -163,5 +166,4 @@ public class Saiyan extends PersonajeBase {
         this.ki = ki;
     }
 
-    
 }

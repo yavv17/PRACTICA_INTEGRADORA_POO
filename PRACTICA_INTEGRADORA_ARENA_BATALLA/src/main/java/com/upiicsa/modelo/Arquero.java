@@ -90,6 +90,10 @@ public class Arquero extends PersonajeBase{
         }
     }
 
+    @Override
+    public PersonajeBase crearCopia(){
+        return new Arquero(this);
+    }
 
     public int getRango() {
         return rango;

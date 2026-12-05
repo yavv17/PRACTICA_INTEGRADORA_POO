@@ -286,7 +286,8 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             if (muerto1) {
                 mensaje = "¡" + combatiente2.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente2.getId(), combatiente2.getNombre(), combatiente1.getNombre(), turnosTotales);
+                batallaActual = new HistorialBatalla(combatiente2.getId(), 
+                        combatiente2.getNombre(), combatiente1.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
                         combatiente2,
@@ -295,12 +296,13 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             } else {
                 mensaje = "¡" + combatiente1.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente1.getId(), combatiente1.getNombre(), combatiente2.getNombre(), nTurno);
+                batallaActual = new HistorialBatalla(combatiente1.getId(), 
+                        combatiente1.getNombre(), combatiente2.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
                         combatiente2,
                         combatiente1,
-                        nTurno);
+                        turnosTotales);
             }
 
             batallaActual.setResumenCombate(resumenCombate);
