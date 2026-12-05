@@ -1,4 +1,4 @@
-package com.upiicsa.componentes;
+package com.upiicsa.componentes.renders;
 
 import com.upiicsa.modelo.PersonajeBase;
 import java.awt.BorderLayout;

@@ -3,7 +3,7 @@ package com.upiicsa.vista;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.upiicsa.modelo.PersonajeBase;
-import com.upiicsa.componentes.CombatienteComboRenderer;
+import com.upiicsa.componentes.renders.CombatienteComboRenderer;
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import java.awt.Color;
 import java.awt.Image;

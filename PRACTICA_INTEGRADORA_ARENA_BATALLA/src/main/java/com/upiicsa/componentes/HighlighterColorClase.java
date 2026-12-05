@@ -1,5 +1,6 @@
 package com.upiicsa.componentes;
 
+import com.upiicsa.componentes.renders.RenderizadorComboClase;
 import java.awt.Color;
 import java.awt.Component;
 import javax.swing.JComponent;
