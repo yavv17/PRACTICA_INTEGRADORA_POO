@@ -115,7 +115,7 @@ public class GestorArenaModelo {
     public void iniciarCombate(PersonajeBase original1,
             PersonajeBase original2) {
         combatiente1 = original1.crearCopia();
-        combatiente2 = original1.crearCopia();
+        combatiente2 = original2.crearCopia();
     }
 
     public PersonajeBase getCombatiente1() {
