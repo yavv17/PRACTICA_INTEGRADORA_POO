@@ -63,12 +63,12 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jXPanel2" alignment="0" max="32767" attributes="0"/>
+                  <Component id="PanelDeForja" alignment="0" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jXPanel1" max="32767" attributes="0"/>
+                              <Component id="PanelTabla" max="32767" attributes="0"/>
                           </Group>
                           <Component id="PanelFondoTituloForjaDePersonajes" alignment="0" max="32767" attributes="0"/>
                       </Group>
@@ -80,11 +80,11 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="jXPanel2" min="-2" pref="54" max="-2" attributes="0"/>
+                      <Component id="PanelDeForja" min="-2" pref="54" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                       <Component id="PanelFondoTituloForjaDePersonajes" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="jXPanel1" min="-2" max="-2" attributes="0"/>
+                      <Component id="PanelTabla" min="-2" max="-2" attributes="0"/>
                       <EmptySpace pref="17" max="32767" attributes="0"/>
                   </Group>
               </Group>
@@ -105,16 +105,16 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
-                                  <Component id="jXLabel2" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblIconoPersona" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="lblRegistroCombatientes" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
-                                  <Component id="jXPanel3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="PanelAvatarImage" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jXPanel4" min="-2" max="-2" attributes="0"/>
+                                      <Component id="PanelCaracteristicas" min="-2" max="-2" attributes="0"/>
                                       <Group type="102" alignment="1" attributes="0">
                                           <Component id="CheckBoxHabilidadBooleana" min="-2" pref="1127" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
@@ -123,7 +123,7 @@
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="jXPanel8" min="-2" max="-2" attributes="0"/>
+                                  <Component id="PanelBotonesCombatientes" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace min="-2" pref="144" max="-2" attributes="0"/>
@@ -136,19 +136,19 @@
                           <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="lblRegistroCombatientes" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jXLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblIconoPersona" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jXPanel3" min="-2" max="-2" attributes="0"/>
+                              <Component id="PanelAvatarImage" min="-2" max="-2" attributes="0"/>
                               <Group type="102" attributes="0">
-                                  <Component id="jXPanel4" min="-2" max="-2" attributes="0"/>
+                                  <Component id="PanelCaracteristicas" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Component id="CheckBoxHabilidadBooleana" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="jXPanel8" min="-2" max="-2" attributes="0"/>
+                          <Component id="PanelBotonesCombatientes" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="31" max="32767" attributes="0"/>
                       </Group>
                   </Group>
@@ -180,7 +180,7 @@
                     <Property name="text" type="java.lang.String" value="Habilidad boleana"/>
                   </Properties>
                 </Component>
-                <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel3">
+                <Container class="org.jdesktop.swingx.JXPanel" name="PanelAvatarImage">
                   <Properties>
                     <Property name="opaque" type="boolean" value="false"/>
                   </Properties>
@@ -245,7 +245,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel4">
+                <Container class="org.jdesktop.swingx.JXPanel" name="PanelCaracteristicas">
                   <Properties>
                     <Property name="opaque" type="boolean" value="false"/>
                   </Properties>
@@ -256,9 +256,9 @@
                           <Group type="102" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jXPanel5" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="jXPanel6" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="jXPanel7" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="PanelPrimeroCaracteristicas" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="PanelSegundoCaracteristicas" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="PanelTerceroCaracteristicas" alignment="0" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
@@ -268,18 +268,18 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace pref="25" max="32767" attributes="0"/>
-                              <Component id="jXPanel5" min="-2" max="-2" attributes="0"/>
+                              <Component id="PanelPrimeroCaracteristicas" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jXPanel6" min="-2" max="-2" attributes="0"/>
+                              <Component id="PanelSegundoCaracteristicas" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jXPanel7" min="-2" max="-2" attributes="0"/>
+                              <Component id="PanelTerceroCaracteristicas" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel5">
+                    <Container class="org.jdesktop.swingx.JXPanel" name="PanelPrimeroCaracteristicas">
                       <Properties>
                         <Property name="opaque" type="boolean" value="false"/>
                       </Properties>
@@ -293,7 +293,7 @@
                                       <Group type="102" attributes="0">
                                           <Component id="lblRegistroIdCombatiente" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="32767" attributes="0"/>
-                                          <Component id="jXLabel3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblNumeroCombatiente" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <Component id="TxtId" min="-2" pref="251" max="-2" attributes="0"/>
                                   </Group>
@@ -306,7 +306,7 @@
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                       <Component id="ComboClaseSeleccionada" min="-2" pref="250" max="-2" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <Component id="jXLabel6" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblIconoClase" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="32767" attributes="0"/>
                                           <Component id="lblRegistroClaseCombatiente" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
@@ -316,7 +316,7 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="TxtArma" min="-2" pref="250" max="-2" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <Component id="jXLabel7" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblArmaIcono" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="lblRegistroArmaCombatiente" min="-2" max="-2" attributes="0"/>
                                       </Group>
@@ -335,9 +335,9 @@
                                           <Component id="lblRegistroNombreCombatiente" alignment="3" min="-2" max="-2" attributes="0"/>
                                           <Component id="lblRegistroClaseCombatiente" alignment="3" min="-2" max="-2" attributes="0"/>
                                           <Component id="lblRegistroArmaCombatiente" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jXLabel3" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jXLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jXLabel7" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblNumeroCombatiente" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblIconoClase" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblArmaIcono" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
@@ -375,7 +375,7 @@
                             </Property>
                           </Properties>
                         </Component>
-                        <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel3">
+                        <Component class="org.jdesktop.swingx.JXLabel" name="lblNumeroCombatiente">
                           <Properties>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ae" green="97" red="4c" type="rgb"/>
@@ -461,16 +461,19 @@
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="20" green="e" red="7" type="rgb"/>
                             </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Sora" size="12" style="1"/>
+                            </Property>
                           </Properties>
                         </Component>
-                        <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel6">
+                        <Component class="org.jdesktop.swingx.JXLabel" name="lblIconoClase">
                           <Properties>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/iconos/labels_20X20/Image_icono_clase.png"/>
                             </Property>
                           </Properties>
                         </Component>
-                        <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel7">
+                        <Component class="org.jdesktop.swingx.JXLabel" name="lblArmaIcono">
                           <Properties>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/iconos/labels_20X20/Image_icono_arrmas.png"/>
@@ -479,7 +482,7 @@
                         </Component>
                       </SubComponents>
                     </Container>
-                    <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel6">
+                    <Container class="org.jdesktop.swingx.JXPanel" name="PanelSegundoCaracteristicas">
                       <Properties>
                         <Property name="opaque" type="boolean" value="false"/>
                       </Properties>
@@ -658,7 +661,7 @@
                         </Component>
                       </SubComponents>
                     </Container>
-                    <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel7">
+                    <Container class="org.jdesktop.swingx.JXPanel" name="PanelTerceroCaracteristicas">
                       <Properties>
                         <Property name="opaque" type="boolean" value="false"/>
                       </Properties>
@@ -814,7 +817,7 @@
                     </Container>
                   </SubComponents>
                 </Container>
-                <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel8">
+                <Container class="org.jdesktop.swingx.JXPanel" name="PanelBotonesCombatientes">
                   <Properties>
                     <Property name="opaque" type="boolean" value="false"/>
                   </Properties>
@@ -950,7 +953,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel2">
+                <Component class="org.jdesktop.swingx.JXLabel" name="lblIconoPersona">
                   <Properties>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/iconos/labels_20X20/Image_icono_primero.png"/>
@@ -959,7 +962,7 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel2">
+            <Container class="org.jdesktop.swingx.JXPanel" name="PanelDeForja">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="2c" green="19" red="11" type="rgb"/>
@@ -971,7 +974,7 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="56" max="-2" attributes="0"/>
-                          <Component id="jXLabel1" min="-2" max="-2" attributes="0"/>
+                          <Component id="IconoDeForja" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="lblForjaDePersonajes" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
@@ -984,7 +987,7 @@
                           <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="lblForjaDePersonajes" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jXLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="IconoDeForja" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
@@ -1003,7 +1006,7 @@
                     </Property>
                   </Properties>
                 </Component>
-                <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel1">
+                <Component class="org.jdesktop.swingx.JXLabel" name="IconoDeForja">
                   <Properties>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/iconos/labels_40X40/Image_icono_espadass.png"/>
@@ -1012,7 +1015,7 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Container class="org.jdesktop.swingx.JXPanel" name="jXPanel1">
+            <Container class="org.jdesktop.swingx.JXPanel" name="PanelTabla">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="2c" green="19" red="11" type="rgb"/>
@@ -1026,12 +1029,12 @@
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="jScrollPane2" max="32767" attributes="0"/>
+                                  <Component id="ScrollTablaDeFiltro" max="32767" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                                  <Component id="jXLabel9" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblFiltrarClase" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="ComboFiltroClase" min="-2" pref="250" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
@@ -1051,17 +1054,17 @@
                                   <Component id="ComboFiltroClase" alignment="3" pref="35" max="32767" attributes="0"/>
                                   <Component id="lblTotalCombatientes" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="jXLabel9" max="32767" attributes="0"/>
+                              <Component id="lblFiltrarClase" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="jScrollPane2" pref="304" max="32767" attributes="0"/>
+                          <Component id="ScrollTablaDeFiltro" pref="304" max="32767" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Container class="javax.swing.JScrollPane" name="jScrollPane2">
+                <Container class="javax.swing.JScrollPane" name="ScrollTablaDeFiltro">
                   <AuxValues>
                     <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
                   </AuxValues>
@@ -1145,14 +1148,14 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Component class="org.jdesktop.swingx.JXLabel" name="jXLabel9">
+                <Component class="org.jdesktop.swingx.JXLabel" name="lblFiltrarClase">
                   <Properties>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Filtrar por clase :"/>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Sora" size="14" style="0"/>
+                      <Font name="Sora" size="14" style="1"/>
                     </Property>
                   </Properties>
                 </Component>
@@ -1160,6 +1163,9 @@
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="20" green="e" red="7" type="rgb"/>
+                    </Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Sora" size="12" style="1"/>
                     </Property>
                   </Properties>
                   <Events>
@@ -1173,7 +1179,7 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Total : 45 combatientes"/>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Sora" size="14" style="0"/>
+                      <Font name="Sora" size="14" style="1"/>
                     </Property>
                   </Properties>
                 </Component>
