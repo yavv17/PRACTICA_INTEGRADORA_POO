@@ -3,6 +3,9 @@ package com.upiicsa.principal;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.upiicsa.controlador.ArenaControlador;
 import com.upiicsa.modelo.GestorArenaModelo;
+import com.upiicsa.modelo.repositorio.PersonajeRepositorio;
+import com.upiicsa.persistencia.BatallaHibernateDAO;
+import com.upiicsa.persistencia.PersonajeDAO;
 import com.upiicsa.vista.ArenaBatallaVista;
 import java.io.IOException;
 import java.util.logging.Level;
@@ -19,7 +22,9 @@ public class Main {
             UIManager.put("TitlePane.background", new java.awt.Color(11, 19, 38));
             UIManager.put("TitlePane.foreground", java.awt.Color.WHITE);
 
-            GestorArenaModelo modelo = new GestorArenaModelo();
+            GestorArenaModelo modelo = new GestorArenaModelo(
+                    new PersonajeDAO(), new BatallaHibernateDAO()
+            );
 
             ArenaBatallaVista vista = new ArenaBatallaVista();
             

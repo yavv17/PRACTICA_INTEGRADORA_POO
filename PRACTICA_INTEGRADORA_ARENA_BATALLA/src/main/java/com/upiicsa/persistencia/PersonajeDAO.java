@@ -10,10 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import com.upiicsa.utilidades.FabricaPersonajes;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class PersonajeDAO implements PersonajeRepositorio{
 
-    private FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
+    private final FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
 
     @Override
     public void insertar(PersonajeBase p) throws PersistenciaException {
@@ -156,39 +158,43 @@ public class PersonajeDAO implements PersonajeRepositorio{
         }
     }
 
-    private PersonajeBase reconstruirSubclase(ResultSet rs) throws SQLException {
-
-        String tipo = rs.getString("tipo_clase");
-        String json = rs.getString("atributos_extra");
-
-        Map<String, Object> atributos;
-
+    private PersonajeBase reconstruirSubclase(ResultSet rs) throws PersistenciaException {
         try {
-            atributos = new ObjectMapper().readValue(
-                    json,
-                    new TypeReference<Map<String, Object>>() {
+            
+            String tipo = rs.getString("tipo_clase");
+            String json = rs.getString("atributos_extra");
+            
+            Map<String, Object> atributos;
+            
+            try {
+                atributos = new ObjectMapper().readValue(
+                        json,
+                        new TypeReference<Map<String, Object>>() {
+                        }
+                );
+                
+            } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+                throw new IllegalArgumentException(
+                        "Error al interpretar los atributos JSON del personaje: " + tipo,
+                        ex
+                );
             }
+            
+            return fabricaPersonajes.crear(
+                    tipo,
+                    rs.getString("id"),
+                    rs.getString("nombre"),
+                    rs.getInt("vida"),
+                    rs.getInt("fuerza"),
+                    rs.getInt("poder"),
+                    rs.getInt("defensa"),
+                    rs.getString("arma"),
+                    rs.getString("ruta_imagen"),
+                    atributos
             );
-
-        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
-            throw new IllegalArgumentException(
-                    "Error al interpretar los atributos JSON del personaje: " + tipo,
-                    ex
-            );
+        } catch (SQLException ex) {
+            throw new PersistenciaException("No se pudo reconstruir la subclase", ex);
         }
-
-        return fabricaPersonajes.crear(
-                tipo,
-                rs.getString("id"),
-                rs.getString("nombre"),
-                rs.getInt("vida"),
-                rs.getInt("fuerza"),
-                rs.getInt("poder"),
-                rs.getInt("defensa"),
-                rs.getString("arma"),
-                rs.getString("ruta_imagen"),
-                atributos
-        );
     }
 
 }

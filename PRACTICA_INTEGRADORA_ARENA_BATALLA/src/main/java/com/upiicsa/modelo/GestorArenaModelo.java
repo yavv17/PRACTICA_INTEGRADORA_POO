@@ -1,10 +1,11 @@
 package com.upiicsa.modelo;
 
+import com.upiicsa.excepciones.PersistenciaException;
+import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.clases.HistorialBatalla;
 import com.upiicsa.modelo.clases.PersonajeBase;
-import com.upiicsa.persistencia.BatallaHibernateDAO;
-import com.upiicsa.persistencia.PersonajeDAO;
-import java.sql.SQLException;
+import com.upiicsa.modelo.repositorio.BatallaRepositorio;
+import com.upiicsa.modelo.repositorio.PersonajeRepositorio;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,22 +16,29 @@ public class GestorArenaModelo {
     private List<HistorialBatalla> batallas = new ArrayList<>();
     private PersonajeBase combatiente1;
     private PersonajeBase combatiente2;
-    private final PersonajeDAO personajeDAO = new PersonajeDAO();
-    private final BatallaHibernateDAO batallaHibernateDAO = new BatallaHibernateDAO();
+    private final PersonajeRepositorio personajeRepositorio;
+    private final BatallaRepositorio batallaRepositorio;
 
-    public void agregar(PersonajeBase nuevo) throws IllegalArgumentException, SQLException {
+    public GestorArenaModelo(
+            PersonajeRepositorio personajeRepositorio,
+            BatallaRepositorio batallaRepositorio
+    ) {
+        this.personajeRepositorio = personajeRepositorio;
+        this.batallaRepositorio = batallaRepositorio;
+    }
+
+    public void agregar(PersonajeBase nuevo) throws PersonajeException,PersistenciaException{
         // TODO: Validar que no exista otro personaje con el mismo ID antes de agregar. 
-        // En Unidad V: Invocar aquí a personajeDAO.insertar(nuevo) y sincronizar 'personaje'.
+        // En Unidad V: Invocar aquí a personajeRepositorio.insertar(nuevo) y sincronizar 'personaje'.
         if (buscarPorId(nuevo.getId()) != null) {
-            throw new IllegalArgumentException(
+            throw new PersonajeException(
                     "Ya existe un combatiente con ID " + nuevo.getId()
             );
         }
 
-        personajeDAO.insertar(nuevo);
+        personajeRepositorio.insertar(nuevo);
 
         personajes.add(nuevo);
-
     }
 
     public List<PersonajeBase> obtenerTodos() {
@@ -47,11 +55,11 @@ public class GestorArenaModelo {
         return null;
     }
 
-    public PersonajeBase buscarPersonajeBD(String id) throws SQLException {
-        return personajeDAO.buscarPorId(id);
+    public PersonajeBase buscarPersonajeBD(String id) throws PersistenciaException {
+        return personajeRepositorio.buscarPorId(id);
     }
 
-    public boolean actualizar(PersonajeBase actualizado) throws SQLException {
+    public boolean actualizar(PersonajeBase actualizado) throws PersistenciaException {
         int indice = -1;
 
         for (int i = 0; i < personajes.size(); i++) {
@@ -65,7 +73,7 @@ public class GestorArenaModelo {
             return false;
         }
 
-        boolean resultado = personajeDAO.actualizar(actualizado);
+        boolean resultado = personajeRepositorio.actualizar(actualizado);
 
         if (resultado) {
             personajes.set(indice, actualizado);
@@ -74,7 +82,7 @@ public class GestorArenaModelo {
         return resultado;
     }
 
-    public boolean eliminar(String id) throws SQLException {
+    public boolean eliminar(String id) throws PersistenciaException {
         int indice = -1;
 
         for (int i = 0; i < personajes.size(); i++) {
@@ -88,7 +96,7 @@ public class GestorArenaModelo {
             return false;
         }
 
-        boolean resultado = personajeDAO.eliminar(id);
+        boolean resultado = personajeRepositorio.eliminar(id);
 
         if (resultado) {
             personajes.remove(indice);
@@ -97,8 +105,8 @@ public class GestorArenaModelo {
         return resultado;
     }
 
-    public void cargarRoster() throws SQLException {
-        List<PersonajeBase> personajess = personajeDAO.listarTodos();
+    public void cargarRoster() throws PersistenciaException {
+        List<PersonajeBase> personajess = personajeRepositorio.listarTodos();
 
         personajes.clear();
         personajes.addAll(personajess);
@@ -120,7 +128,7 @@ public class GestorArenaModelo {
 
     public void cargarCombates() {
         List<HistorialBatalla> historial
-                = batallaHibernateDAO.obtenerHistorial();
+                = batallaRepositorio.obtenerHistorial();
 
         batallas.clear();
         batallas.addAll(historial);
@@ -131,16 +139,16 @@ public class GestorArenaModelo {
     }
 
     public void agregarCombate(HistorialBatalla batalla) {
-        batallaHibernateDAO.registrarBatalla(batalla);
+        batallaRepositorio.registrarBatalla(batalla);
 
         batallas.add(batalla);
     }
 
     public void cargarCombateFecha(LocalDate fecha) {
-        batallas = batallaHibernateDAO.obtenerHistorialFecha(fecha);
+        batallas = batallaRepositorio.obtenerHistorialFecha(fecha);
     }
 
-    public void intercambiarArmas() throws SQLException {
+    public void intercambiarArmas() throws PersistenciaException {
 
         if (combatiente1 == null || combatiente2 == null) {
             throw new IllegalStateException(
@@ -153,7 +161,7 @@ public class GestorArenaModelo {
         String arma2 = combatiente2.getArma();
 
         // Persistir el intercambio en la base de datos
-        personajeDAO.intercambiarArmas(
+        personajeRepositorio.intercambiarArmas(
                 combatiente1.getId(), arma2,
                 combatiente2.getId(), arma1
         );
