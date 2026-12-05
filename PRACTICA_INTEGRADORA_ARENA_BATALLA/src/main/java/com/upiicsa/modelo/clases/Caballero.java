@@ -1,26 +1,26 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Caballero extends PersonajeBase {
-    
+
     private int armadura;
     private int resistencia;
     private boolean escudo;
     private String criaturaApoyo;
 
-    public Caballero(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int armadura, int resistencia, boolean escudo, String criaturaApoyo) {
+    public Caballero(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int armadura, int resistencia, boolean escudo, String criaturaApoyo) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.armadura = armadura;
         this.resistencia = resistencia;
         this.escudo = escudo;
         this.criaturaApoyo = criaturaApoyo;
     }
-    
-    public Caballero(Caballero original){
-        super ((PersonajeBase) original);
+
+    public Caballero(Caballero original) {
+        super((PersonajeBase) original);
         this.armadura = original.getArmadura();
         this.resistencia = original.getResistencia();
         this.escudo = original.isEscudo();
@@ -30,7 +30,6 @@ public class Caballero extends PersonajeBase {
     public Caballero(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
@@ -40,12 +39,11 @@ public class Caballero extends PersonajeBase {
         return getNombre() + " ataca con " + getArma() + ". "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Bloquear y montar criatura";
     }
-
 
     @Override
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
@@ -75,19 +73,19 @@ public class Caballero extends PersonajeBase {
     public String getTipoClase() {
         return "Caballero";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
         String hayEscudo;
-        if(isEscudo()){
+        if (isEscudo()) {
             hayEscudo = "Activado";
-        }else{
+        } else {
             hayEscudo = "Desactivado";
         }
-        return "Armadura: " + getArmadura()+ " | Resistencia: " + getResistencia() + " | Escudo: " 
+        return "Armadura: " + getArmadura() + " | Resistencia: " + getResistencia() + " | Escudo: "
                 + hayEscudo + " | Criatura de apoyo: " + getCriaturaApoyo();
     }
-    
+
     @Override
     public String getAtributosClaseSerializados() {
         try {
@@ -104,6 +102,11 @@ public class Caballero extends PersonajeBase {
         } catch (Exception e) {
             throw new RuntimeException("Error al serializar atributos del caballero", e);
         }
+    }
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Caballero(this);
     }
 
     public int getArmadura() {

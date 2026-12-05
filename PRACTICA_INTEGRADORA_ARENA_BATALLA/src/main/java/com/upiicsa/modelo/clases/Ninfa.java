@@ -1,23 +1,23 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Ninfa extends PersonajeBase {
-    
+
     private String elemento;
     private int nivelSeduccion;
     private int experiencia;
 
-    public Ninfa(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,String elemento, int nivelSeduccion, int experiencia) {
+    public Ninfa(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, String elemento, int nivelSeduccion, int experiencia) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.elemento = elemento;
         this.nivelSeduccion = nivelSeduccion;
         this.experiencia = experiencia;
     }
-    
-    public Ninfa(Ninfa original){
+
+    public Ninfa(Ninfa original) {
         super((PersonajeBase) original);
         this.elemento = original.getElemento();
         this.nivelSeduccion = original.getNivelSeduccion();
@@ -27,9 +27,7 @@ public class Ninfa extends PersonajeBase {
     public Ninfa(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
-    
+
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getPoder() + getExperiencia() / 2;
@@ -38,12 +36,11 @@ public class Ninfa extends PersonajeBase {
                 + getElemento() + ". "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Seduccion y ulti";
     }
-
 
     @Override
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
@@ -76,11 +73,11 @@ public class Ninfa extends PersonajeBase {
     public String getTipoClase() {
         return "Ninfa";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
-        return "Elemento: " + getElemento()+ " | Nivel de seduccion: " 
-                + getNivelSeduccion()+ " | Experiencia: " + getExperiencia();
+        return "Elemento: " + getElemento() + " | Nivel de seduccion: "
+                + getNivelSeduccion() + " | Experiencia: " + getExperiencia();
     }
 
     @Override
@@ -99,7 +96,12 @@ public class Ninfa extends PersonajeBase {
             throw new RuntimeException("Error al serializar atributos de la ninfa", e);
         }
     }
-    
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Ninfa(this);
+    }
+
     public String getElemento() {
         return elemento;
     }
@@ -123,5 +125,5 @@ public class Ninfa extends PersonajeBase {
     public void setExperiencia(int experiencia) {
         this.experiencia = experiencia;
     }
-    
+
 }

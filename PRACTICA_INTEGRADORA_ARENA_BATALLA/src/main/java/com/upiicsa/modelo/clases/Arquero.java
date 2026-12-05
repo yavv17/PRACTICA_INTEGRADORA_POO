@@ -1,4 +1,4 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
@@ -90,6 +90,10 @@ public class Arquero extends PersonajeBase{
         }
     }
 
+    @Override
+    public PersonajeBase crearCopia(){
+        return new Arquero(this);
+    }
 
     public int getRango() {
         return rango;

@@ -1,4 +1,4 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
@@ -104,6 +104,11 @@ public class Orco extends PersonajeBase {
         } catch (Exception e) {
             throw new RuntimeException("Error al serializar atributos del orco", e);
         }
+    }
+    
+    @Override
+    public PersonajeBase crearCopia(){
+        return new Orco(this);
     }
 
     public int getColmillos() {

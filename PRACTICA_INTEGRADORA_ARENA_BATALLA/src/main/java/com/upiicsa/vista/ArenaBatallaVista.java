@@ -5,11 +5,11 @@ import java.awt.*;
 import javax.swing.event.ChangeListener;
 
 public final class ArenaBatallaVista extends javax.swing.JFrame {
+
     private final PanelForjaDePersonajes panelForjaDePersonajes;
     private final PanelCargaDeCombatientes panelCargaDeCombatientes;
     private final PanelHistorialBatallas panelHistorialBatallasNuevo;
 
-    
     public ArenaBatallaVista() {
         initComponents();
         configurarEstiloTabbedPane();
@@ -25,7 +25,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }
-    
+
     public void setControlador(ChangeListener changeListener) {
         // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
         TabbedPaneArena.addChangeListener(changeListener);
@@ -53,15 +53,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         );
     }
 
-        
-    public boolean esPestanaForjaSeleccionada(){
+    public boolean esPestanaForjaSeleccionada() {
         return getTabbedPaneArena().getSelectedIndex() == 0;
     }
-    
+
     public boolean esPestanaCombateSeleccionada() {
         return getTabbedPaneArena().getSelectedIndex() == 1;
     }
-    
+
     public boolean esPestanaHistorialSeleccionada() {
         return getTabbedPaneArena().getSelectedIndex() == 2;
     }
@@ -77,21 +76,18 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     public PanelHistorialBatallas getPanelHistorialBatallas() {
         return panelHistorialBatallasNuevo;
     }
-    
 
     public PanelHistorialBatallas getPanelHistorialBatallaNuevo() {
         return panelHistorialBatallasNuevo;
     }
-    
-     public PanelForjaDePersonajes getPanelForjaDePersonajes() {
+
+    public PanelForjaDePersonajes getPanelForjaDePersonajes() {
         return panelForjaDePersonajes;
-     }
-    
+    }
+
     public PanelCargaDeCombatientes getPanelCargaCombatientes() {
         return panelCargaDeCombatientes;
     }
-    
-    
 
     private void configurarEstiloTabbedPane() {
         Color fondoSeleccionado = new Color(6, 182, 212);
@@ -139,12 +135,16 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
             .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         PanelFondoTabbedPaneLayout.setVerticalGroup(
-            PanelFondoTabbedPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelFondoTabbedPaneLayout.createSequentialGroup()
-                .addComponent(TabbedPaneArena, javax.swing.GroupLayout.DEFAULT_SIZE, 797, Short.MAX_VALUE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            PanelFondoTabbedPaneLayout.createParallelGroup(
+                javax.swing.GroupLayout.Alignment.LEADING
+            )
+            .addComponent(
+                TabbedPaneArena,
+                javax.swing.GroupLayout.DEFAULT_SIZE,
+                javax.swing.GroupLayout.DEFAULT_SIZE,
+                Short.MAX_VALUE
+            )
         );
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -153,14 +153,14 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(PanelFondoTabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(PanelFondoTabbedPane,
+                javax.swing.GroupLayout.DEFAULT_SIZE,
+                javax.swing.GroupLayout.DEFAULT_SIZE,
+                Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -168,4 +168,39 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private javax.swing.JTabbedPane TabbedPaneArena;
     // End of variables declaration//GEN-END:variables
 
+    public void diagnosticarDimensiones() {
+        System.out.println("JFrame: " + getSize());
+
+        System.out.println(
+                "ContentPane: " + getContentPane().getSize()
+        );
+
+        System.out.println(
+                "PanelFondoTabbedPane: " + PanelFondoTabbedPane.getSize()
+        );
+
+        System.out.println(
+                "TabbedPaneArena: " + TabbedPaneArena.getSize()
+        );
+
+        System.out.println(
+                "PanelForjaDePersonajes: "
+                + panelForjaDePersonajes.getSize()
+        );
+
+        System.out.println(
+                "Viewport JScrollPane: "
+                + panelForjaDePersonajes.getScrollPaneFondoForjaDePersonajes().getViewport().getSize()
+        );
+    }
+
+    public PanelCargaDeCombatientes getPanelCargaDeCombatientes() {
+        return panelCargaDeCombatientes;
+    }
+
+    public PanelHistorialBatallas getPanelHistorialBatallasNuevo() {
+        return panelHistorialBatallasNuevo;
+    }
+    
+    
 }

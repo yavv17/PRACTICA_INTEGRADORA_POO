@@ -1,25 +1,23 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
 import java.util.Map;
 
-
-public class Barbaro extends PersonajeBase{
-    
+public class Barbaro extends PersonajeBase {
 
     private int estamina;
     private int resistencia;
     private String armaAdicional;
 
-    public Barbaro(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int estamina, int resistencia, String armaAdicional) {
+    public Barbaro(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int estamina, int resistencia, String armaAdicional) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.estamina = estamina;
         this.resistencia = resistencia;
         this.armaAdicional = armaAdicional;
     }
-    
-    public Barbaro(Barbaro original){
+
+    public Barbaro(Barbaro original) {
         super((PersonajeBase) original);
         this.estamina = original.getEstamina();
         this.resistencia = original.getResistencia();
@@ -29,8 +27,6 @@ public class Barbaro extends PersonajeBase{
     public Barbaro(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
@@ -40,12 +36,11 @@ public class Barbaro extends PersonajeBase{
         return getNombre() + " ataca con " + getArma() + ". "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Furia doble arma";
     }
-
 
     @Override
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
@@ -79,13 +74,13 @@ public class Barbaro extends PersonajeBase{
     public String getTipoClase() {
         return "Barbaro";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
-        return "Estamina: " + getEstamina() + " | Resistencia: " 
+        return "Estamina: " + getEstamina() + " | Resistencia: "
                 + getResistencia() + " | Arma adicional: " + getArmaAdicional();
     }
-    
+
     @Override
     public String getAtributosClaseSerializados() {
         try {
@@ -103,6 +98,10 @@ public class Barbaro extends PersonajeBase{
         }
     }
 
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Barbaro(this);
+    }
 
     public int getEstamina() {
         return estamina;

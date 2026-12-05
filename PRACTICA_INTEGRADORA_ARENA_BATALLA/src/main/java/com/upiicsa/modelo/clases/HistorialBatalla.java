@@ -1,4 +1,4 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

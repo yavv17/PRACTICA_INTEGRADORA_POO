@@ -6,7 +6,7 @@ import com.upiicsa.componentes.HighlighterColorClase;
 import com.upiicsa.componentes.renders.RenderizadorComboClase;
 import com.upiicsa.componentes.renders.RenderizadorTablaCombatientes;
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
-import com.upiicsa.modelo.PersonajeBase;
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.awt.Image;
 import java.awt.event.ActionListener;
@@ -30,6 +30,7 @@ import com.upiicsa.utilidades.ImagenUtilidades;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.KeyListener;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import org.jdesktop.swingx.JXComboBox;
@@ -412,7 +413,6 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
         ScrollPaneFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
         ScrollPaneFondoForjaDePersonajes.setBorder(null);
-        ScrollPaneFondoForjaDePersonajes.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         ScrollPaneFondoForjaDePersonajes.setViewportView(PanelFondoForjaDePersonajes);
 
         PanelFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
@@ -439,7 +439,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         BtnSubirAvatar.setBackground(new java.awt.Color(23, 31, 50));
         BtnSubirAvatar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
         BtnSubirAvatar.setForeground(new java.awt.Color(89, 161, 185));
-        BtnSubirAvatar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_subir_imagen.png"))); // NOI18N
+        BtnSubirAvatar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_subir_imagen.png"))); // NOI18N
         BtnSubirAvatar.setText("Subir Avatar");
 
         javax.swing.GroupLayout PanelAvatarImageLayout = new javax.swing.GroupLayout(PanelAvatarImage);
@@ -771,19 +771,19 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
         BtnLimpiar.setBackground(new java.awt.Color(45, 51, 73));
         BtnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        BtnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_limpiar.png"))); // NOI18N
+        BtnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_limpiar.png"))); // NOI18N
         BtnLimpiar.setText("Limpiar");
         BtnLimpiar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
         BtnEliminar.setBackground(new java.awt.Color(178, 13, 32));
         BtnEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        BtnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_borrar.png"))); // NOI18N
+        BtnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_borrar.png"))); // NOI18N
         BtnEliminar.setText("Eliminar");
         BtnEliminar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
 
         BtnActualizar.setBackground(new java.awt.Color(242, 160, 0));
         BtnActualizar.setForeground(new java.awt.Color(255, 255, 255));
-        BtnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_actualizar.png"))); // NOI18N
+        BtnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_actualizar.png"))); // NOI18N
         BtnActualizar.setText("Actualizar");
         BtnActualizar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
         BtnActualizar.addActionListener(new java.awt.event.ActionListener() {
@@ -794,7 +794,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
         BtnBuscar.setBackground(new java.awt.Color(59, 45, 92));
         BtnBuscar.setForeground(new java.awt.Color(255, 255, 255));
-        BtnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_buscar.png"))); // NOI18N
+        BtnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_buscar.png"))); // NOI18N
         BtnBuscar.setText("Buscar");
         BtnBuscar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
         BtnBuscar.addActionListener(new java.awt.event.ActionListener() {
@@ -805,7 +805,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
         BtnGuardar.setBackground(new java.awt.Color(24, 190, 138));
         BtnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        BtnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_guardar.png"))); // NOI18N
+        BtnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_guardar.png"))); // NOI18N
         BtnGuardar.setText("Guardar");
         BtnGuardar.setFont(new java.awt.Font("Sora", 1, 12)); // NOI18N
         BtnGuardar.addActionListener(new java.awt.event.ActionListener() {
@@ -1055,7 +1055,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 1481, Short.MAX_VALUE)
+            .addComponent(ScrollPaneFondoForjaDePersonajes, javax.swing.GroupLayout.DEFAULT_SIZE, 1500, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1391,4 +1391,10 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     public String obtenerClaseFiltroSeleccionada() {
         return (String) getComboFiltroClase().getSelectedItem();
     }
+
+    public JScrollPane getScrollPaneFondoForjaDePersonajes() {
+        return ScrollPaneFondoForjaDePersonajes;
+    }
+    
+    
 }

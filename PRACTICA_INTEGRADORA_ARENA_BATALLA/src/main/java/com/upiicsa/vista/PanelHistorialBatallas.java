@@ -1,8 +1,9 @@
 package com.upiicsa.vista;
 
 import com.upiicsa.modelo.GestorArenaModelo;
-import com.upiicsa.modelo.HistorialBatalla;
-import com.upiicsa.modelo.PersonajeBase;
+
+import com.upiicsa.modelo.clases.HistorialBatalla;
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.componentes.renders.BatallaCellRender;
 import java.awt.Color;
 import java.awt.Component;
@@ -26,6 +27,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
 public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
+
     private final FechaUtilidades fechaUtilidades = new FechaUtilidades();
 
     public PanelHistorialBatallas() {
@@ -107,8 +109,8 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
     public void limpiarDatePicker() {
         DatePickerFiltroFecha.setDate(null);
     }
-    
-        public void mostrarMensaje(String mensaje) {
+
+    public void mostrarMensaje(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje);
     }
 
@@ -129,7 +131,6 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                 JOptionPane.WARNING_MESSAGE
         );
     }
-
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -162,8 +163,6 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
 
         ScrollPaneFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
         ScrollPaneFondoHistorialBatallas.setBorder(null);
-        ScrollPaneFondoHistorialBatallas.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ScrollPaneFondoHistorialBatallas.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         PanelFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
         PanelFondoHistorialBatallas.setPreferredSize(new java.awt.Dimension(1450, 1000));
@@ -254,7 +253,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         PanelBitacora.setLayout(PanelBitacoraLayout);
         PanelBitacoraLayout.setHorizontalGroup(
             PanelBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, 1438, Short.MAX_VALUE)
+            .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, 1448, Short.MAX_VALUE)
             .addGroup(PanelBitacoraLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jXLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -405,11 +404,22 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoHistorialBatallas)
+                .addComponent(
+                    ScrollPaneFondoHistorialBatallas,
+                    javax.swing.GroupLayout.DEFAULT_SIZE,
+                    javax.swing.GroupLayout.DEFAULT_SIZE,
+                    Short.MAX_VALUE
+                )
         );
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoHistorialBatallas)
+                .addComponent(
+                    ScrollPaneFondoHistorialBatallas,
+                    javax.swing.GroupLayout.DEFAULT_SIZE,
+                    javax.swing.GroupLayout.DEFAULT_SIZE,
+                    Short.MAX_VALUE
+                )
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -628,6 +638,16 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                                 SwingConstants.LEFT
                         )
                 );
+    }
+
+    public void diagnosticarDimensiones() {
+        System.out.println("=== HISTORIAL ===");
+        System.out.println("Panel: " + getSize());
+        System.out.println("ScrollPane: " + ScrollPaneFondoHistorialBatallas.getSize());
+        System.out.println("Viewport: " + ScrollPaneFondoHistorialBatallas.getViewport().getSize());
+        System.out.println("PanelFondo: " + PanelFondoHistorialBatallas.getSize());
+        System.out.println("Preferred PanelFondo: " + PanelFondoHistorialBatallas.getPreferredSize());
+        System.out.println("=================");
     }
 
 }

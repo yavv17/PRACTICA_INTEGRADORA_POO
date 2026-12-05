@@ -1,19 +1,24 @@
 package com.upiicsa.persistencia;
 
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.upiicsa.excepciones.PersistenciaException;
+import com.upiicsa.modelo.repositorio.PersonajeRepositorio;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import com.upiicsa.modelo.*;
 import java.util.Map;
 import com.upiicsa.utilidades.FabricaPersonajes;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-public class PersonajeDAO {
+public class PersonajeDAO implements PersonajeRepositorio{
 
-    private FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
+    private final FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
 
-    public void insertar(PersonajeBase p) throws SQLException {
+    @Override
+    public void insertar(PersonajeBase p) throws PersistenciaException {
         String sql = "INSERT INTO personajes (id, nombre, tipo_clase, vida, vida_maxima, "
                 + "fuerza, poder, defensa, arma, ruta_imagen, atributos_extra) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -34,10 +39,13 @@ public class PersonajeDAO {
             ps.setString(11, p.getAtributosClaseSerializados());
 
             ps.executeUpdate();
+        }catch(SQLException ex){
+            throw new PersistenciaException("No se pudo insertar personaje", ex);
         }
     }
 
-    public List<PersonajeBase> listarTodos() throws SQLException {
+    @Override
+    public List<PersonajeBase> listarTodos() throws PersistenciaException {
         List<PersonajeBase> lista = new ArrayList<>();
         String sql = "SELECT * FROM personajes ORDER BY id ASC";
 
@@ -47,11 +55,14 @@ public class PersonajeDAO {
                 PersonajeBase nuevo = reconstruirSubclase(rs);
                 lista.add(nuevo);
             }
+        }catch(SQLException ex){
+            throw new PersistenciaException("No se pudieron obtener los personajes", ex);
         }
         return lista;
     }
 
-    public PersonajeBase buscarPorId(String id) throws SQLException {
+    @Override
+    public PersonajeBase buscarPorId(String id) throws PersistenciaException {
         String sql = "SELECT * FROM personajes WHERE id = ?";
 
         try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -64,12 +75,15 @@ public class PersonajeDAO {
                     return reconstruirSubclase(rs);
                 }
             }
+        }catch(SQLException ex){
+            throw new PersistenciaException("No se pudo buscar el personaje", ex);
         }
 
         return null;
     }
 
-    public boolean actualizar(PersonajeBase p) throws SQLException {
+    @Override
+    public boolean actualizar(PersonajeBase p) throws PersistenciaException {
         String sql = "UPDATE personajes SET nombre=?, tipo_clase=?, vida=?, vida_maxima=?,"
                 + "fuerza=?, poder=?,defensa=?, arma=?, ruta_imagen=?,"
                 + "atributos_extra=? WHERE id=?";
@@ -90,20 +104,27 @@ public class PersonajeDAO {
             ps.setString(11, p.getId());
 
             return ps.executeUpdate() > 0;
+        }catch(SQLException ex){
+            throw new PersistenciaException("No se pudo actualizar personaje", ex);
         }
     }
 
-    public boolean eliminar(String id) throws SQLException {
+    @Override
+    public boolean eliminar(String id) throws PersistenciaException {
         String sql = "DELETE FROM personajes WHERE id = ?";
         // TODO: Implementar PreparedStatement y retornar ps.executeUpdate() > 0
         try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, id);
 
             return ps.executeUpdate() > 0;
+        }catch(SQLException ex){
+            throw new PersistenciaException("No se pudo insertar personaje", ex);
         }
     }
 
-    public void intercambiarArmas(String id1, String armaNueva1, String id2, String armaNueva2) throws SQLException {
+    @Override
+    public void intercambiarArmas(String id1, String armaNueva1,
+            String id2, String armaNueva2) throws PersistenciaException {
         String sql = "UPDATE personajes SET arma = ? WHERE id = ?";
         try (Connection con = ConexionBD.obtenerConexion()) {
             con.setAutoCommit(false); // Inicia unidad atómica
@@ -132,42 +153,48 @@ public class PersonajeDAO {
                 con.rollback(); // Revierte ambos cambios ante cualquier error
                 throw ex;
             }
+        }catch(SQLException ex){
+            throw new PersistenciaException("No se pudo intercambiar las armas", ex);
         }
     }
 
-    private PersonajeBase reconstruirSubclase(ResultSet rs) throws SQLException {
-
-        String tipo = rs.getString("tipo_clase");
-        String json = rs.getString("atributos_extra");
-
-        Map<String, Object> atributos;
-
+    private PersonajeBase reconstruirSubclase(ResultSet rs) throws PersistenciaException {
         try {
-            atributos = new ObjectMapper().readValue(
-                    json,
-                    new TypeReference<Map<String, Object>>() {
+            
+            String tipo = rs.getString("tipo_clase");
+            String json = rs.getString("atributos_extra");
+            
+            Map<String, Object> atributos;
+            
+            try {
+                atributos = new ObjectMapper().readValue(
+                        json,
+                        new TypeReference<Map<String, Object>>() {
+                        }
+                );
+                
+            } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+                throw new IllegalArgumentException(
+                        "Error al interpretar los atributos JSON del personaje: " + tipo,
+                        ex
+                );
             }
+            
+            return fabricaPersonajes.crear(
+                    tipo,
+                    rs.getString("id"),
+                    rs.getString("nombre"),
+                    rs.getInt("vida"),
+                    rs.getInt("fuerza"),
+                    rs.getInt("poder"),
+                    rs.getInt("defensa"),
+                    rs.getString("arma"),
+                    rs.getString("ruta_imagen"),
+                    atributos
             );
-
-        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
-            throw new IllegalArgumentException(
-                    "Error al interpretar los atributos JSON del personaje: " + tipo,
-                    ex
-            );
+        } catch (SQLException ex) {
+            throw new PersistenciaException("No se pudo reconstruir la subclase", ex);
         }
-
-        return fabricaPersonajes.crear(
-                tipo,
-                rs.getString("id"),
-                rs.getString("nombre"),
-                rs.getInt("vida"),
-                rs.getInt("fuerza"),
-                rs.getInt("poder"),
-                rs.getInt("defensa"),
-                rs.getString("arma"),
-                rs.getString("ruta_imagen"),
-                atributos
-        );
     }
 
 }

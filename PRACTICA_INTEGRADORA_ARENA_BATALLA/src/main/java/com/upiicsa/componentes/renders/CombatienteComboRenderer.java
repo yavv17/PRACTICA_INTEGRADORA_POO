@@ -1,6 +1,7 @@
 package com.upiicsa.componentes.renders;
 
-import com.upiicsa.modelo.PersonajeBase;
+
+import com.upiicsa.modelo.clases.PersonajeBase;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -54,6 +55,7 @@ public class CombatienteComboRenderer
         lblIdentificacion.setForeground(COLOR_TEXTO);
         lblIdentificacion.setFont(
                 new Font("Sora", Font.BOLD, 14)
+
         );
 
         // Estilo de clase

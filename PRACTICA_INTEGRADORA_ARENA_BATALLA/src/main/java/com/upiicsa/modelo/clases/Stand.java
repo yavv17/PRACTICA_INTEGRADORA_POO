@@ -1,4 +1,4 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
@@ -11,15 +11,15 @@ public class Stand extends PersonajeBase {
     private String frase;
     private String usuario;
 
-    public Stand(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int rango, String tipo, String frase, String usuario) {
+    public Stand(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int rango, String tipo, String frase, String usuario) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.rango = rango;
         this.tipo = tipo;
         this.frase = frase;
         this.usuario = usuario;
     }
-    
-    public Stand(Stand original){
+
+    public Stand(Stand original) {
         super((PersonajeBase) original);
         this.rango = original.getRango();
         this.tipo = original.getTipo();
@@ -30,7 +30,6 @@ public class Stand extends PersonajeBase {
     public Stand(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
@@ -46,12 +45,11 @@ public class Stand extends PersonajeBase {
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
         return manifestarRafaga(objetivo);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Manifestar rafaga";
     }
-
 
     public String manifestarRafaga(PersonajeBase objetivo) {
         int danoIndividual = getFuerza() + getPoder()
@@ -72,13 +70,13 @@ public class Stand extends PersonajeBase {
     public String getTipoClase() {
         return "Stand";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
-        return "Rango: " + getRango()+ " | Tipo: " + getTipo()+ 
-                " | Frase: " + getFrase() + " | Usuario: " + getUsuario() ;
+        return "Rango: " + getRango() + " | Tipo: " + getTipo()
+                + " | Frase: " + getFrase() + " | Usuario: " + getUsuario();
     }
-    
+
     @Override
     public String getAtributosClaseSerializados() {
         try {
@@ -95,6 +93,11 @@ public class Stand extends PersonajeBase {
         } catch (Exception e) {
             throw new RuntimeException("Error al serializar atributos del stand", e);
         }
+    }
+
+    @Override
+    public PersonajeBase crearCopia() {
+        return new Stand(this);
     }
 
     public int getRango() {

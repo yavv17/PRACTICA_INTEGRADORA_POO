@@ -1,5 +1,6 @@
 package com.upiicsa.controlador;
 
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import com.upiicsa.excepciones.PersonajeException;
 import com.upiicsa.modelo.*;

@@ -2,7 +2,8 @@ package com.upiicsa.vista;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.upiicsa.modelo.PersonajeBase;
+
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.componentes.renders.CombatienteComboRenderer;
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
 import java.awt.Color;
@@ -758,8 +759,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         ScrollPaneFondoCargaDeCombatientes.setBackground(new java.awt.Color(7, 15, 34));
         ScrollPaneFondoCargaDeCombatientes.setBorder(null);
-        ScrollPaneFondoCargaDeCombatientes.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ScrollPaneFondoCargaDeCombatientes.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         PanelFondoCargaDeCombatientes.setBackground(new java.awt.Color(7, 15, 34));
         PanelFondoCargaDeCombatientes.setPreferredSize(new java.awt.Dimension(1450, 1000));
@@ -901,7 +900,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnReiniciarCombate.setBackground(new java.awt.Color(45, 52, 73));
         BtnReiniciarCombate.setForeground(new java.awt.Color(255, 255, 255));
-        BtnReiniciarCombate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_reiniciar.png"))); // NOI18N
+        BtnReiniciarCombate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_reiniciar.png"))); // NOI18N
         BtnReiniciarCombate.setText("Reiniciar Combate");
         BtnReiniciarCombate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -911,7 +910,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BtnGuardarEnBD.setBackground(new java.awt.Color(27, 189, 133));
         BtnGuardarEnBD.setForeground(new java.awt.Color(255, 255, 255));
-        BtnGuardarEnBD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequeños_20X20/Image_icono_guardar.png"))); // NOI18N
+        BtnGuardarEnBD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/botones_pequenos_20X20/Image_icono_guardar.png"))); // NOI18N
         BtnGuardarEnBD.setText("Guardar en BD");
 
         javax.swing.GroupLayout jXPanel2Layout = new javax.swing.GroupLayout(jXPanel2);
@@ -2159,7 +2158,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneFondoCargaDeCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, 943, Short.MAX_VALUE)
+            .addComponent(ScrollPaneFondoCargaDeCombatientes, javax.swing.GroupLayout.DEFAULT_SIZE, 953, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 

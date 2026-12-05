@@ -4,7 +4,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import java.util.List;
-import com.upiicsa.modelo.HistorialBatalla;
+import com.upiicsa.modelo.clases.HistorialBatalla;
+import com.upiicsa.modelo.repositorio.BatallaRepositorio;
 import java.io.FileInputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -12,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
-public class BatallaHibernateDAO {
+public class BatallaHibernateDAO implements BatallaRepositorio {
     private static final EntityManagerFactory emf =
             Persistence.createEntityManagerFactory(
                 "ArenaPOOPersistenceUnit",
@@ -59,6 +60,7 @@ public class BatallaHibernateDAO {
         }
     }
     
+    @Override
     public void registrarBatalla(HistorialBatalla batalla) {
         EntityManager em = emf.createEntityManager();
         try {
@@ -76,6 +78,7 @@ public class BatallaHibernateDAO {
         }
     }
 
+    @Override
     public List<HistorialBatalla> obtenerHistorial() {
         EntityManager em = emf.createEntityManager();
         try {
@@ -86,6 +89,7 @@ public class BatallaHibernateDAO {
         }
     }
     
+    @Override
     public List<HistorialBatalla> obtenerHistorialFecha(LocalDate fecha) {
 
         EntityManager em = emf.createEntityManager();
