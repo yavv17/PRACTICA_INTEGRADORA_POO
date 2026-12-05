@@ -454,7 +454,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
 
         header.setBackground(new Color(28, 36, 55));
         header.setForeground(new Color(110, 146, 151));
-        header.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        header.setFont(new Font("Sora", Font.BOLD, 12));
 
         header.setOpaque(true);
         header.setReorderingAllowed(false);
@@ -474,7 +474,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                         etiqueta.setOpaque(true);
                         etiqueta.setBackground(new Color(28, 36, 55));
                         etiqueta.setForeground(new Color(110, 146, 151));
-                        etiqueta.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                        etiqueta.setFont(new Font("Sora", Font.BOLD, 12));
                         etiqueta.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
 
                         return etiqueta;
@@ -569,7 +569,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                 etiqueta.setForeground(new Color(110, 146, 151));
 
                 etiqueta.setFont(
-                        new Font("Segoe UI", Font.PLAIN, 12)
+                        new Font("Sora", Font.PLAIN, 12)
                 );
             }
         }
