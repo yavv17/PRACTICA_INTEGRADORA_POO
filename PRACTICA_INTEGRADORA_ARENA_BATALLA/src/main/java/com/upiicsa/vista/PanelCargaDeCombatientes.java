@@ -760,7 +760,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         ScrollPaneFondoCargaDeCombatientes.setBorder(null);
 
         PanelFondoCargaDeCombatientes.setBackground(new java.awt.Color(7, 15, 34));
-        PanelFondoCargaDeCombatientes.setPreferredSize(new java.awt.Dimension(1450, 1000));
+        PanelFondoCargaDeCombatientes.setPreferredSize(new java.awt.Dimension(1480, 1000));
 
         FondoSeleccionCombatientes.setBackground(new java.awt.Color(17, 25, 44));
 

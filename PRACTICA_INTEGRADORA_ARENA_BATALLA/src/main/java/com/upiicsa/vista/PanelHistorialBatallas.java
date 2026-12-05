@@ -164,7 +164,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         ScrollPaneFondoHistorialBatallas.setBorder(null);
 
         PanelFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
-        PanelFondoHistorialBatallas.setPreferredSize(new java.awt.Dimension(1450, 1000));
+        PanelFondoHistorialBatallas.setPreferredSize(new java.awt.Dimension(1480, 1000));
 
         PanelFondoTituloHistorialBatallas.setBackground(new java.awt.Color(19, 27, 46));
 
@@ -252,7 +252,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         PanelBitacora.setLayout(PanelBitacoraLayout);
         PanelBitacoraLayout.setHorizontalGroup(
             PanelBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, 1448, Short.MAX_VALUE)
+            .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, 1468, Short.MAX_VALUE)
             .addGroup(PanelBitacoraLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jXLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -403,22 +403,11 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(
-                    ScrollPaneFondoHistorialBatallas,
-                    javax.swing.GroupLayout.DEFAULT_SIZE,
-                    javax.swing.GroupLayout.DEFAULT_SIZE,
-                    Short.MAX_VALUE
-                )
+            .addComponent(ScrollPaneFondoHistorialBatallas)
         );
-
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(
-                    ScrollPaneFondoHistorialBatallas,
-                    javax.swing.GroupLayout.DEFAULT_SIZE,
-                    javax.swing.GroupLayout.DEFAULT_SIZE,
-                    Short.MAX_VALUE
-                )
+            .addComponent(ScrollPaneFondoHistorialBatallas)
         );
     }// </editor-fold>//GEN-END:initComponents
 

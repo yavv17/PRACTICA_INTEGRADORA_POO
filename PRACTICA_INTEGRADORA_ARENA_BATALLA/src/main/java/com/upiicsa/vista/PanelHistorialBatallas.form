@@ -50,7 +50,7 @@
               <Color blue="22" green="f" red="7" type="rgb"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[1450, 1000]"/>
+              <Dimension value="[1480, 1000]"/>
             </Property>
           </Properties>
 
@@ -140,7 +140,7 @@
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="ScrollPaneTablaBitacora" alignment="0" pref="1448" max="32767" attributes="0"/>
+                      <Component id="ScrollPaneTablaBitacora" alignment="0" pref="1468" max="32767" attributes="0"/>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="jXLabel2" min="-2" max="-2" attributes="0"/>

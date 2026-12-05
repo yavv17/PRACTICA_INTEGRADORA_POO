@@ -416,7 +416,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         ScrollPaneFondoForjaDePersonajes.setViewportView(PanelFondoForjaDePersonajes);
 
         PanelFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
-        PanelFondoForjaDePersonajes.setPreferredSize(new java.awt.Dimension(1450, 1000));
+        PanelFondoForjaDePersonajes.setPreferredSize(new java.awt.Dimension(1480, 1000));
 
         PanelFondoTituloForjaDePersonajes.setBackground(new java.awt.Color(17, 25, 44));
 
@@ -988,6 +988,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         });
 
         lblTotalCombatientes.setForeground(new java.awt.Color(76, 151, 174));
+        lblTotalCombatientes.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblTotalCombatientes.setText("Total : 45 combatientes");
         lblTotalCombatientes.setFont(new java.awt.Font("Sora", 0, 14)); // NOI18N
 
@@ -998,17 +999,15 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
             .addGroup(jXPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jXPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jXPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2)
-                        .addContainerGap())
+                    .addComponent(jScrollPane2)
                     .addGroup(jXPanel1Layout.createSequentialGroup()
                         .addGap(12, 12, 12)
                         .addComponent(jXLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(ComboFiltroClase, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblTotalCombatientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(177, 177, 177))))
+                        .addComponent(lblTotalCombatientes, javax.swing.GroupLayout.PREFERRED_SIZE, 308, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
         jXPanel1Layout.setVerticalGroup(
             jXPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1063,6 +1062,23 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    public void diagnosticarAnchos() {
+    System.out.println("=== DIAGNOSTICO HORIZONTAL FORJA ===");
+
+    System.out.println("Panel principal: " + getSize().width);
+    System.out.println("ScrollPane: " + ScrollPaneFondoForjaDePersonajes.getWidth());
+    System.out.println("Viewport: " + ScrollPaneFondoForjaDePersonajes.getViewport().getWidth());
+
+    System.out.println("Panel fondo: " + PanelFondoForjaDePersonajes.getWidth());
+    System.out.println("Panel título: " + PanelFondoTituloForjaDePersonajes.getWidth());
+
+    System.out.println("jXPanel3: " + jXPanel3.getWidth());
+    System.out.println("jXPanel4: " + jXPanel4.getWidth());
+    System.out.println("jXPanel8: " + jXPanel8.getWidth());
+
+    System.out.println("====================================");
+}
+    
     private void TxtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtIdActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtIdActionPerformed
