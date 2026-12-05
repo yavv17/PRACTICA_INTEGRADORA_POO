@@ -63,7 +63,7 @@ public class DialogoCarga extends JDialog {
         // Mensaje
         lblMensaje.setForeground(COLOR_TEXTO);
         lblMensaje.setFont(
-                new Font("Sora", Font.BOLD, 15)
+                new Font("Segoe UI", Font.BOLD, 15)
         );
         lblMensaje.setHorizontalAlignment(SwingConstants.CENTER);
 
