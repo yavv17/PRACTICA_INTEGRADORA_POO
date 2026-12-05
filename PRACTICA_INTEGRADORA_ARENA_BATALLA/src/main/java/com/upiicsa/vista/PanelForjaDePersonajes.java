@@ -30,6 +30,7 @@ import com.upiicsa.utilidades.ImagenUtilidades;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.KeyListener;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import org.jdesktop.swingx.JXComboBox;
@@ -412,7 +413,6 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
         ScrollPaneFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
         ScrollPaneFondoForjaDePersonajes.setBorder(null);
-        ScrollPaneFondoForjaDePersonajes.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         ScrollPaneFondoForjaDePersonajes.setViewportView(PanelFondoForjaDePersonajes);
 
         PanelFondoForjaDePersonajes.setBackground(new java.awt.Color(7, 15, 34));
@@ -1389,4 +1389,10 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     public String obtenerClaseFiltroSeleccionada() {
         return (String) getComboFiltroClase().getSelectedItem();
     }
+
+    public JScrollPane getScrollPaneFondoForjaDePersonajes() {
+        return ScrollPaneFondoForjaDePersonajes;
+    }
+    
+    
 }

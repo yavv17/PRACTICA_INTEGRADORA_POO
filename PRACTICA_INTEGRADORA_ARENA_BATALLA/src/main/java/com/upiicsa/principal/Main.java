@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 public class Main {
@@ -27,29 +28,29 @@ public class Main {
             );
 
             ArenaBatallaVista vista = new ArenaBatallaVista();
-            
+
             vista.getRootPane().putClientProperty(
-                "JRootPane.useWindowDecorations", Boolean.TRUE
+                    "JRootPane.useWindowDecorations", Boolean.TRUE
             );
 
             vista.getRootPane().putClientProperty(
-                "JRootPane.titleBarBackground",
-                new java.awt.Color(11, 19, 38)
+                    "JRootPane.titleBarBackground",
+                    new java.awt.Color(11, 19, 38)
             );
 
             vista.getRootPane().putClientProperty(
-                "JRootPane.titleBarForeground",
-                java.awt.Color.WHITE
-            );
-            
-            UIManager.put(
-                "RootPane.activeBorderColor",
-                new java.awt.Color(11, 19, 38)
+                    "JRootPane.titleBarForeground",
+                    java.awt.Color.WHITE
             );
 
             UIManager.put(
-                "RootPane.inactiveBorderColor",
-                new java.awt.Color(11, 19, 38)
+                    "RootPane.activeBorderColor",
+                    new java.awt.Color(11, 19, 38)
+            );
+
+            UIManager.put(
+                    "RootPane.inactiveBorderColor",
+                    new java.awt.Color(11, 19, 38)
             );
             try {
                 ArenaControlador controlador = new ArenaControlador(modelo, vista);
@@ -61,6 +62,12 @@ public class Main {
 
             vista.setLocationRelativeTo(null);
             vista.setVisible(true);
+
+            vista.addWindowStateListener(e -> {
+                if (e.getNewState() == JFrame.MAXIMIZED_BOTH) {
+                    SwingUtilities.invokeLater(vista::diagnosticarDimensiones);
+                }
+            });
         });
     }
 }

@@ -162,8 +162,6 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
 
         ScrollPaneFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
         ScrollPaneFondoHistorialBatallas.setBorder(null);
-        ScrollPaneFondoHistorialBatallas.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ScrollPaneFondoHistorialBatallas.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         PanelFondoHistorialBatallas.setBackground(new java.awt.Color(7, 15, 34));
         PanelFondoHistorialBatallas.setPreferredSize(new java.awt.Dimension(1450, 1000));
@@ -254,7 +252,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         PanelBitacora.setLayout(PanelBitacoraLayout);
         PanelBitacoraLayout.setHorizontalGroup(
             PanelBitacoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, 1438, Short.MAX_VALUE)
+            .addComponent(ScrollPaneTablaBitacora, javax.swing.GroupLayout.DEFAULT_SIZE, 1448, Short.MAX_VALUE)
             .addGroup(PanelBitacoraLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jXLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)

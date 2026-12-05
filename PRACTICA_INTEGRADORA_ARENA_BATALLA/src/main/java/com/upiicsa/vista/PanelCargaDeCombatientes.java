@@ -758,8 +758,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         ScrollPaneFondoCargaDeCombatientes.setBackground(new java.awt.Color(7, 15, 34));
         ScrollPaneFondoCargaDeCombatientes.setBorder(null);
-        ScrollPaneFondoCargaDeCombatientes.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ScrollPaneFondoCargaDeCombatientes.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         PanelFondoCargaDeCombatientes.setBackground(new java.awt.Color(7, 15, 34));
         PanelFondoCargaDeCombatientes.setPreferredSize(new java.awt.Dimension(1450, 1000));
