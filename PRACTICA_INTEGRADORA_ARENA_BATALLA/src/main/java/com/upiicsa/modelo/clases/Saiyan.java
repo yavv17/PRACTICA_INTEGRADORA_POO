@@ -1,4 +1,4 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;

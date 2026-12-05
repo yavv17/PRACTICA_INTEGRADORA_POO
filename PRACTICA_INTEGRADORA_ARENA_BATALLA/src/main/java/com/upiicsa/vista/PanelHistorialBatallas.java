@@ -1,9 +1,9 @@
 package com.upiicsa.vista;
 
 import com.upiicsa.modelo.GestorArenaModelo;
-import com.upiicsa.modelo.HistorialBatalla;
-import com.upiicsa.modelo.PersonajeBase;
-import com.upiicsa.componentes.BatallaCellRender;
+import com.upiicsa.modelo.clases.HistorialBatalla;
+import com.upiicsa.modelo.clases.PersonajeBase;
+import com.upiicsa.componentes.renders.BatallaCellRender;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;

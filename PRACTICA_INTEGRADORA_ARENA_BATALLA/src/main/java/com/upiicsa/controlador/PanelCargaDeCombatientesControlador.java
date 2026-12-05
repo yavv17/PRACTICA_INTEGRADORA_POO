@@ -1,5 +1,7 @@
 package com.upiicsa.controlador;
 
+import com.upiicsa.modelo.clases.HistorialBatalla;
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.excepciones.ArenaException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.vista.PanelCargaDeCombatientes;

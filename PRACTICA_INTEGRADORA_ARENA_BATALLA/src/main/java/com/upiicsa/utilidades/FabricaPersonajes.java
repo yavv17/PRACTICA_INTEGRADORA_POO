@@ -1,5 +1,16 @@
 package com.upiicsa.utilidades;
 
+import com.upiicsa.modelo.clases.Orco;
+import com.upiicsa.modelo.clases.Ninfa;
+import com.upiicsa.modelo.clases.Bardo;
+import com.upiicsa.modelo.clases.Arquero;
+import com.upiicsa.modelo.clases.Polinene;
+import com.upiicsa.modelo.clases.Barbaro;
+import com.upiicsa.modelo.clases.Stand;
+import com.upiicsa.modelo.clases.Saiyan;
+import com.upiicsa.modelo.clases.Golem;
+import com.upiicsa.modelo.clases.PersonajeBase;
+import com.upiicsa.modelo.clases.Caballero;
 import com.upiicsa.modelo.*;
 
 import java.util.Map;

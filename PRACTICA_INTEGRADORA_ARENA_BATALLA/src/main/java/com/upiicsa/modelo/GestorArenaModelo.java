@@ -1,5 +1,7 @@
 package com.upiicsa.modelo;
 
+import com.upiicsa.modelo.clases.HistorialBatalla;
+import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.persistencia.BatallaHibernateDAO;
 import com.upiicsa.persistencia.PersonajeDAO;
 import java.sql.SQLException;

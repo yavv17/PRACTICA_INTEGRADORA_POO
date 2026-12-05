@@ -1,4 +1,4 @@
-package com.upiicsa.modelo;
+package com.upiicsa.modelo.clases;
 
 public abstract class PersonajeBase { 
 

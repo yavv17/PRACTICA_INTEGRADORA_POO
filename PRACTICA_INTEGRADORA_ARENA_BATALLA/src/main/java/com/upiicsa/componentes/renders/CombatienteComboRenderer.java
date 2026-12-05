@@ -1,6 +1,6 @@
-package com.upiicsa.componentes;
+package com.upiicsa.componentes.renders;
 
-import com.upiicsa.modelo.PersonajeBase;
+import com.upiicsa.modelo.clases.PersonajeBase;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;

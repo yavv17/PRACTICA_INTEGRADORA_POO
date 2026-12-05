@@ -1,7 +1,7 @@
 package com.upiicsa.controlador;
 
 import com.upiicsa.modelo.GestorArenaModelo;
-import com.upiicsa.modelo.HistorialBatalla;
+import com.upiicsa.modelo.clases.HistorialBatalla;
 import com.upiicsa.vista.PanelHistorialBatallas;
 import com.upiicsa.componentes.DialogoCarga;
 import java.beans.PropertyChangeEvent;
