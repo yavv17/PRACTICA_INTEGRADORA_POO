@@ -3,6 +3,7 @@ package com.upiicsa.principal;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.upiicsa.controlador.ArenaControlador;
 import com.upiicsa.modelo.GestorArenaModelo;
+import com.upiicsa.modelo.repositorio.BatallaRepositorio;
 import com.upiicsa.modelo.repositorio.PersonajeRepositorio;
 import com.upiicsa.persistencia.BatallaHibernateDAO;
 import com.upiicsa.persistencia.PersonajeDAO;
@@ -17,6 +18,9 @@ import javax.swing.UIManager;
 public class Main {
 
     public static void main(String[] args) {
+        PersonajeRepositorio personajeDAO = new PersonajeDAO();
+        BatallaRepositorio batallaDAO = new BatallaHibernateDAO();
+
         java.awt.EventQueue.invokeLater(() -> {
             FlatDarkLaf.setup();
             JFrame.setDefaultLookAndFeelDecorated(true);
@@ -24,7 +28,7 @@ public class Main {
             UIManager.put("TitlePane.foreground", java.awt.Color.WHITE);
 
             GestorArenaModelo modelo = new GestorArenaModelo(
-                    new PersonajeDAO(), new BatallaHibernateDAO()
+                    personajeDAO, batallaDAO
             );
 
             ArenaBatallaVista vista = new ArenaBatallaVista();
