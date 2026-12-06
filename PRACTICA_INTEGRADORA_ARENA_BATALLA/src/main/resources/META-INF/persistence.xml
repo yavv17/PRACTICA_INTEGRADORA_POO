@@ -5,10 +5,13 @@
     <class>com.upiicsa.modelo.clases.HistorialBatalla</class>
     <properties>
       <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+      <!--Los campos que se dejaron vacios son los que se obtuvieron del proveedor
+          de la base de datos en linea en Clever Cloud MySql, por lo que en lugar 
+          de insertarlos directamente los mapeo al ejecutar BatallaHibernateDAO.obtenerConfiguracion()
+      -->
       <property name="jakarta.persistence.jdbc.url" value=""/>
       <property name="jakarta.persistence.jdbc.user" value=""/>
       <property name="jakarta.persistence.jdbc.password" value=""/>
-      <!-- Hibernate sincroniza automáticamente el esquema de la tabla -->
       <property name="hibernate.hbm2ddl.auto" value="update"/>
       <property name="hibernate.show_sql" value="true"/>
       <property name="hibernate.format_sql" value="true"/>

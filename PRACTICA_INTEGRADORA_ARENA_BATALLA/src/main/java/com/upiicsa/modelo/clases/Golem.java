@@ -2,6 +2,7 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Golem extends PersonajeBase {
@@ -76,24 +77,16 @@ public class Golem extends PersonajeBase {
     }
 
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("resistencia", getResistencia());
-            atributos.put("elemento", getElemento());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del golem", e);
-        }
+    public PersonajeBase crearCopia() {
+        return new Golem(this);
     }
 
     @Override
-    public PersonajeBase crearCopia() {
-        return new Golem(this);
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("resistencia", getResistencia());
+        atributos.put("elemento", getElemento());
+        return atributos;
     }
 
     public int getResistencia() {

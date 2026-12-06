@@ -15,6 +15,7 @@ import java.util.Map;
 import com.upiicsa.servicios.ImageKitServicio;
 import com.upiicsa.utilidades.FabricaPersonajes;
 import com.upiicsa.componentes.DialogoCarga;
+import com.upiicsa.excepciones.PersistenciaException;
 import com.upiicsa.vista.PanelForjaDePersonajes;
 
 public class PanelForjaDeCombatientesControlador implements ActionListener {
@@ -102,9 +103,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
             vista.mostrarAdvertencia(ex.getMessage());
 
-        } catch (SQLException ex) {
-
-            vista.mostrarAdvertencia(ex.getMessage());
+        } catch (PersistenciaException ex) {
+            vista.mostrarError("Error con la base de datos : " + ex.getMessage());
         } catch (Exception ex) {
             vista.mostrarError(ex.getMessage());
         }
@@ -114,6 +114,10 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
         String clase = vista.obtenerClaseSeleccionada();
         String id = asignarID();
+
+        if (!actualizar && modelo.buscarPorId(id) != null) {
+            throw new PersonajeException("Ya existe un combatiente con ID " + id);
+        }
 
         String nombre = vista.obtenerNombreCapturado();
         int vida = vista.obtenerVidaCapturada();
@@ -222,7 +226,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         String id = asignarID();
 
         dialogoCarga.cambiarMensaje("Eliminando combatiente...");
-        
+
         boolean eliminado = dialogoCarga.ejecutar(
                 () -> modelo.eliminar(id)
         );
@@ -254,7 +258,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
     private void cargarPersonajes() {
         try {
             dialogoCarga.cambiarMensaje("Cargando combatientes...");
-            
+
             List<PersonajeBase> personajes = dialogoCarga.ejecutar(() -> {
                 modelo.cargarRoster();
                 return modelo.obtenerTodos();
@@ -262,6 +266,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
             vista.refrescarTabla(personajes);
 
+        } catch (PersistenciaException ex) {
+            vista.mostrarError("Error con la base de datos : " + ex.getMessage());
         } catch (Exception ex) {
 
             vista.mostrarError(
@@ -274,7 +280,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         String id = asignarID();
 
         dialogoCarga.cambiarMensaje("Buscando combatiente...");
-        
+
         PersonajeBase personaje = dialogoCarga.ejecutar(
                 () -> modelo.buscarPersonajeBD(id)
         );
@@ -489,7 +495,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
             if (claseSeleccionada == null
                     || claseSeleccionada.equalsIgnoreCase("Todas las clases")
-                    || personaje.getClass().getSimpleName()
+                    || personaje.getTipoClase()
                             .equalsIgnoreCase(claseSeleccionada)) {
 
                 personajesFiltrados.add(personaje);

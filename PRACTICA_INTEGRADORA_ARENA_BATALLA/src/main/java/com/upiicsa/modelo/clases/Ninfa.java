@@ -2,6 +2,7 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Ninfa extends PersonajeBase {
@@ -81,25 +82,17 @@ public class Ninfa extends PersonajeBase {
     }
 
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("elemento", getElemento());
-            atributos.put("nivelSeduccion", getNivelSeduccion());
-            atributos.put("experiencia", getExperiencia());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos de la ninfa", e);
-        }
+    public PersonajeBase crearCopia() {
+        return new Ninfa(this);
     }
 
     @Override
-    public PersonajeBase crearCopia() {
-        return new Ninfa(this);
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("elemento", getElemento());
+        atributos.put("nivelSeduccion", getNivelSeduccion());
+        atributos.put("experiencia", getExperiencia());
+        return atributos;
     }
 
     public String getElemento() {

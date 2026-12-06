@@ -27,7 +27,7 @@ public class GestorArenaModelo {
         this.batallaRepositorio = batallaRepositorio;
     }
 
-    public void agregar(PersonajeBase nuevo) throws PersonajeException,PersistenciaException{
+    public void agregar(PersonajeBase nuevo) throws PersonajeException, PersistenciaException {
         // TODO: Validar que no exista otro personaje con el mismo ID antes de agregar. 
         // En Unidad V: Invocar aquí a personajeRepositorio.insertar(nuevo) y sincronizar 'personaje'.
         if (buscarPorId(nuevo.getId()) != null) {
@@ -126,7 +126,7 @@ public class GestorArenaModelo {
         return combatiente2;
     }
 
-    public void cargarCombates() {
+    public void cargarCombates() throws PersistenciaException {
         List<HistorialBatalla> historial
                 = batallaRepositorio.obtenerHistorial();
 
@@ -138,14 +138,20 @@ public class GestorArenaModelo {
         return new ArrayList<>(batallas);
     }
 
-    public void agregarCombate(HistorialBatalla batalla) {
+    public void agregarCombate(HistorialBatalla batalla) throws PersistenciaException {
         batallaRepositorio.registrarBatalla(batalla);
 
         batallas.add(batalla);
     }
 
-    public void cargarCombateFecha(LocalDate fecha) {
-        batallas = batallaRepositorio.obtenerHistorialFecha(fecha);
+    public void cargarCombateFecha(LocalDate fecha)
+            throws PersistenciaException {
+
+        List<HistorialBatalla> historial
+                = batallaRepositorio.obtenerHistorialFecha(fecha);
+
+        batallas.clear();
+        batallas.addAll(historial);
     }
 
     public void intercambiarArmas() throws PersistenciaException {

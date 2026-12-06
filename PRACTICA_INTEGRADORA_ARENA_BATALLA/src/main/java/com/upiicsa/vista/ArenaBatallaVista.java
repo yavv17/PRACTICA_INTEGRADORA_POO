@@ -168,31 +168,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private javax.swing.JTabbedPane TabbedPaneArena;
     // End of variables declaration//GEN-END:variables
 
-    public void diagnosticarDimensiones() {
-        System.out.println("JFrame: " + getSize());
 
-        System.out.println(
-                "ContentPane: " + getContentPane().getSize()
-        );
-
-        System.out.println(
-                "PanelFondoTabbedPane: " + PanelFondoTabbedPane.getSize()
-        );
-
-        System.out.println(
-                "TabbedPaneArena: " + TabbedPaneArena.getSize()
-        );
-
-        System.out.println(
-                "PanelForjaDePersonajes: "
-                + panelForjaDePersonajes.getSize()
-        );
-
-        System.out.println(
-                "Viewport JScrollPane: "
-                + panelForjaDePersonajes.getScrollPaneFondoForjaDePersonajes().getViewport().getSize()
-        );
-    }
 
     public PanelCargaDeCombatientes getPanelCargaDeCombatientes() {
         return panelCargaDeCombatientes;

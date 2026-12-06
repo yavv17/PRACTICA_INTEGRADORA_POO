@@ -1,5 +1,6 @@
 package com.upiicsa.persistencia;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.upiicsa.modelo.clases.PersonajeBase;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,12 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import com.upiicsa.utilidades.FabricaPersonajes;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-public class PersonajeDAO implements PersonajeRepositorio{
+public class PersonajeDAO implements PersonajeRepositorio {
 
     private final FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
+    private static final ObjectMapper MAPPER = new ObjectMapper();
 
     @Override
     public void insertar(PersonajeBase p) throws PersistenciaException {
@@ -36,10 +36,10 @@ public class PersonajeDAO implements PersonajeRepositorio{
             ps.setInt(8, p.getDefensa());
             ps.setString(9, p.getArma());
             ps.setString(10, p.getRutaImagen());
-            ps.setString(11, p.getAtributosClaseSerializados());
+            ps.setString(11, convertirAJson(p.getAtributosClase()));
 
             ps.executeUpdate();
-        }catch(SQLException ex){
+        } catch (SQLException ex) {
             throw new PersistenciaException("No se pudo insertar personaje", ex);
         }
     }
@@ -55,7 +55,7 @@ public class PersonajeDAO implements PersonajeRepositorio{
                 PersonajeBase nuevo = reconstruirSubclase(rs);
                 lista.add(nuevo);
             }
-        }catch(SQLException ex){
+        } catch (SQLException ex) {
             throw new PersistenciaException("No se pudieron obtener los personajes", ex);
         }
         return lista;
@@ -75,7 +75,7 @@ public class PersonajeDAO implements PersonajeRepositorio{
                     return reconstruirSubclase(rs);
                 }
             }
-        }catch(SQLException ex){
+        } catch (SQLException ex) {
             throw new PersistenciaException("No se pudo buscar el personaje", ex);
         }
 
@@ -100,11 +100,11 @@ public class PersonajeDAO implements PersonajeRepositorio{
             ps.setInt(7, p.getDefensa());
             ps.setString(8, p.getArma());
             ps.setString(9, p.getRutaImagen());
-            ps.setString(10, p.getAtributosClaseSerializados());
+            ps.setString(10, convertirAJson(p.getAtributosClase()));
             ps.setString(11, p.getId());
 
             return ps.executeUpdate() > 0;
-        }catch(SQLException ex){
+        } catch (SQLException ex) {
             throw new PersistenciaException("No se pudo actualizar personaje", ex);
         }
     }
@@ -117,8 +117,8 @@ public class PersonajeDAO implements PersonajeRepositorio{
             ps.setString(1, id);
 
             return ps.executeUpdate() > 0;
-        }catch(SQLException ex){
-            throw new PersistenciaException("No se pudo insertar personaje", ex);
+        } catch (SQLException ex) {
+            throw new PersistenciaException("No se pudo eliminar personaje", ex);
         }
     }
 
@@ -153,33 +153,33 @@ public class PersonajeDAO implements PersonajeRepositorio{
                 con.rollback(); // Revierte ambos cambios ante cualquier error
                 throw ex;
             }
-        }catch(SQLException ex){
+        } catch (SQLException ex) {
             throw new PersistenciaException("No se pudo intercambiar las armas", ex);
         }
     }
 
     private PersonajeBase reconstruirSubclase(ResultSet rs) throws PersistenciaException {
         try {
-            
+
             String tipo = rs.getString("tipo_clase");
             String json = rs.getString("atributos_extra");
-            
+
             Map<String, Object> atributos;
-            
+
             try {
                 atributos = new ObjectMapper().readValue(
                         json,
                         new TypeReference<Map<String, Object>>() {
-                        }
+                }
                 );
-                
+
             } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
                 throw new IllegalArgumentException(
                         "Error al interpretar los atributos JSON del personaje: " + tipo,
                         ex
                 );
             }
-            
+
             return fabricaPersonajes.crear(
                     tipo,
                     rs.getString("id"),
@@ -194,6 +194,14 @@ public class PersonajeDAO implements PersonajeRepositorio{
             );
         } catch (SQLException ex) {
             throw new PersistenciaException("No se pudo reconstruir la subclase", ex);
+        }
+    }
+
+    private String convertirAJson(Map<String, Object> atributos) {
+        try {
+            return MAPPER.writeValueAsString(atributos);
+        } catch (JsonProcessingException ex) {
+            throw new PersistenciaException("No se pudieron convertir los atributos de la clase", ex);
         }
     }
 

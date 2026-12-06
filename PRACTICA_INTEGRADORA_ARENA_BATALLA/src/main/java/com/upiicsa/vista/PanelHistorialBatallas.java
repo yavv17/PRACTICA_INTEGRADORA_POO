@@ -1,6 +1,5 @@
 package com.upiicsa.vista;
 
-import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.modelo.clases.HistorialBatalla;
 import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.componentes.renders.BatallaCellRender;
@@ -21,7 +20,6 @@ import org.jdesktop.swingx.JXTableHeader;
 import org.jdesktop.swingx.decorator.ColorHighlighter;
 import org.jdesktop.swingx.decorator.HighlightPredicate;
 import com.upiicsa.utilidades.FechaUtilidades;
-import com.upiicsa.utilidades.ImagenUtilidades;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -44,28 +42,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         DatePickerFiltroFecha.addPropertyChangeListener("date", listener);
     }
 
-    public void agregarBatalla(
-            String fechaHora,
-            PersonajeBase ganador,
-            PersonajeBase perdedor,
-            int turnos,
-            String resumen) {
-
-        DefaultTableModel modelo
-                = (DefaultTableModel) TableBitacora.getModel();
-
-        modelo.addRow(new Object[]{
-            fechaHora,
-            ganador,
-            perdedor,
-            turnos,
-            resumen
-        });
-    }
-
-    public void refrescarTabla(List<HistorialBatalla> batallas,
-            GestorArenaModelo modelo) {
-
+    public void refrescarTabla(List<HistorialBatalla> batallas) {
         DefaultTableModel modeloTabla
                 = (DefaultTableModel) TableBitacora.getModel();
 
@@ -629,15 +606,4 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                         )
                 );
     }
-
-    public void diagnosticarDimensiones() {
-        System.out.println("=== HISTORIAL ===");
-        System.out.println("Panel: " + getSize());
-        System.out.println("ScrollPane: " + ScrollPaneFondoHistorialBatallas.getSize());
-        System.out.println("Viewport: " + ScrollPaneFondoHistorialBatallas.getViewport().getSize());
-        System.out.println("PanelFondo: " + PanelFondoHistorialBatallas.getSize());
-        System.out.println("Preferred PanelFondo: " + PanelFondoHistorialBatallas.getPreferredSize());
-        System.out.println("=================");
-    }
-
 }

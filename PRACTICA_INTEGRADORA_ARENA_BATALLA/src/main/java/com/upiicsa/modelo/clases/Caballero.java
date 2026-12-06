@@ -2,6 +2,7 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Caballero extends PersonajeBase {
@@ -87,26 +88,18 @@ public class Caballero extends PersonajeBase {
     }
 
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("armadura", getArmadura());
-            atributos.put("resistencia", getResistencia());
-            atributos.put("escudo", isEscudo());
-            atributos.put("criaturaApoyo", getCriaturaApoyo());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del caballero", e);
-        }
+    public PersonajeBase crearCopia() {
+        return new Caballero(this);
     }
 
     @Override
-    public PersonajeBase crearCopia() {
-        return new Caballero(this);
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("armadura", getArmadura());
+        atributos.put("resistencia", getResistencia());
+        atributos.put("criaturaApoyo", getCriaturaApoyo());
+        atributos.put("escudo", isEscudo());
+        return atributos;
     }
 
     public int getArmadura() {

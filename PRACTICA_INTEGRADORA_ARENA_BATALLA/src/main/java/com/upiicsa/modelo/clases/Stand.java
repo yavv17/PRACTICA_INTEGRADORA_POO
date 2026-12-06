@@ -2,6 +2,7 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Stand extends PersonajeBase {
@@ -78,21 +79,13 @@ public class Stand extends PersonajeBase {
     }
 
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("rango", getRango());
-            atributos.put("tipo", getTipo());
-            atributos.put("frase", getFrase());
-            atributos.put("usuario", getUsuario());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del stand", e);
-        }
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("rango", getRango());
+        atributos.put("tipo", getTipo());
+        atributos.put("frase", getFrase());
+        atributos.put("usuario", getUsuario());
+        return atributos;
     }
 
     @Override

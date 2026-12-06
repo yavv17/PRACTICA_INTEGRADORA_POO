@@ -2,10 +2,11 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class Arquero extends PersonajeBase{
-    
+public class Arquero extends PersonajeBase {
+
     private int rango;
     private String municion;
 
@@ -14,8 +15,8 @@ public class Arquero extends PersonajeBase{
         this.rango = rango;
         this.municion = municion;
     }
-    
-    public Arquero(Arquero original){
+
+    public Arquero(Arquero original) {
         super((PersonajeBase) original);
         this.rango = original.getRango();
         this.municion = original.getMunicion();
@@ -24,8 +25,6 @@ public class Arquero extends PersonajeBase{
     public Arquero(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
-    
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
@@ -34,8 +33,7 @@ public class Arquero extends PersonajeBase{
         return getNombre() + " dispara con " + getArma() + ". "
                 + objetivo.recibirDano(dano);
     }
-    
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Disparo perforante";
@@ -63,36 +61,28 @@ public class Arquero extends PersonajeBase{
             objetivo.setDefensa(defensaOriginal);
         }
     }
-    
+
     @Override
     public String getTipoClase() {
         return "Arquero";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
         return "Rango: " + getRango() + " | Municion: " + getMunicion();
     }
-    
+
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("rango", getRango());
-            atributos.put("municion", getMunicion());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del arquero", e);
-        }
+    public PersonajeBase crearCopia() {
+        return new Arquero(this);
     }
 
     @Override
-    public PersonajeBase crearCopia(){
-        return new Arquero(this);
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("rango", getRango());
+        atributos.put("municion", getMunicion());
+        return atributos;
     }
 
     public int getRango() {
@@ -110,6 +100,5 @@ public class Arquero extends PersonajeBase{
     public void setMunicion(String municion) {
         this.municion = municion;
     }
-
 
 }

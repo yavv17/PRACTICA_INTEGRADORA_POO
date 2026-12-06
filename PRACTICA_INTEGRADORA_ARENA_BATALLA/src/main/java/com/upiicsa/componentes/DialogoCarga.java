@@ -26,7 +26,7 @@ public class DialogoCarga extends JDialog {
 
     public DialogoCarga(Window propietario, String mensaje) {
 
-        super(propietario, "Consultando base de datos en linea", ModalityType.APPLICATION_MODAL);
+        super(propietario, "Procesando...", ModalityType.APPLICATION_MODAL);
 
         indicadorCarga = new JXBusyLabel();
         lblMensaje = new JLabel(mensaje);
@@ -83,6 +83,8 @@ public class DialogoCarga extends JDialog {
                     "El diálogo debe ejecutarse desde el hilo EDT."
             );
         }
+        
+        indicadorCarga.setBusy(true);
 
         SwingWorker<T, Void> trabajador = new SwingWorker<T, Void>() {
 

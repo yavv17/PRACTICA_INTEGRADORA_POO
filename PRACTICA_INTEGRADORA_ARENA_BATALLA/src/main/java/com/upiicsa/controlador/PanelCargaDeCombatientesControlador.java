@@ -6,36 +6,33 @@ import com.upiicsa.excepciones.ArenaException;
 import com.upiicsa.modelo.*;
 import com.upiicsa.vista.PanelCargaDeCombatientes;
 import com.upiicsa.componentes.DialogoCarga;
-import java.awt.Color;
+import com.upiicsa.excepciones.PersistenciaException;
+import com.upiicsa.modelo.enumeraciones.TipoEntradaBitacora;
+import com.upiicsa.utilidades.ImagenUtilidades;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PanelCargaDeCombatientesControlador implements ActionListener {
 
     private final GestorArenaModelo modelo;
     private final PanelCargaDeCombatientes vista;
     private final DialogoCarga dialogoCarga;
-
     private boolean actualizandoCombos = false;
     private boolean turnoCombatiente1 = true;
     private boolean combateEnCurso = false;
-
     private int nTurno = 1;
-
     private HistorialBatalla batallaActual;
     private String resumenCombate = "";
-
-    private static final Color COLOR_FECHA = new Color(0x818E92);
-    private static final Color COLOR_MENSAJE = new Color(0xB6C3C7);
-
-    private static final Color COLOR_ATAQUE = new Color(0xA82329);
-    private static final Color COLOR_HABILIDAD = new Color(0x16BDDB);
-    private static final Color COLOR_INTERCAMBIO = new Color(0xFEB85E);
+    private final ImagenUtilidades imagenUtilidades = new ImagenUtilidades();
+    private final Map<String, BufferedImage> cacheAvatares = new HashMap<>();
 
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
@@ -51,22 +48,28 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
 
     public void initCargaDeCombatientes() {
         try {
-            dialogoCarga.cambiarMensaje(
-                    "Cargando combatientes para el combate..."
-            );
+            cacheAvatares.clear();
 
-            List<PersonajeBase> personajesActuales = dialogoCarga.ejecutar(
-                    () -> modelo.obtenerTodos()
-            );
+            List<PersonajeBase> personajesActuales = modelo.obtenerTodos();
+           
 
             ArenaException.validarNumeroPersonajes(
                     personajesActuales.size()
             );
 
-            vista.initLlenarCombosCombatientes(personajesActuales);
+            actualizandoCombos = true;
+            try {
+                vista.initLlenarCombosCombatientes(personajesActuales);
+            } finally {
+                actualizandoCombos = false;
+            }
 
             prepararCombate();
 
+        } catch (ArenaException ex) {
+            throw ex;
+        } catch (PersistenciaException ex) {
+            vista.mostrarError("Error con la base de datos : " + ex.getMessage());
         } catch (Exception ex) {
             vista.mostrarError(
                     "Error al inicializar el combate: " + ex.getMessage()
@@ -118,13 +121,8 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                     PersonajeBase seleccionado
                             = vista.obtenerCombatienteSeleccionado(fuente);
 
-                    dialogoCarga.cambiarMensaje(
-                            "Actualizando combatientes disponibles..."
-                    );
-
-                    List<PersonajeBase> personajes = dialogoCarga.ejecutar(
-                            () -> modelo.obtenerTodos()
-                    );
+                    List<PersonajeBase> personajes = modelo.obtenerTodos();
+                   
 
                     vista.actualizarComboOpuesto(
                             fuente,
@@ -146,14 +144,14 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             vista.mostrarAdvertencia(ex.getMessage());
         } catch (IOException ex) {
             vista.mostrarError(ex.getMessage());
-        } catch (SQLException ex) {
-            vista.mostrarError(ex.getMessage());
+        } catch (PersistenciaException ex) {
+            vista.mostrarError("Error con la base de datos: " + ex.getMessage());
         } catch (Exception ex) {
             vista.mostrarError(ex.getMessage());
         }
     }
 
-    private void prepararCombate() throws IOException {
+    private void prepararCombate() throws IOException, Exception {
         PersonajeBase[] seleccionados
                 = vista.obtenerCombatientesSeleccionados();
 
@@ -183,7 +181,8 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         PersonajeBase combatiente1 = modelo.getCombatiente1();
         PersonajeBase combatiente2 = modelo.getCombatiente2();
 
-        vista.actualizarDatosCombate(combatiente1, combatiente2);
+        BufferedImage[] avatares = cargarAvatares(combatiente1, combatiente2);
+        vista.actualizarDatosCombate(combatiente1, combatiente2, avatares[0], avatares[1]);
         vista.actualizarEstadisticasCombate(combatiente1, combatiente2);
 
         actualizarAccionesCombatienteTurno();
@@ -237,20 +236,11 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             }
         }
 
-        String accion = ataqueNormal
-                ? "ATAQUE NORMAL"
-                : "HABILIDAD ESPECIAL";
+        TipoEntradaBitacora tipo = ataqueNormal
+                ? TipoEntradaBitacora.ATAQUE
+                : TipoEntradaBitacora.HABILIDAD;
 
-        Color colorAccion = ataqueNormal
-                ? COLOR_ATAQUE
-                : COLOR_HABILIDAD;
-
-        registrarEntradaBitacora(
-                nTurno,
-                accion,
-                resultado,
-                colorAccion
-        );
+        registrarEntradaBitacora(nTurno, tipo, resultado);
 
         nTurno++;
         vista.actualizarEstadisticasCombate(combatiente1, combatiente2);
@@ -288,7 +278,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             if (muerto1) {
                 mensaje = "¡" + combatiente2.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente2.getId(), 
+                batallaActual = new HistorialBatalla(combatiente2.getId(),
                         combatiente2.getNombre(), combatiente1.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
@@ -298,7 +288,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             } else {
                 mensaje = "¡" + combatiente1.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente1.getId(), 
+                batallaActual = new HistorialBatalla(combatiente1.getId(),
                         combatiente1.getNombre(), combatiente2.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
@@ -309,11 +299,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
 
             batallaActual.setResumenCombate(resumenCombate);
 
-            registrarEntradaBitacora(
-                    "FIN DEL COMBATE",
-                    mensaje,
-                    Color.WHITE
-            );
+            registrarEntradaBitacora(TipoEntradaBitacora.FIN, mensaje);
             vista.habilitarRegistroBatalla(true);
 
             vista.mostrarResultadoCombate(mensaje);
@@ -382,12 +368,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 + combatiente2.getNombre()
                 + " intercambian sus armas.";
 
-        registrarEntradaBitacora(
-                nTurno,
-                "INTERCAMBIO DE ARMAS",
-                mensaje,
-                COLOR_INTERCAMBIO
-        );
+        registrarEntradaBitacora(nTurno, TipoEntradaBitacora.INTERCAMBIO, mensaje);
 
         // Consumir turno
         nTurno++;
@@ -401,52 +382,51 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
 
     private void registrarEntradaBitacora(
             int turno,
-            String accion,
-            String mensaje,
-            Color colorAccion) {
+            TipoEntradaBitacora tipo,
+            String mensaje) {
 
         String fecha = LocalDateTime.now().format(FORMATO_FECHA);
 
-        // Fecha y separador
-        vista.actualizarBitacora(
+        vista.agregarEntradaBitacora(
                 "[Turno " + turno + " | " + fecha + "] >> ",
-                COLOR_FECHA
-        );
-
-        // Nombre de la acción
-        vista.actualizarBitacora(
-                accion,
-                colorAccion
-        );
-
-        // Descripción del acontecimiento
-        vista.actualizarBitacora(
-                " : " + mensaje + "\n",
-                COLOR_MENSAJE
+                tipo,
+                mensaje
         );
     }
 
     private void registrarEntradaBitacora(
-            String accion,
-            String mensaje,
-            Color colorAccion) {
+            TipoEntradaBitacora tipo,
+            String mensaje) {
 
         String fecha = LocalDateTime.now().format(FORMATO_FECHA);
 
-        vista.actualizarBitacora(
+        vista.agregarEntradaBitacora(
                 "[" + fecha + "] >> ",
-                COLOR_FECHA
+                tipo,
+                mensaje
         );
+    }
 
-        vista.actualizarBitacora(
-                accion,
-                colorAccion
-        );
+    private BufferedImage obtenerAvatar(String ruta) {
+        if (!cacheAvatares.containsKey(ruta)) {
+            cacheAvatares.put(ruta, imagenUtilidades.descargarImagen(ruta));
+        }
+        return cacheAvatares.get(ruta);
+    }
 
-        vista.actualizarBitacora(
-                " : " + mensaje + "\n",
-                COLOR_MENSAJE
-        );
+    private BufferedImage[] cargarAvatares(PersonajeBase c1, PersonajeBase c2) throws Exception {
+        String ruta1 = c1.getRutaImagen();
+        String ruta2 = c2.getRutaImagen();
+
+        if (cacheAvatares.containsKey(ruta1) && cacheAvatares.containsKey(ruta2)) {
+            return new BufferedImage[]{cacheAvatares.get(ruta1), cacheAvatares.get(ruta2)};
+        }
+
+        dialogoCarga.cambiarMensaje("Cargando avatares de los combatientes...");
+        return dialogoCarga.ejecutar(() -> new BufferedImage[]{
+            obtenerAvatar(ruta1),
+            obtenerAvatar(ruta2)
+        });
     }
 
 }

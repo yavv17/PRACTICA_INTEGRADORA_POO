@@ -36,7 +36,7 @@ import javax.swing.SwingConstants;
 import org.jdesktop.swingx.JXComboBox;
 import org.jdesktop.swingx.JXTable;
 
-public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
+public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
     private final DefaultTableModel modeloTabla;
     private final List<JLabel> labelsExtra = new ArrayList<>();
@@ -57,7 +57,6 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         llenarListasExtra();
         configurarTablaCombatientes();
 
-        configurarComboClases(ComboClaseSeleccionada);
         llenarComboClases(ComboClaseSeleccionada);
         llenarComboClases(ComboFiltroClase);
 
@@ -142,10 +141,6 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
             modeloTabla.addRow(fila);
 
         }
-
-        System.out.println("Personajes recibidos: " + lista.size());
-        System.out.println("Filas de la tabla: " + modeloTabla.getRowCount());
-
     }
 
     public void limpiarRegistro() {
@@ -275,60 +270,14 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         TxtDefensa.setText(String.valueOf(personaje.getDefensa()));
         TxtArma.setText(personaje.getArma());
 
-        try {
-
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = mapper.readValue(
-                    personaje.getAtributosClaseSerializados(),
-                    new TypeReference<Map<String, Object>>() {
+        int i = 0;
+        for (Object valor : personaje.getAtributosClase().values()) {
+            if (valor instanceof Boolean) {
+                CheckBoxHabilidadBooleana.setSelected((Boolean) valor);
+            } else {
+                camposExtra.get(i).setText(String.valueOf(valor));
+                i++;
             }
-            );
-
-            String clase = personaje.getTipoClase();
-
-            // Cargar atributos adicionales.
-            for (int i = 0; i < ClaseCombatiente.valueOf(
-                    clase.toUpperCase()
-            ).getAtributos().length; i++) {
-
-                String clave = obtenerClaveAtributo(clase, i);
-
-                camposExtra.get(i).setText(
-                        String.valueOf(atributos.get(clave))
-                );
-            }
-
-            // Cargar atributo booleano.
-            String claveBooleana = null;
-
-            switch (clase) {
-                case "Caballero":
-                    claveBooleana = "escudo";
-                    break;
-
-                case "Polinene":
-                    claveBooleana = "tamear";
-                    break;
-
-                case "Saiyan":
-                    claveBooleana = "cola";
-                    break;
-            }
-
-            if (claveBooleana != null) {
-                CheckBoxHabilidadBooleana.setSelected(
-                        Boolean.parseBoolean(
-                                String.valueOf(atributos.get(claveBooleana))
-                        )
-                );
-            }
-
-        } catch (Exception ex) {
-            mostrarError(
-                    "Error al recuperar los atributos: " + ex.getMessage()
-            );
-            return;
         }
 
         ImageIcon avatar = imagenUtilidades.escalarImagen(
@@ -1120,23 +1069,7 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    public void diagnosticarAnchos() {
-    System.out.println("=== DIAGNOSTICO HORIZONTAL FORJA ===");
 
-    System.out.println("Panel principal: " + getSize().width);
-    System.out.println("ScrollPane: " + ScrollPaneFondoForjaDePersonajes.getWidth());
-    System.out.println("Viewport: " + ScrollPaneFondoForjaDePersonajes.getViewport().getWidth());
-
-    System.out.println("Panel fondo: " + PanelFondoForjaDePersonajes.getWidth());
-    System.out.println("Panel título: " + PanelFondoTituloForjaDePersonajes.getWidth());
-
-    System.out.println("jXPanel3: " + jXPanel3.getWidth());
-    System.out.println("jXPanel4: " + jXPanel4.getWidth());
-    System.out.println("jXPanel8: " + jXPanel8.getWidth());
-
-    System.out.println("====================================");
-}
-    
     private void TxtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtIdActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtIdActionPerformed
@@ -1259,11 +1192,10 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     public JXButton getBtnBuscar() {
         return BtnBuscar;
     }
-    
-    public void actualizarTotalCombatientes(int nCombatientes){
+
+    public void actualizarTotalCombatientes(int nCombatientes) {
         lblTotalCombatientes.setText("Total : " + nCombatientes + " combatientes");
     }
-    
 
     public String obtenerIdCapturado() {
         return TxtId.getText();
@@ -1472,6 +1404,5 @@ public class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     public JScrollPane getScrollPaneFondoForjaDePersonajes() {
         return ScrollPaneFondoForjaDePersonajes;
     }
-    
-    
+
 }

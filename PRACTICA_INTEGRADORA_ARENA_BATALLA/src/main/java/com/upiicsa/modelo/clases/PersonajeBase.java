@@ -1,5 +1,7 @@
 package com.upiicsa.modelo.clases;
 
+import java.util.Map;
+
 public abstract class PersonajeBase { 
 
     private String id; 
@@ -57,8 +59,8 @@ public abstract class PersonajeBase {
     public abstract String getTipoClase();
     public abstract String getHabilidadEspecial();
     public abstract String getEstadisticasClase();
-    public abstract String getAtributosClaseSerializados();
     public abstract PersonajeBase crearCopia();
+    public abstract Map<String, Object> getAtributosClase();
     // TODO: Completar getters y setters encapsulados necesarios para la JTable, DAO y Controlador 
 
     public String getId() {

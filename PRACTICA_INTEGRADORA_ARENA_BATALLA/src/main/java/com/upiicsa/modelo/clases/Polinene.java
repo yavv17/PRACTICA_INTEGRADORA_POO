@@ -2,6 +2,7 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Polinene extends PersonajeBase {
@@ -99,20 +100,12 @@ public class Polinene extends PersonajeBase {
     }
 
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("cantidadPolimonedas", getCantidadPolimonedas());
-            atributos.put("inteligencia", getInteligencia());
-            atributos.put("tamear", isTamear());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del polinene", e);
-        }
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("cantidadPolimonedas", getCantidadPolimonedas());
+        atributos.put("inteligencia", getInteligencia());
+        atributos.put("tamear", isTamear());
+        return atributos;
     }
 
     @Override

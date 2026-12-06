@@ -1,6 +1,6 @@
 package com.upiicsa.componentes.renders;
 
-import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
+import com.upiicsa.componentes.estilos.EstiloPersonaje;
 import java.awt.Color;
 import java.awt.Component;
 import javax.swing.JTable;
@@ -77,29 +77,7 @@ public class RenderizadorTablaCombatientes extends DefaultTableCellRenderer {
     }
 
     private Color obtenerColorClase(Object valor) {
-        if (valor == null) {
-            return COLOR_TEXTO;
-        }
-
-
-        try {
-
-            String nombreClase = valor.toString().trim();
-
-            ClaseCombatiente clase = ClaseCombatiente.valueOf(
-                    nombreClase.toUpperCase()
-            );
-
-            Color color = clase.getColor();
-
-
-            return color;
-
-        } catch (IllegalArgumentException ex) {
-            ex.printStackTrace();
-
-            return COLOR_TEXTO;
-        }
+        return EstiloPersonaje.colorDe(valor);
     }
 
     private Color obtenerColorTexto() {

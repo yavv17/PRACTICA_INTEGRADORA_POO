@@ -259,20 +259,5 @@ public class ValidadorPersonaje {
                     atributo + " no tiene un formato valido o excede la longitud permitida.");
         }
     }
-
-    public static boolean validarFormatoFecha(String fecha) {
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false);
-
-        try {
-            ParsePosition posicion = new ParsePosition(0);
-            Date resultado = formato.parse(fecha, posicion);
-
-            return resultado != null
-                    && posicion.getIndex() == fecha.length();
-
-        } catch (Exception e) {
-            return false;
-        }
-    }
+    
 }

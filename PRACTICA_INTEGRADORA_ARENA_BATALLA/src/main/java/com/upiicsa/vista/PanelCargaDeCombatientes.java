@@ -1,26 +1,23 @@
 package com.upiicsa.vista;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.upiicsa.componentes.estilos.EstiloPersonaje;
 import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.componentes.renders.CombatienteComboRenderer;
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
+import com.upiicsa.modelo.enumeraciones.TipoEntradaBitacora;
 import java.awt.Color;
 import java.awt.Image;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.net.URI;
 import java.util.List;
 import java.util.Map;
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JProgressBar;
 import javax.swing.JTextPane;
-import javax.swing.event.ChangeListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
@@ -44,6 +41,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     private static final ImageIcon ICONO_ESPERANDO_ATAQUE
             = new ImageIcon("src/main/resources/iconos/labels_20X20/Image_icono_reloj_arena.png");
 
+    private static final Color COLOR_FECHA = new Color(0x818E92);
+    private static final Color COLOR_MENSAJE = new Color(0xB6C3C7);
+
     public PanelCargaDeCombatientes() {
         initComponents();
         configurarRenderersCombos();
@@ -56,21 +56,16 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         destino.setIcon(new ImageIcon(escalada));
     }
 
-    public static void cargarImagen(String url, JLabel etiqueta)
-            throws IOException {
-
-        BufferedImage imagen = ImageIO.read(URI.create(url).toURL());
-
-        int ancho = etiqueta.getWidth();
-        int alto = etiqueta.getHeight();
-
-        Image imagenEscalada = imagen.getScaledInstance(
-                ancho,
-                alto,
-                Image.SCALE_SMOOTH
-        );
-
-        etiqueta.setIcon(new ImageIcon(imagenEscalada));
+    private void mostrarAvatar(JLabel etiqueta, BufferedImage imagen) {
+        if (imagen == null) {
+            etiqueta.setIcon(null);
+            etiqueta.setText("Sin imagen");
+            return;
+        }
+        Image escalada = imagen.getScaledInstance(
+                etiqueta.getWidth(), etiqueta.getHeight(), Image.SCALE_SMOOTH);
+        etiqueta.setText("");
+        etiqueta.setIcon(new ImageIcon(escalada));
     }
 
     public void setControlador(ActionListener actionListener) {
@@ -141,17 +136,12 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
     public void actualizarDatosCombate(
             PersonajeBase combatiente1,
-            PersonajeBase combatiente2) throws IOException {
+            PersonajeBase combatiente2, BufferedImage avatar1,
+            BufferedImage avatar2) throws IOException {
 
         BtnGuardarEnBD.setEnabled(false);
 
-        // ==========================================
-        // COMBATIENTE 1
-        // ==========================================
-        actualizarAvatar(
-                lblImageAvatarCombatiente1,
-                combatiente1.getRutaImagen()
-        );
+        mostrarAvatar(lblImageAvatarCombatiente1, avatar1);
 
         lblNombreCombatiente1.setText(combatiente1.getNombre());
         lblIdCombatiente1.setText("ID: " + combatiente1.getId());
@@ -205,13 +195,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 combatiente1
         );
 
-        // ==========================================
-        // COMBATIENTE 2
-        // ==========================================
-        actualizarAvatar(
-                lblImageAvatarCombatiente2,
-                combatiente2.getRutaImagen()
-        );
+        mostrarAvatar(lblImageAvatarCombatiente2, avatar2);
 
         lblNombreCombatiente2.setText(combatiente2.getNombre());
         lblIdCombatiente2.setText("ID: " + combatiente2.getId());
@@ -268,23 +252,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         limpiarBitacora();
     }
 
-    private void actualizarAvatar(JLabel etiqueta, String ruta)
-            throws IOException {
-
-        if (ruta == null || ruta.isBlank()) {
-            etiqueta.setIcon(null);
-            etiqueta.setText("Sin imagen");
-            return;
-        }
-
-        if (ruta.startsWith("http://") || ruta.startsWith("https://")) {
-            cargarImagen(ruta, etiqueta);
-
-        } else {
-            mostrarAvatarEnLabel(etiqueta, ruta);
-        }
-    }
-
     public void configurarBarraVida(JProgressBar barraVida, int vidaMax) {
         barraVida.setForeground(Color.GREEN);
         barraVida.setMinimum(0);
@@ -315,60 +282,27 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
     private void actualizarAtributosClase(
             PersonajeBase personaje,
-            javax.swing.JLabel[] etiquetas,
-            javax.swing.JLabel[] valores) {
+            JLabel[] etiquetas,
+            JLabel[] valores) {
 
-        try {
+        int i = 0;
 
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = mapper.readValue(
-                    personaje.getAtributosClaseSerializados(),
-                    new TypeReference<Map<String, Object>>() {
+        for (Map.Entry<String, Object> atributo : personaje.getAtributosClase().entrySet()) {
+            if (i >= etiquetas.length) {
+                break;
             }
-            );
+            etiquetas[i].setText(EstiloPersonaje.nombreLegible(atributo.getKey()));
+            valores[i].setText(EstiloPersonaje.valorLegible(atributo.getValue()));
+            etiquetas[i].setVisible(true);
+            valores[i].setVisible(true);
+            i++;
+        }
 
-            int i = 0;
-
-            for (Map.Entry<String, Object> atributo : atributos.entrySet()) {
-
-                if (i >= etiquetas.length) {
-                    break;
-                }
-
-                String nombre = atributo.getKey();
-                String valor = String.valueOf(atributo.getValue());
-
-                // Convertir la clave JSON a un nombre legible
-                nombre = nombre.substring(0, 1).toUpperCase()
-                        + nombre.substring(1);
-
-                nombre = nombre.replaceAll("([a-z])([A-Z])", "$1 $2");
-
-                etiquetas[i].setText(nombre);
-                valores[i].setText(valor);
-
-                etiquetas[i].setVisible(true);
-                valores[i].setVisible(true);
-
-                i++;
-            }
-
-            // Ocultar los espacios que no se utilizan
-            for (; i < etiquetas.length; i++) {
-
-                etiquetas[i].setText("");
-                valores[i].setText("");
-
-                etiquetas[i].setVisible(false);
-                valores[i].setVisible(false);
-            }
-
-        } catch (Exception e) {
-
-            throw new RuntimeException(
-                    "Error al actualizar los atributos de clase", e
-            );
+        for (; i < etiquetas.length; i++) {
+            etiquetas[i].setText("");
+            valores[i].setText("");
+            etiquetas[i].setVisible(false);
+            valores[i].setVisible(false);
         }
     }
 
@@ -422,16 +356,34 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                     atributos
             );
 
-            // Mantener visible el último mensaje agregado
             TextPaneBitacora.setCaretPosition(documento.getLength());
 
         } catch (BadLocationException e) {
-            e.printStackTrace();
+            mostrarError(e.getMessage());
         }
     }
 
     public void actualizarBitacora(String mensaje) {
         actualizarBitacora(mensaje, Color.WHITE);
+    }
+
+    public void agregarEntradaBitacora(String encabezado, TipoEntradaBitacora tipo, String mensaje) {
+        actualizarBitacora(encabezado, COLOR_FECHA);
+        actualizarBitacora(tipo.getTexto(), colorDe(tipo));
+        actualizarBitacora(" : " + mensaje + "\n", COLOR_MENSAJE);
+    }
+
+    private Color colorDe(TipoEntradaBitacora tipo) {
+        return switch (tipo) {
+            case ATAQUE ->
+                new Color(0xA82329);
+            case HABILIDAD ->
+                new Color(0x16BDDB);
+            case INTERCAMBIO ->
+                new Color(0xFEB85E);
+            case FIN ->
+                Color.WHITE;
+        };
     }
 
     public void limpiarBitacora() {
@@ -631,8 +583,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         boton.setText(textoHTML);
 
-        // Obtener y asignar el icono correspondiente a la clase
-        boton.setIcon(new ImageIcon(clase.getRutaIconoHabilidad()));
+        boton.setIcon(EstiloPersonaje.iconoDe(clase));
     }
 
     @SuppressWarnings("unchecked")
@@ -2307,432 +2258,216 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         return BarraVidaCombatiente1;
     }
 
-    public void setBarraVidaCombatiente1(JProgressBar BarraVidaCombatiente1) {
-        this.BarraVidaCombatiente1 = BarraVidaCombatiente1;
-    }
-
     public JProgressBar getBarraVidaCombatiente2() {
         return BarraVidaCombatiente2;
-    }
-
-    public void setBarraVidaCombatiente2(JProgressBar BarraVidaCombatiente2) {
-        this.BarraVidaCombatiente2 = BarraVidaCombatiente2;
     }
 
     public JXButton getBtnAtacarCombatiente1() {
         return BtnAtacarCombatiente1;
     }
 
-    public void setBtnAtacarCombatiente1(JXButton BtnAtacarCombatiente1) {
-        this.BtnAtacarCombatiente1 = BtnAtacarCombatiente1;
-    }
-
     public JXButton getBtnAtacarCombatiente2() {
         return BtnAtacarCombatiente2;
-    }
-
-    public void setBtnAtacarCombatiente2(JXButton BtnAtacarCombatiente2) {
-        this.BtnAtacarCombatiente2 = BtnAtacarCombatiente2;
     }
 
     public JXButton getBtnGuardarEnBD() {
         return BtnGuardarEnBD;
     }
 
-    public void setBtnGuardarEnBD(JXButton BtnGuardarEnBD) {
-        this.BtnGuardarEnBD = BtnGuardarEnBD;
-    }
-
     public JXButton getBtnHabilidadEspecialCombatiente1() {
         return BtnHabilidadEspecialCombatiente1;
-    }
-
-    public void setBtnHabilidadEspecialCombatiente1(JXButton BtnHabilidadEspecialCombatiente1) {
-        this.BtnHabilidadEspecialCombatiente1 = BtnHabilidadEspecialCombatiente1;
     }
 
     public JXButton getBtnHabilidadEspecialCombatiente2() {
         return BtnHabilidadEspecialCombatiente2;
     }
 
-    public void setBtnHabilidadEspecialCombatiente2(JXButton BtnHabilidadEspecialCombatiente2) {
-        this.BtnHabilidadEspecialCombatiente2 = BtnHabilidadEspecialCombatiente2;
-    }
-
     public JXButton getBtnIntercambiarArmaCombatiente1() {
         return BtnIntercambiarArmaCombatiente1;
-    }
-
-    public void setBtnIntercambiarArmaCombatiente1(JXButton BtnIntercambiarArmaCombatiente1) {
-        this.BtnIntercambiarArmaCombatiente1 = BtnIntercambiarArmaCombatiente1;
     }
 
     public JXButton getBtnIntercambiarArmaCombatiente2() {
         return BtnIntercambiarArmaCombatiente2;
     }
 
-    public void setBtnIntercambiarArmaCombatiente2(JXButton BtnIntercambiarArmaCombatiente2) {
-        this.BtnIntercambiarArmaCombatiente2 = BtnIntercambiarArmaCombatiente2;
-    }
-
     public JXButton getBtnReiniciarCombate() {
         return BtnReiniciarCombate;
-    }
-
-    public void setBtnReiniciarCombate(JXButton BtnReiniciarCombate) {
-        this.BtnReiniciarCombate = BtnReiniciarCombate;
     }
 
     public JXComboBox getComboSeleccionarCombatiente1() {
         return ComboSeleccionarCombatiente1;
     }
 
-    public void setComboSeleccionarCombatiente1(JXComboBox ComboSeleccionarCombatiente1) {
-        this.ComboSeleccionarCombatiente1 = ComboSeleccionarCombatiente1;
-    }
-
     public JXComboBox getComboSeleccionarCombatiente2() {
         return ComboSeleccionarCombatiente2;
-    }
-
-    public void setComboSeleccionarCombatiente2(JXComboBox ComboSeleccionarCombatiente2) {
-        this.ComboSeleccionarCombatiente2 = ComboSeleccionarCombatiente2;
     }
 
     public JTextPane getTextPaneBitacora() {
         return TextPaneBitacora;
     }
 
-    public void setTextPaneBitacora(JTextPane TextPaneBitacora) {
-        this.TextPaneBitacora = TextPaneBitacora;
-    }
-
     public JXLabel getLblHabilidad1Combatiente1() {
         return lblHabilidad1Combatiente1;
-    }
-
-    public void setLblHabilidad1Combatiente1(JXLabel lblHabilidad1Combatiente1) {
-        this.lblHabilidad1Combatiente1 = lblHabilidad1Combatiente1;
     }
 
     public JXLabel getLblHabilidad1Combatiente2() {
         return lblHabilidad1Combatiente2;
     }
 
-    public void setLblHabilidad1Combatiente2(JXLabel lblHabilidad1Combatiente2) {
-        this.lblHabilidad1Combatiente2 = lblHabilidad1Combatiente2;
-    }
-
     public JXLabel getLblHabilidad2Combatiente1() {
         return lblHabilidad2Combatiente1;
-    }
-
-    public void setLblHabilidad2Combatiente1(JXLabel lblHabilidad2Combatiente1) {
-        this.lblHabilidad2Combatiente1 = lblHabilidad2Combatiente1;
     }
 
     public JXLabel getLblHabilidad2Combatiente2() {
         return lblHabilidad2Combatiente2;
     }
 
-    public void setLblHabilidad2Combatiente2(JXLabel lblHabilidad2Combatiente2) {
-        this.lblHabilidad2Combatiente2 = lblHabilidad2Combatiente2;
-    }
-
     public JXLabel getLblHabilidad3Combatiente1() {
         return lblHabilidad3Combatiente1;
-    }
-
-    public void setLblHabilidad3Combatiente1(JXLabel lblHabilidad3Combatiente1) {
-        this.lblHabilidad3Combatiente1 = lblHabilidad3Combatiente1;
     }
 
     public JXLabel getLblHabilidad3Combatiente2() {
         return lblHabilidad3Combatiente2;
     }
 
-    public void setLblHabilidad3Combatiente2(JXLabel lblHabilidad3Combatiente2) {
-        this.lblHabilidad3Combatiente2 = lblHabilidad3Combatiente2;
-    }
-
     public JXLabel getLblHabilidad4Combatiente1() {
         return lblHabilidad4Combatiente1;
-    }
-
-    public void setLblHabilidad4Combatiente1(JXLabel lblHabilidad4Combatiente1) {
-        this.lblHabilidad4Combatiente1 = lblHabilidad4Combatiente1;
     }
 
     public JXLabel getLblHabilidad4Combatiente2() {
         return lblHabilidad4Combatiente2;
     }
 
-    public void setLblHabilidad4Combatiente2(JXLabel lblHabilidad4Combatiente2) {
-        this.lblHabilidad4Combatiente2 = lblHabilidad4Combatiente2;
-    }
-
     public JXLabel getLblIconSaludCombatiente1() {
         return lblIconSaludCombatiente1;
-    }
-
-    public void setLblIconSaludCombatiente1(JXLabel lblIconSaludCombatiente1) {
-        this.lblIconSaludCombatiente1 = lblIconSaludCombatiente1;
     }
 
     public JXLabel getLblIconSaludCombatiente2() {
         return lblIconSaludCombatiente2;
     }
 
-    public void setLblIconSaludCombatiente2(JXLabel lblIconSaludCombatiente2) {
-        this.lblIconSaludCombatiente2 = lblIconSaludCombatiente2;
-    }
-
     public JXLabel getLblIconoEstadoAtaqueCombatiente1() {
         return lblIconoEstadoAtaqueCombatiente1;
-    }
-
-    public void setLblIconoEstadoAtaqueCombatiente1(JXLabel lblIconoEstadoAtaqueCombatiente1) {
-        this.lblIconoEstadoAtaqueCombatiente1 = lblIconoEstadoAtaqueCombatiente1;
     }
 
     public JXLabel getLblIconoEstadoAtaqueCombatiente2() {
         return lblIconoEstadoAtaqueCombatiente2;
     }
 
-    public void setLblIconoEstadoAtaqueCombatiente2(JXLabel lblIconoEstadoAtaqueCombatiente2) {
-        this.lblIconoEstadoAtaqueCombatiente2 = lblIconoEstadoAtaqueCombatiente2;
-    }
-
     public JXLabel getLblIdCombatiente1() {
         return lblIdCombatiente1;
-    }
-
-    public void setLblIdCombatiente1(JXLabel lblIdCombatiente1) {
-        this.lblIdCombatiente1 = lblIdCombatiente1;
     }
 
     public JXLabel getLblIdCombatiente2() {
         return lblIdCombatiente2;
     }
 
-    public void setLblIdCombatiente2(JXLabel lblIdCombatiente2) {
-        this.lblIdCombatiente2 = lblIdCombatiente2;
-    }
-
     public JXLabel getLblImageAvatarCombatiente1() {
         return lblImageAvatarCombatiente1;
-    }
-
-    public void setLblImageAvatarCombatiente1(JXLabel lblImageAvatarCombatiente1) {
-        this.lblImageAvatarCombatiente1 = lblImageAvatarCombatiente1;
     }
 
     public JXLabel getLblImageAvatarCombatiente2() {
         return lblImageAvatarCombatiente2;
     }
 
-    public void setLblImageAvatarCombatiente2(JXLabel lblImageAvatarCombatiente2) {
-        this.lblImageAvatarCombatiente2 = lblImageAvatarCombatiente2;
-    }
-
     public JXLabel getLblNombreCombatiente1() {
         return lblNombreCombatiente1;
-    }
-
-    public void setLblNombreCombatiente1(JXLabel lblNombreCombatiente1) {
-        this.lblNombreCombatiente1 = lblNombreCombatiente1;
     }
 
     public JXLabel getLblNombreCombatiente2() {
         return lblNombreCombatiente2;
     }
 
-    public void setLblNombreCombatiente2(JXLabel lblNombreCombatiente2) {
-        this.lblNombreCombatiente2 = lblNombreCombatiente2;
-    }
-
     public JXLabel getLblPoderCombatiente1() {
         return lblPoderCombatiente1;
-    }
-
-    public void setLblPoderCombatiente1(JXLabel lblPoderCombatiente1) {
-        this.lblPoderCombatiente1 = lblPoderCombatiente1;
     }
 
     public JXLabel getLblPoderCombatiente2() {
         return lblPoderCombatiente2;
     }
 
-    public void setLblPoderCombatiente2(JXLabel lblPoderCombatiente2) {
-        this.lblPoderCombatiente2 = lblPoderCombatiente2;
-    }
-
     public JXLabel getLblSaludCombatiente1() {
         return lblSaludCombatiente1;
-    }
-
-    public void setLblSaludCombatiente1(JXLabel lblSaludCombatiente1) {
-        this.lblSaludCombatiente1 = lblSaludCombatiente1;
     }
 
     public JXLabel getLblSaludCombatiente2() {
         return lblSaludCombatiente2;
     }
 
-    public void setLblSaludCombatiente2(JXLabel lblSaludCombatiente2) {
-        this.lblSaludCombatiente2 = lblSaludCombatiente2;
-    }
-
     public JXLabel getLblSaludHPCombatiente1() {
         return lblSaludHPCombatiente1;
-    }
-
-    public void setLblSaludHPCombatiente1(JXLabel lblSaludHPCombatiente1) {
-        this.lblSaludHPCombatiente1 = lblSaludHPCombatiente1;
     }
 
     public JXLabel getLblSaludHPCombatiente2() {
         return lblSaludHPCombatiente2;
     }
 
-    public void setLblSaludHPCombatiente2(JXLabel lblSaludHPCombatiente2) {
-        this.lblSaludHPCombatiente2 = lblSaludHPCombatiente2;
-    }
-
     public JXLabel getLblTurnoCombate() {
         return lblTurnoCombate;
-    }
-
-    public void setLblTurnoCombate(JXLabel lblTurnoCombate) {
-        this.lblTurnoCombate = lblTurnoCombate;
     }
 
     public JXLabel getLblValoeHabilidad3Combatiente2() {
         return lblValorHabilidad3Combatiente2;
     }
 
-    public void setLblValoeHabilidad3Combatiente2(JXLabel lblValoeHabilidad3Combatiente2) {
-        this.lblValorHabilidad3Combatiente2 = lblValoeHabilidad3Combatiente2;
-    }
-
     public JXLabel getLblValorArmaCombatiente1() {
         return lblValorArmaCombatiente1;
-    }
-
-    public void setLblValorArmaCombatiente1(JXLabel lblValorArmaCombatiente1) {
-        this.lblValorArmaCombatiente1 = lblValorArmaCombatiente1;
     }
 
     public JXLabel getLblValorArmaCombatiente2() {
         return lblValorArmaCombatiente2;
     }
 
-    public void setLblValorArmaCombatiente2(JXLabel lblValorArmaCombatiente2) {
-        this.lblValorArmaCombatiente2 = lblValorArmaCombatiente2;
-    }
-
     public JXLabel getLblValorDefensaCombatiente1() {
         return lblValorDefensaCombatiente1;
-    }
-
-    public void setLblValorDefensaCombatiente1(JXLabel lblValorDefensaCombatiente1) {
-        this.lblValorDefensaCombatiente1 = lblValorDefensaCombatiente1;
     }
 
     public JXLabel getLblValorDefensaCombatiente2() {
         return lblValorDefensaCombatiente2;
     }
 
-    public void setLblValorDefensaCombatiente2(JXLabel lblValorDefensaCombatiente2) {
-        this.lblValorDefensaCombatiente2 = lblValorDefensaCombatiente2;
-    }
-
     public JXLabel getLblValorFuerzaCombatiente1() {
         return lblValorFuerzaCombatiente1;
-    }
-
-    public void setLblValorFuerzaCombatiente1(JXLabel lblValorFuerzaCombatiente1) {
-        this.lblValorFuerzaCombatiente1 = lblValorFuerzaCombatiente1;
     }
 
     public JXLabel getLblValorFuerzaCombatiente2() {
         return lblValorFuerzaCombatiente2;
     }
 
-    public void setLblValorFuerzaCombatiente2(JXLabel lblValorFuerzaCombatiente2) {
-        this.lblValorFuerzaCombatiente2 = lblValorFuerzaCombatiente2;
-    }
-
     public JXLabel getLblValorHabilidad1Combatiente1() {
         return lblValorHabilidad1Combatiente1;
-    }
-
-    public void setLblValorHabilidad1Combatiente1(JXLabel lblValorHabilidad1Combatiente1) {
-        this.lblValorHabilidad1Combatiente1 = lblValorHabilidad1Combatiente1;
     }
 
     public JXLabel getLblValorHabilidad1Combatiente2() {
         return lblValorHabilidad1Combatiente2;
     }
 
-    public void setLblValorHabilidad1Combatiente2(JXLabel lblValorHabilidad1Combatiente2) {
-        this.lblValorHabilidad1Combatiente2 = lblValorHabilidad1Combatiente2;
-    }
-
     public JXLabel getLblValorHabilidad2Combatiente1() {
         return lblValorHabilidad2Combatiente1;
-    }
-
-    public void setLblValorHabilidad2Combatiente1(JXLabel lblValorHabilidad2Combatiente1) {
-        this.lblValorHabilidad2Combatiente1 = lblValorHabilidad2Combatiente1;
     }
 
     public JXLabel getLblValorHabilidad2Combatiente2() {
         return lblValorHabilidad2Combatiente2;
     }
 
-    public void setLblValorHabilidad2Combatiente2(JXLabel lblValorHabilidad2Combatiente2) {
-        this.lblValorHabilidad2Combatiente2 = lblValorHabilidad2Combatiente2;
-    }
-
     public JXLabel getLblValorHabilidad3Combatiente1() {
         return lblValorHabilidad3Combatiente1;
-    }
-
-    public void setLblValorHabilidad3Combatiente1(JXLabel lblValorHabilidad3Combatiente1) {
-        this.lblValorHabilidad3Combatiente1 = lblValorHabilidad3Combatiente1;
     }
 
     public JXLabel getLblValorHabilidad4Combatiente1() {
         return lblValorHabilidad4Combatiente1;
     }
 
-    public void setLblValorHabilidad4Combatiente1(JXLabel lblValorHabilidad4Combatiente1) {
-        this.lblValorHabilidad4Combatiente1 = lblValorHabilidad4Combatiente1;
-    }
-
     public JXLabel getLblValorHabilidad4Combatiente2() {
         return lblValorHabilidad4Combatiente2;
-    }
-
-    public void setLblValorHabilidad4Combatiente2(JXLabel lblValorHabilidad4Combatiente2) {
-        this.lblValorHabilidad4Combatiente2 = lblValorHabilidad4Combatiente2;
     }
 
     public JXLabel getLblValorPoderCombatiente1() {
         return lblValorPoderCombatiente1;
     }
 
-    public void setLblValorPoderCombatiente1(JXLabel lblValorPoderCombatiente1) {
-        this.lblValorPoderCombatiente1 = lblValorPoderCombatiente1;
-    }
-
     public JXLabel getLblValorPoderCombatiente2() {
         return lblValorPoderCombatiente2;
-    }
-
-    public void setLblValorPoderCombatiente2(JXLabel lblValorPoderCombatiente2) {
-        this.lblValorPoderCombatiente2 = lblValorPoderCombatiente2;
     }
 
 }

@@ -14,20 +14,9 @@ public class ImagenUtilidades {
             String ruta,
             int anchoMaximo,
             int altoMaximo) {
-
-        if (ruta == null || ruta.isBlank()) {
-            return null;
-        }
-
+        
         try {
-            BufferedImage imagenOriginal;
-
-            if (ruta.startsWith("http://") || ruta.startsWith("https://")) {
-                URL url = URI.create(ruta).toURL();
-                imagenOriginal = ImageIO.read(url);
-            } else {
-                imagenOriginal = ImageIO.read(new File(ruta));
-            }
+            BufferedImage imagenOriginal = descargarImagen(ruta);
 
             if (imagenOriginal == null) {
                 return null;
@@ -53,8 +42,20 @@ public class ImagenUtilidades {
             return new ImageIcon(imagenEscalada);
 
         } catch (Exception e) {
-            System.err.println("Error al cargar imagen: " + ruta);
-            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public BufferedImage descargarImagen(String ruta) {
+        if (ruta == null || ruta.isBlank()) {
+            return null;
+        }
+        try {
+            if (ruta.startsWith("http://") || ruta.startsWith("https://")) {
+                return ImageIO.read(URI.create(ruta).toURL());
+            }
+            return ImageIO.read(new File(ruta));
+        } catch (Exception e) {
             return null;
         }
     }

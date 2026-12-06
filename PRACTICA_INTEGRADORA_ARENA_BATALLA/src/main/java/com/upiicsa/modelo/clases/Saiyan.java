@@ -2,6 +2,7 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Saiyan extends PersonajeBase {
@@ -112,26 +113,18 @@ public class Saiyan extends PersonajeBase {
     }
 
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("cola", isCola());
-            atributos.put("celulasZ", getCelulasZ());
-            atributos.put("zenkai", getZenkai());
-            atributos.put("ki", getKi());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del saiyan", e);
-        }
+    public PersonajeBase crearCopia() {
+        return new Saiyan(this);
     }
 
     @Override
-    public PersonajeBase crearCopia() {
-        return new Saiyan(this);
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("celulasZ", getCelulasZ());
+        atributos.put("zenkai", getZenkai());
+        atributos.put("ki", getKi());
+        atributos.put("cola", isCola());
+        return atributos;
     }
 
     public boolean isCola() {

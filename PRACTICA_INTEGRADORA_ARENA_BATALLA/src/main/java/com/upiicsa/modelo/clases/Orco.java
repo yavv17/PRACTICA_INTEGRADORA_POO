@@ -2,24 +2,25 @@ package com.upiicsa.modelo.clases;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Orco extends PersonajeBase {
-    
+
     private int colmillos;
     private String tamano;
     private String color;
     private String aditamento;
 
-    public Orco(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen,int colmillos, String tamano, String color, String aditamento) {
+    public Orco(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int colmillos, String tamano, String color, String aditamento) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.colmillos = colmillos;
         this.tamano = tamano;
         this.color = color;
         this.aditamento = aditamento;
     }
-    
-    public Orco(Orco original){
+
+    public Orco(Orco original) {
         super((PersonajeBase) original);
         this.colmillos = original.getColmillos();
         this.tamano = original.getTamano();
@@ -30,7 +31,6 @@ public class Orco extends PersonajeBase {
     public Orco(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
     }
-    
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
@@ -41,12 +41,11 @@ public class Orco extends PersonajeBase {
                 + getArma() + ". "
                 + objetivo.recibirDano(dano);
     }
-    
+
     @Override
     public String getHabilidadEspecial() {
         return "Wagh";
     }
-
 
     @Override
     public String ejecutarHabilidadEspecial(PersonajeBase objetivo) {
@@ -80,35 +79,27 @@ public class Orco extends PersonajeBase {
     public String getTipoClase() {
         return "Orco";
     }
-    
+
     @Override
     public String getEstadisticasClase() {
-        return "Colmillos: " + getColmillos()+ " | Tamaño: " + 
-                getTamano()+ " | Color: " + getColor() 
+        return "Colmillos: " + getColmillos() + " | Tamaño: "
+                + getTamano() + " | Color: " + getColor()
                 + " | Aditamento: " + getAditamento();
     }
-    
+
     @Override
-    public String getAtributosClaseSerializados() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-
-            Map<String, Object> atributos = new HashMap<>();
-            atributos.put("colmillos", getColmillos());
-            atributos.put("tamano", getTamano());
-            atributos.put("color", getColor());
-            atributos.put("aditamento", getAditamento());
-
-            return mapper.writeValueAsString(atributos);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al serializar atributos del orco", e);
-        }
-    }
-    
-    @Override
-    public PersonajeBase crearCopia(){
+    public PersonajeBase crearCopia() {
         return new Orco(this);
+    }
+
+    @Override
+    public Map<String, Object> getAtributosClase() {
+        Map<String, Object> atributos = new LinkedHashMap<>();
+        atributos.put("colmillos", getColmillos());
+        atributos.put("tamano", getTamano());
+        atributos.put("color", getColor());
+        atributos.put("aditamento", getAditamento());
+        return atributos;
     }
 
     public int getColmillos() {
@@ -142,5 +133,5 @@ public class Orco extends PersonajeBase {
     public void setAditamento(String aditamento) {
         this.aditamento = aditamento;
     }
-    
+
 }

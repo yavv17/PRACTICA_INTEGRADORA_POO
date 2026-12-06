@@ -4,6 +4,7 @@ import com.upiicsa.modelo.GestorArenaModelo;
 import com.upiicsa.modelo.clases.HistorialBatalla;
 import com.upiicsa.vista.PanelHistorialBatallas;
 import com.upiicsa.componentes.DialogoCarga;
+import com.upiicsa.excepciones.PersistenciaException;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.time.LocalDate;
@@ -38,10 +39,9 @@ public class PanelHistorialBatallasControlador implements PropertyChangeListener
     }
 
     public void initHistorialBatallas() {
-        limpiarFiltroFecha();
-
         try {
-            
+            limpiarFiltroFecha();
+
             dialogoCarga.cambiarMensaje("Cargando historial de batallas...");
             dialogoCarga.ejecutar(() -> {
                 modelo.cargarCombates();
@@ -50,10 +50,14 @@ public class PanelHistorialBatallasControlador implements PropertyChangeListener
 
             refrescarTabla();
 
-        } catch (Exception ex) {
-
+        } catch (PersistenciaException ex) {
             vista.mostrarError(
                     "Error al cargar el historial de batallas: "
+                    + ex.getMessage()
+            );
+        } catch (Exception ex) {
+            vista.mostrarError(
+                    "Ocurrió un error inesperado al cargar el historial: "
                     + ex.getMessage()
             );
         }
@@ -61,7 +65,7 @@ public class PanelHistorialBatallasControlador implements PropertyChangeListener
 
     private void refrescarTabla() {
         List<HistorialBatalla> batallas = modelo.obtenerCombates();
-        vista.refrescarTabla(batallas, modelo);
+        vista.refrescarTabla(batallas);
         actualizarDatosEstadisticasBatallas();
     }
 
@@ -87,7 +91,7 @@ public class PanelHistorialBatallasControlador implements PropertyChangeListener
             }
         }
 
-        vista.refrescarTabla(batallasFiltradas, modelo);
+        vista.refrescarTabla(batallasFiltradas);
     }
 
     private void actualizarDatosEstadisticasBatallas() {

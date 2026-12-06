@@ -1,5 +1,6 @@
 package com.upiicsa.persistencia;
 
+import com.upiicsa.excepciones.PersistenciaException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -14,10 +15,11 @@ import java.util.Map;
 import java.util.Properties;
 
 public class BatallaHibernateDAO implements BatallaRepositorio {
-    private static final EntityManagerFactory emf =
-            Persistence.createEntityManagerFactory(
-                "ArenaPOOPersistenceUnit",
-                obtenerConfiguracion()
+
+    private static final EntityManagerFactory emf
+            = Persistence.createEntityManagerFactory(
+                    "ArenaPOOPersistenceUnit",
+                    obtenerConfiguracion()
             );
 
     private static Map<String, String> obtenerConfiguracion() {
@@ -25,18 +27,13 @@ public class BatallaHibernateDAO implements BatallaRepositorio {
         Properties propiedades = new Properties();
 
         try {
-            FileInputStream archivo =
-                    new FileInputStream("db.properties");
+            FileInputStream archivo
+                    = new FileInputStream("db.properties");
 
             propiedades.load(archivo);
             archivo.close();
 
             Map<String, String> configuracion = new HashMap<>();
-
-            configuracion.put(
-                    "jakarta.persistence.jdbc.driver",
-                    propiedades.getProperty("db.driver")
-            );
 
             configuracion.put(
                     "jakarta.persistence.jdbc.url",
@@ -59,38 +56,55 @@ public class BatallaHibernateDAO implements BatallaRepositorio {
             throw new RuntimeException(ex);
         }
     }
-    
+
     @Override
-    public void registrarBatalla(HistorialBatalla batalla) {
+    public void registrarBatalla(HistorialBatalla batalla) throws PersistenciaException {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
-            // TODO: Persistir el objeto 'batalla' usando em.persist(...)
             em.persist(batalla);
             em.getTransaction().commit();
-        } catch (Exception ex) {
+        } catch (RuntimeException ex) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            throw ex;
+            throw new PersistenciaException(
+                    "No se pudo registrar la batalla.",
+                    ex
+            );
         } finally {
             em.close();
         }
     }
 
     @Override
-    public List<HistorialBatalla> obtenerHistorial() {
+    public List<HistorialBatalla> obtenerHistorial()
+            throws PersistenciaException {
+
         EntityManager em = emf.createEntityManager();
+
         try {
-            // TODO: Escribir la consulta JPQL sobre la entidad HistorialBatalla ordenada por fechaRegistro DESC
-            return em.createQuery("SELECT h FROM HistorialBatalla h ORDER BY h.fechaRegistro DESC", HistorialBatalla.class).getResultList();
+            return em.createQuery(
+                    "SELECT h FROM HistorialBatalla h "
+                    + "ORDER BY h.fechaRegistro DESC",
+                    HistorialBatalla.class
+            ).getResultList();
+
+        } catch (RuntimeException ex) {
+
+            throw new PersistenciaException(
+                    "No se pudo consultar el historial de batallas",
+                    ex
+            );
+
         } finally {
             em.close();
         }
     }
-    
+
     @Override
-    public List<HistorialBatalla> obtenerHistorialFecha(LocalDate fecha) {
+    public List<HistorialBatalla> obtenerHistorialFecha(LocalDate fecha)
+            throws PersistenciaException {
 
         EntityManager em = emf.createEntityManager();
 
@@ -105,9 +119,16 @@ public class BatallaHibernateDAO implements BatallaRepositorio {
                     + "ORDER BY b.fechaRegistro DESC",
                     HistorialBatalla.class
             )
-            .setParameter("inicio", inicio)
-            .setParameter("fin", fin)
-            .getResultList();
+                    .setParameter("inicio", inicio)
+                    .setParameter("fin", fin)
+                    .getResultList();
+
+        } catch (RuntimeException ex) {
+
+            throw new PersistenciaException(
+                    "No se pudo consultar el historial para la fecha seleccionada",
+                    ex
+            );
 
         } finally {
             em.close();
