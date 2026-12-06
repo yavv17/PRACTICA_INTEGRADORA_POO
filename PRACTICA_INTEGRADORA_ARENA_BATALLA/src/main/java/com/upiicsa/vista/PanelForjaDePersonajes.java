@@ -91,7 +91,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
     public String abrirSelectorImagen() {
         JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new FileNameExtensionFilter("Imágenes (PNG, JPG)", "png", "jpg",
+        chooser.setFileFilter(new FileNameExtensionFilter("Imagenes (PNG, JPG)", "png", "jpg",
                 "jpeg"));
         if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             File archivo = chooser.getSelectedFile();
@@ -173,7 +173,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         JOptionPane.showMessageDialog(
                 this,
                 mensaje,
-                "Validación",
+                "Validacion",
                 JOptionPane.WARNING_MESSAGE
         );
     }
@@ -293,7 +293,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     public String obtenerIdEnPunto(Point punto) {
         int fila = TableRegistroCombatientes.rowAtPoint(punto);
         if (fila == -1) {
-            return null; // se hizo clic en un espacio vacío de la tabla
+            return null; 
         }
         int filaModelo = TableRegistroCombatientes.convertRowIndexToModel(fila);
         return modeloTabla.getValueAt(filaModelo, 0).toString();
@@ -1306,17 +1306,14 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
                 Boolean.FALSE
         );
 
-        // Colores generales
         Color colorFondo = new Color(7, 14, 32);
         Color colorSeleccion = new Color(28, 45, 65);
         Color colorTexto = Color.WHITE;
 
-        // Fuente general
         TableRegistroCombatientes.setFont(
                 new Font("Sora", Font.PLAIN, 12)
         );
 
-        // Apariencia de las filas
         TableRegistroCombatientes.setBackground(colorFondo);
         TableRegistroCombatientes.setForeground(colorTexto);
 
@@ -1325,23 +1322,19 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
         TableRegistroCombatientes.setRowHeight(32);
 
-        // Selección de filas completas
         TableRegistroCombatientes.setRowSelectionAllowed(true);
         TableRegistroCombatientes.setColumnSelectionAllowed(false);
         TableRegistroCombatientes.setCellSelectionEnabled(false);
 
-        // Evitar redistribución automática de anchos
         TableRegistroCombatientes.setAutoResizeMode(
                 JTable.AUTO_RESIZE_OFF
         );
 
-        // Sin cuadrícula
         TableRegistroCombatientes.setShowGrid(false);
         TableRegistroCombatientes.setIntercellSpacing(
                 new java.awt.Dimension(0, 0)
         );
 
-        // Encabezado
         TableRegistroCombatientes.getTableHeader().setFont(
                 new Font("Sora", Font.BOLD, 12)
         );
@@ -1357,15 +1350,15 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         TableRegistroCombatientes.getTableHeader().setReorderingAllowed(false);
 
         int[] alineaciones = {
-            SwingConstants.CENTER, // ID
-            SwingConstants.LEFT, // Nombre
-            SwingConstants.LEFT, // Clase
-            SwingConstants.CENTER, // Vida
-            SwingConstants.CENTER, // Fuerza
-            SwingConstants.CENTER, // Poder
-            SwingConstants.CENTER, // Defensa
-            SwingConstants.LEFT, // Arma
-            SwingConstants.LEFT // Habilidad
+            SwingConstants.CENTER, 
+            SwingConstants.LEFT, 
+            SwingConstants.LEFT, 
+            SwingConstants.CENTER, 
+            SwingConstants.CENTER,
+            SwingConstants.CENTER,
+            SwingConstants.CENTER, 
+            SwingConstants.LEFT, 
+            SwingConstants.LEFT 
         };
 
         for (int i = 0; i < alineaciones.length; i++) {

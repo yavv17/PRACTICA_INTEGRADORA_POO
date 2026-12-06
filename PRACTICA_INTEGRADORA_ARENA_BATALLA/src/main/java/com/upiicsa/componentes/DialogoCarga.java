@@ -43,7 +43,7 @@ public class DialogoCarga extends JDialog {
         getContentPane().setBackground(COLOR_FONDO);
         getContentPane().setLayout(new BorderLayout());
 
-        setPreferredSize(new Dimension(370, 145));
+        setPreferredSize(new Dimension(480, 240));
     }
 
     private void configurarComponentes() {
@@ -55,12 +55,10 @@ public class DialogoCarga extends JDialog {
                 BorderFactory.createEmptyBorder(25, 30, 25, 30)
         );
 
-        // Indicador animado
         indicadorCarga.setPreferredSize(new Dimension(55, 55));
         indicadorCarga.setBusy(true);
         indicadorCarga.setOpaque(false);
 
-        // Mensaje
         lblMensaje.setForeground(COLOR_TEXTO);
         lblMensaje.setFont(
                 new Font("Sora", Font.BOLD, 15)
@@ -80,7 +78,7 @@ public class DialogoCarga extends JDialog {
 
         if (!SwingUtilities.isEventDispatchThread()) {
             throw new IllegalStateException(
-                    "El diálogo debe ejecutarse desde el hilo EDT."
+                    "El dialogo debe ejecutarse desde el hilo EDT."
             );
         }
         
@@ -100,10 +98,8 @@ public class DialogoCarga extends JDialog {
             }
         };
 
-        // Iniciar el trabajo en segundo plano
         SwingUtilities.invokeLater(trabajador::execute);
 
-        // Mostrar el diálogo modal
         setVisible(true);
 
         try {

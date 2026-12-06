@@ -116,7 +116,7 @@ public final class EstiloPersonaje {
 
     public static String valorLegible(Object valor) {
         if (valor instanceof Boolean) {
-            return (Boolean) valor ? "Sí" : "No";
+            return (Boolean) valor ? "Si" : "No";
         }
         return String.valueOf(valor);
     }

@@ -290,8 +290,8 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
             TextPaneBitacora.setCaretPosition(documento.getLength());
 
-        } catch (BadLocationException e) {
-            mostrarError(e.getMessage());
+        } catch (BadLocationException ex) {
+            mostrarError(ex.getMessage());
         }
     }
 
@@ -335,7 +335,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         JOptionPane.showMessageDialog(
                 this,
                 mensaje,
-                "Validación",
+                "Validacion",
                 JOptionPane.WARNING_MESSAGE
         );
     }
@@ -344,12 +344,10 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             boolean combateEnCurso,
             boolean turnoCombatiente1) {
 
-        // Combatiente 1
         BtnAtacarCombatiente1.setEnabled(combateEnCurso && turnoCombatiente1);
         BtnHabilidadEspecialCombatiente1.setEnabled(combateEnCurso && turnoCombatiente1);
         BtnIntercambiarArmaCombatiente1.setEnabled(combateEnCurso && turnoCombatiente1);
 
-        // Combatiente 2
         BtnAtacarCombatiente2.setEnabled(combateEnCurso && !turnoCombatiente1);
         BtnHabilidadEspecialCombatiente2.setEnabled(combateEnCurso && !turnoCombatiente1);
         BtnIntercambiarArmaCombatiente2.setEnabled(combateEnCurso && !turnoCombatiente1);
@@ -481,7 +479,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 personaje.getTipoClase().toUpperCase()
         );
 
-        // Obtener nombre de la habilidad y separar las palabras
         String habilidad = personaje.getHabilidadEspecial();
 
         String textoHTML = "<html><center>";
@@ -2214,14 +2211,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     private org.jdesktop.swingx.JXLabel lblValorPoderCombatiente1;
     private org.jdesktop.swingx.JXLabel lblValorPoderCombatiente2;
     // End of variables declaration//GEN-END:variables
-
-    public JProgressBar getBarraVidaCombatiente1() {
-        return BarraVidaCombatiente1;
-    }
-
-    public JProgressBar getBarraVidaCombatiente2() {
-        return BarraVidaCombatiente2;
-    }
 
     public JXButton getBtnAtacarCombatiente1() {
         return BtnAtacarCombatiente1;

@@ -53,7 +53,7 @@ public class Stand extends PersonajeBase {
             objetivo.recibirDano(danoGolpe);
         }
         int total = vidaAntes - objetivo.getVida();
-        return getNombre() + " y " + getUsuario() + " gritan ¡" + getFrase() + "! Ráfaga de 3 golpes: "
+        return getNombre() + " y " + getUsuario() + " gritan ¡" + getFrase() + "! Rafaga de 3 golpes: "
                 + objetivo.getNombre() + " recibe " + total + " pts de daño (HP: "
                 + objetivo.getVida() + "/" + objetivo.getVidaMaxima() + ")";
     }

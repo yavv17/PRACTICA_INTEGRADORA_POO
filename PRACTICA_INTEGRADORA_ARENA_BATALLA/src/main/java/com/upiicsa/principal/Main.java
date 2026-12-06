@@ -57,7 +57,7 @@ public class Main {
             } catch (Exception | ExceptionInInitializerError ex) {
                 Throwable causa = (ex.getCause() != null) ? ex.getCause() : ex;
                 JOptionPane.showMessageDialog(null,
-                        "No se pudo iniciar la aplicación. Revisa tu conexión a internet.\n" + causa,
+                        "No se pudo iniciar la aplicacion. Revisa tu conexion a internet.\n" + causa,
                         "Error al iniciar", JOptionPane.ERROR_MESSAGE);
             }
         });

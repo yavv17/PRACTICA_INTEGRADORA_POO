@@ -46,7 +46,7 @@ public class Barbaro extends PersonajeBase {
     public String furiaDobleArma(PersonajeBase objetivo) {
         int costo = 10;
         if (getEstamina() < costo) {
-            return getNombre() + " está demasiado agotado (estamina " + getEstamina() + ").";
+            return getNombre() + " esta demasiado agotado (estamina " + getEstamina() + ").";
         }
         setEstamina(getEstamina() - costo);
         setDefensa(getDefensa() - getDefensa() / 4);

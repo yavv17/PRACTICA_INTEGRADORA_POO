@@ -49,7 +49,6 @@ public class PersonajeDAO implements PersonajeRepositorio {
 
         try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                // TODO: Invocar reconstruirSubclase(rs) y agregar el objeto a 'lista'
                 PersonajeBase nuevo = reconstruirSubclase(rs);
                 lista.add(nuevo);
             }
@@ -85,7 +84,6 @@ public class PersonajeDAO implements PersonajeRepositorio {
         String sql = "UPDATE personajes SET nombre=?, tipo_clase=?, vida=?, vida_maxima=?,"
                 + "fuerza=?, poder=?,defensa=?, arma=?, ruta_imagen=?,"
                 + "atributos_extra=? WHERE id=?";
-        // TODO: Implementar PreparedStatement y retornar ps.executeUpdate() > 0
 
         try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -110,7 +108,6 @@ public class PersonajeDAO implements PersonajeRepositorio {
     @Override
     public boolean eliminar(String id) throws PersistenciaException {
         String sql = "DELETE FROM personajes WHERE id = ?";
-        // TODO: Implementar PreparedStatement y retornar ps.executeUpdate() > 0
         try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, id);
 
@@ -125,9 +122,8 @@ public class PersonajeDAO implements PersonajeRepositorio {
             String id2, String armaNueva2) throws PersistenciaException {
         String sql = "UPDATE personajes SET arma = ? WHERE id = ?";
         try (Connection con = ConexionBD.obtenerConexion()) {
-            con.setAutoCommit(false); // Inicia unidad atómica
+            con.setAutoCommit(false);
             try (PreparedStatement ps = con.prepareStatement(sql)) {
-                // TODO: Ejecutar el UPDATE para id1 y luego para id2; confirmar con con.commit()
                 ps.setString(1, armaNueva1);
                 ps.setString(2, id1);
 
@@ -148,7 +144,7 @@ public class PersonajeDAO implements PersonajeRepositorio {
 
                 con.commit();
             } catch (SQLException ex) {
-                con.rollback(); // Revierte ambos cambios ante cualquier error
+                con.rollback();
                 throw ex;
             }
         } catch (SQLException ex) {

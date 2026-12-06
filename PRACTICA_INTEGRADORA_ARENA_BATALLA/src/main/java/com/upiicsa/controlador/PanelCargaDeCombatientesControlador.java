@@ -77,7 +77,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         Object fuente = e.getSource();
-        String mensajeExito = "";
         try {
             if (fuente == vista.getBtnAtacarCombatiente1()) {
                 ejecutarAccionCombate(true, true);
@@ -98,9 +97,8 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                     modelo.agregarCombate(batallaActual);
                     return null;
                 });
-                mensajeExito = "La batalla se guardo correctamente";
                 vista.habilitarRegistroBatalla(false);
-                vista.mostrarMensaje(mensajeExito);
+                vista.mostrarMensaje("Batalla guardada correctamente en el historial.");
             } else if (fuente == vista.getBtnIntercambiarArmaCombatiente1()
                     || fuente == vista.getBtnIntercambiarArmaCombatiente2()) {
 
@@ -306,13 +304,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             PersonajeBase ganador,
             int turnosTotales) {
 
-        if (ganador == null) {
-            return "Combate entre " + combatiente1.getNombre()
-                    + " y " + combatiente2.getNombre()
-                    + ". Resultado: empate. Duracion: "
-                    + turnosTotales + " turnos.";
-        }
-
         PersonajeBase perdedor = (ganador == combatiente1)
                 ? combatiente2
                 : combatiente1;
@@ -341,7 +332,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 "Intercambiando armas..."
         );
 
-        // Intercambiar armas en el modelo y en la BD
         dialogoCarga.ejecutar(() -> {
             modelo.intercambiarArmas();
             return null;
@@ -356,10 +346,8 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
 
         registrarEntradaBitacora(nTurno, TipoEntradaBitacora.INTERCAMBIO, mensaje);
 
-        // Consumir turno
         nTurno++;
 
-        // Ceder turno
         turnoCombatiente1 = !turnoCombatiente1;
 
         actualizarAccionesCombatienteTurno();

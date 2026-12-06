@@ -65,7 +65,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
                     if (ValidadorPersonaje.esImagenValida(ruta)) {
                         rutaAvatarActual = ruta;
                     } else {
-                        vista.mostrarAdvertencia("La imagen seleccionada no es valida.");
+                        vista.mostrarAdvertencia("La imagen seleccionada no es valida. Usa un archivo PNG o JPG.");
                     }
                 }
 
@@ -98,10 +98,9 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
         } catch (NumberFormatException ex) {
 
-            vista.mostrarError(
-                    "Error numérico: Verifica que los campos no estén vacíos."
+            vista.mostrarAdvertencia(
+                    "Revisa los campos numericos: no pueden estar vacios ni contener letras."
             );
-
         } catch (PersonajeException ex) {
             vista.mostrarAdvertencia(ex.getMessage());
         } catch (IllegalArgumentException ex) {
@@ -154,7 +153,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         String id = asignarID();
 
         if (!actualizar && modelo.buscarPorId(id) != null) {
-            throw new PersonajeException("Ya existe un combatiente con ID " + id);
+            throw new PersonajeException("Ya existe un combatiente con ID " + id + ".");
         }
 
         String nombre = vista.obtenerNombreCapturado();
@@ -187,7 +186,6 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
             String ruta = obtenerRutaImagen(clase, id, actualizar);
 
-            // Subir avatar si se seleccionó una imagen local.
             String urlImagen = subirAvatar(id);
 
             if (urlImagen != null && !urlImagen.isBlank()) {
@@ -199,12 +197,11 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
                     && !rutaAvatarActual.startsWith("http://")
                     && !rutaAvatarActual.startsWith("https://")) {
 
-                throw new IllegalArgumentException(
-                        "No fue posible subir la imagen a ImageKit."
+                throw new IllegalStateException(
+                        "No se pudo subir la imagen. Revisa tu conexion a internet."
                 );
             }
 
-            // Construir el personaje.
             PersonajeBase personaje = crearInstanciaSegunClase(
                     clase,
                     id,
@@ -219,7 +216,6 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
                     habilidadBooleana
             );
 
-            // Guardar o actualizar.
             if (actualizar) {
                 return modelo.actualizar(personaje);
             } else {
@@ -230,9 +226,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
         if (resultado == null) {
 
-            vista.mostrarError(
-                    "Error: El ID " + id
-                    + " no se encuentra dentro de la lista."
+            vista.mostrarAdvertencia(
+                    "No existe ningun combatiente con el ID " + id + "."
             );
 
             return;
@@ -242,8 +237,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
             vista.mostrarMensaje(
                     actualizar
-                            ? "Combatiente actualizado exitosamente."
-                            : "Combatiente guardado exitosamente."
+                            ? "Combatiente actualizado correctamente."
+                            : "Combatiente guardado correctamente."
             );
 
             filtrarPorClase();
@@ -253,8 +248,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
             vista.mostrarError(
                     actualizar
-                            ? "No fue posible actualizar el combatiente."
-                            : "No fue posible guardar el combatiente."
+                            ? "No se pudo actualizar el combatiente."
+                            : "No se pudo guardar el combatiente."
             );
         }
     }
@@ -264,10 +259,10 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         PersonajeBase personaje = modelo.buscarPorId(id);
 
         if (personaje == null) {
-            vista.mostrarError("Error: El ID " + id + " no se encuentra dentro de la lista.");
+            vista.mostrarAdvertencia("No existe ningun combatiente con el ID " + id + ".");
             return;
         }
-        if (!vista.confirmar("¿Seguro que quieres eliminar a " + personaje.getNombre() + " (" + id + ")?\nEsta acción no se puede deshacer.")) {
+        if (!vista.confirmar("¿Seguro que quieres eliminar a " + personaje.getNombre() + " (" + id + ")?\nEsta accion no se puede deshacer.")) {
             return;
         }
 
@@ -280,7 +275,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         if (eliminado) {
 
             vista.mostrarMensaje(
-                    "Combatiente eliminado exitosamente."
+                    "Combatiente eliminado correctamente."
             );
 
             filtrarPorClase();
@@ -289,10 +284,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
         } else {
 
-            vista.mostrarError(
-                    "Error: El ID " + id
-                    + " no se encuentra dentro de la lista."
-            );
+            vista.mostrarAdvertencia("No existe ningun combatiente con el ID " + id + ".");
+
         }
     }
 
@@ -314,7 +307,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         } catch (Exception ex) {
 
             vista.mostrarError(
-                    "Error al cargar los personajes: " + ex.getMessage()
+                    "No se pudieron cargar los combatientes: " + ex.getMessage()
             );
         }
     }
@@ -329,8 +322,8 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         );
 
         if (personaje == null) {
-            vista.mostrarError(
-                    "No se encontró ningún combatiente con el ID " + id
+            vista.mostrarAdvertencia(
+                    "No existe ningun combatiente con el ID " + id + "."
             );
 
             return;
@@ -354,7 +347,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         if (!ValidadorPersonaje.esIdValido(id)) {
 
             throw new PersonajeException(
-                    "Formato de ID invalido. Utiliza PER-000."
+                    "El ID debe tener el formato PER-000 (por ejemplo, PER-001)."
             );
         }
 
@@ -521,7 +514,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
             String arma) {
 
         if (!ValidadorPersonaje.esNombreValido(nombre)) {
-            throw new PersonajeException("Nombre invalido.");
+            throw new PersonajeException("El nombre debe empezar con mayuscula y tener de 3 a 25 caracteres (letras, numeros y espacios).");
         }
 
         ValidadorPersonaje.validarEstadisticas(

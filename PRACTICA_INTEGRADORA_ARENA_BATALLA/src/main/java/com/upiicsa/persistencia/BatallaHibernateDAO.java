@@ -8,8 +8,6 @@ import java.util.List;
 import com.upiicsa.modelo.clases.HistorialBatalla;
 import com.upiicsa.modelo.repositorio.BatallaRepositorio;
 import java.io.FileInputStream;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;

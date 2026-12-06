@@ -50,7 +50,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(
                 this,
                 mensaje,
-                "Validación",
+                "Validacion",
                 JOptionPane.WARNING_MESSAGE
         );
     }
@@ -92,19 +92,15 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         Color textoSeleccionado = new Color(0, 66, 79);
         Color fondoNormal = new Color(11, 19, 38);
 
-        // Pestaña seleccionada
         UIManager.put("TabbedPane.selectedBackground", fondoSeleccionado);
         UIManager.put("TabbedPane.selectedForeground", textoSeleccionado);
 
-        // Pestaña seleccionada con foco
         UIManager.put("TabbedPane.focusColor", fondoSeleccionado);
         UIManager.put("TabbedPane.focusForeground", textoSeleccionado);
 
-        // Cursor encima de cualquier pestaña
         UIManager.put("TabbedPane.hoverColor", fondoSeleccionado);
         UIManager.put("TabbedPane.hoverForeground", textoSeleccionado);
 
-        // Pestañas normales
         UIManager.put("TabbedPane.background", fondoNormal);
     }
 

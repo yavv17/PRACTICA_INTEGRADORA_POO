@@ -23,9 +23,9 @@ public class ConexionBD {
 
             propiedades.load(entrada);
 
-        } catch (IOException e) {
+        } catch (IOException ex) {
             throw new SQLException(
-                "No se pudo cargar db.properties", e
+                "No se pudo cargar db.properties", ex
             );
         }
 

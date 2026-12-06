@@ -35,7 +35,7 @@ public class ImagenUtilidades {
                 return ImageIO.read(URI.create(ruta).toURL());
             }
             return ImageIO.read(new File(ruta));
-        } catch (Exception e) {
+        } catch (Exception ex) {
             return null;
         }
     }

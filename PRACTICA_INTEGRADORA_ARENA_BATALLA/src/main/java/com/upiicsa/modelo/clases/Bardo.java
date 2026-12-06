@@ -28,7 +28,7 @@ public class Bardo extends PersonajeBase {
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getPoder() + getFuerza() / 2 + getInspiracion() / 4 + getVelocidadAtaque() * 3;
-        return getNombre() + " toca una melodía ofensiva (velocidad " + getVelocidadAtaque() + "). "
+        return getNombre() + " toca una melodia ofensiva (velocidad " + getVelocidadAtaque() + "). "
                 + objetivo.recibirDano(dano);
     }
 
@@ -49,7 +49,7 @@ public class Bardo extends PersonajeBase {
         setVelocidadAtaque(Math.min(RangoEstadistica.VELOCIDAD_ATAQUE.getMaximo(), getVelocidadAtaque() + 2));
 
         int dano = (getPoder() + getFuerza() / 2) * 7 / 10 + getInspiracion() / 2;
-        return getNombre() + " toca una melodía inspiradora: recupera " + (getVida() - vidaAnterior)
+        return getNombre() + " toca una melodia inspiradora: recupera " + (getVida() - vidaAnterior)
                 + " de vida y su velocidad sube a " + getVelocidadAtaque() + ". " + objetivo.recibirDano(dano);
     }
 

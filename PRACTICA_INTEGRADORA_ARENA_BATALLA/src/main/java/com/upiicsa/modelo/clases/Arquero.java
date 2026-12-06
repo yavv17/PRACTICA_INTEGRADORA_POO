@@ -45,7 +45,7 @@ public class Arquero extends PersonajeBase {
 
     public String disparoPerforante(PersonajeBase objetivo) {
         if (getCantidadMunicion() < 1) {
-            return getNombre() + " no tiene munición de " + getMunicion() + " para el disparo perforante.";
+            return getNombre() + " no tiene municion de " + getMunicion() + " para el disparo perforante.";
         }
 
         setCantidadMunicion(getCantidadMunicion() - 1);

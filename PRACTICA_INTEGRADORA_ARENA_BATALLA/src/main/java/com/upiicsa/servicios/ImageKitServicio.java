@@ -30,7 +30,7 @@ public class ImageKitServicio {
         FileUploadResponse respuesta = cliente.files().upload(parametros);
 
         return respuesta.url().orElseThrow(
-                () -> new RuntimeException("ImageKit no devolvió una URL")
+                () -> new RuntimeException("ImageKit no devolvio una URL")
         );
     }
     

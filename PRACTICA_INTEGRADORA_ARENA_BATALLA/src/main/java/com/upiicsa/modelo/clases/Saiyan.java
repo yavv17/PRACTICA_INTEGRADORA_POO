@@ -34,7 +34,7 @@ public class Saiyan extends PersonajeBase {
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getFuerza() + getPoder() / 2 + getKi() / 40;
-        return getNombre() + " lanza un ataque de energía Saiyan. " + objetivo.recibirDano(dano);
+        return getNombre() + " lanza un ataque de energia Saiyan. " + objetivo.recibirDano(dano);
     }
 
     @Override

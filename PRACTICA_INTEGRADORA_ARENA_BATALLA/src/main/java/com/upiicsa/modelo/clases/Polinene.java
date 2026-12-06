@@ -39,7 +39,7 @@ public class Polinene extends PersonajeBase {
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
         int dano = getPoder() + getFuerza() / 2 + getInteligencia() / 4;
-        return getNombre() + " ejecuta un ataque estratégico IPN. " + objetivo.recibirDano(dano);
+        return getNombre() + " ejecuta un ataque estrategico IPN. " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class Polinene extends PersonajeBase {
         }
         if (!isTamear()) {
             setTamear(true);
-            return getNombre() + " estudia y tamea a su burrito; el ataque estará listo en su próximo turno.";
+            return getNombre() + " estudia y tamea a su burrito; el ataque estara listo en su proximo turno.";
         }
 
         setTamear(false);

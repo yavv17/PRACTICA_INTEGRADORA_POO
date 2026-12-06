@@ -57,7 +57,7 @@ public class PanelHistorialBatallasControlador implements PropertyChangeListener
             );
         } catch (Exception ex) {
             vista.mostrarError(
-                    "Ocurrió un error inesperado al cargar el historial: "
+                    "Ocurrio un error inesperado al cargar el historial: "
                     + ex.getMessage()
             );
         }
@@ -97,10 +97,8 @@ public class PanelHistorialBatallasControlador implements PropertyChangeListener
     private void actualizarDatosEstadisticasBatallas() {
         List<HistorialBatalla> batallas = modelo.obtenerCombates();
 
-        // Total de batallas registradas.
         vista.actualizarTotalBatallas(batallas.size());
 
-        // Buscar la batalla con mayor cantidad de turnos.
         HistorialBatalla batallaMasLarga = null;
 
         for (HistorialBatalla batalla : batallas) {

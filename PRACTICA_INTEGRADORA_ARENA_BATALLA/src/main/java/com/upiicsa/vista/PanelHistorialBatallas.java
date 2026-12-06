@@ -102,7 +102,7 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         JOptionPane.showMessageDialog(
                 this,
                 mensaje,
-                "Validación",
+                "Validacion",
                 JOptionPane.WARNING_MESSAGE
         );
     }
@@ -426,10 +426,8 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         header.setOpaque(true);
         header.setReorderingAllowed(false);
 
-        // Eliminar bordes del encabezado
         header.setBorder(BorderFactory.createEmptyBorder());
 
-        // Eliminar el borde del renderizador de cada encabezado
         for (int i = 0; i < header.getColumnModel().getColumnCount(); i++) {
 
             header.getColumnModel().getColumn(i)
@@ -453,26 +451,20 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         TableBitacora.setColumnControlVisible(false);
         TableBitacora.setIntercellSpacing(new Dimension(0, 0));
 
-        // Quitar bordes de la tabla
         TableBitacora.setBorder(BorderFactory.createEmptyBorder());
 
-        // Desactivar líneas divisorias
         TableBitacora.setShowHorizontalLines(false);
         TableBitacora.setShowVerticalLines(false);
 
-        // Quitar borde del encabezado
         TableBitacora.getTableHeader().setBorder(
                 BorderFactory.createEmptyBorder()
         );
 
-        // Desactivar separadores del encabezado
         TableBitacora.getTableHeader().setResizingAllowed(false);
 
-        // Colores base
         TableBitacora.setBackground(new Color(15, 23, 42));
         TableBitacora.setForeground(new Color(110, 146, 151));
 
-        // Colores alternados
         TableBitacora.setHighlighters(
                 new ColorHighlighter(
                         HighlightPredicate.EVEN,
@@ -486,7 +478,6 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
                 )
         );
 
-        // Quitar borde del JScrollPane
         ScrollPaneTablaBitacora.setBorder(
                 BorderFactory.createEmptyBorder()
         );
@@ -521,14 +512,11 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
     }
 
     private void configurarPanelHoy() {
-
-        // Obtener el panel inferior
         JPanel panelHoy = DatePickerFiltroFecha.getLinkPanel();
 
         panelHoy.setBackground(new Color(28, 36, 55));
         panelHoy.setOpaque(true);
 
-        // Personalizar sus componentes
         for (Component componente : panelHoy.getComponents()) {
 
             if (componente instanceof JLabel etiqueta) {
@@ -547,33 +535,25 @@ public class PanelHistorialBatallas extends org.jdesktop.swingx.JXPanel {
         JXMonthView calendario
                 = DatePickerFiltroFecha.getMonthView();
 
-        // Espaciado de las celdas
         calendario.setBoxPaddingX(8);
         calendario.setBoxPaddingY(8);
 
-        // Fondo general
         calendario.setBackground(new Color(15, 23, 42));
         calendario.setForeground(new Color(226, 232, 240));
 
-        // Encabezado del mes
         calendario.setMonthStringBackground(new Color(28, 36, 55));
         calendario.setMonthStringForeground(new Color(110, 146, 151));
 
-        // Días de la semana
         calendario.setDaysOfTheWeekForeground(
                 new Color(110, 146, 151)
         );
 
-        // Día seleccionado
         calendario.setSelectionBackground(new Color(37, 99, 235));
         calendario.setSelectionForeground(Color.WHITE);
 
-        // Día actual
         calendario.setTodayBackground(new Color(56, 189, 248));
 
-        // Espaciado
         calendario.setBoxPaddingY(5);
-
     }
 
     private void configurarRenderizadores() {

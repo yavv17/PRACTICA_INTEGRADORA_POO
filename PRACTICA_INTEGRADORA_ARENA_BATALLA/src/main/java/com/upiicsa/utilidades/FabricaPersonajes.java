@@ -142,7 +142,7 @@ public class FabricaPersonajes {
 
         if (valor == null) {
             throw new IllegalArgumentException(
-                    "Falta el atributo numérico: " + clave
+                    "Falta el atributo numerico: " + clave
             );
         }
         return ((Number) valor).intValue();

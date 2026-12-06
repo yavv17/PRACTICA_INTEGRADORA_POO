@@ -29,7 +29,6 @@ public class HistorialBatalla {
     @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;
 
-    // Constructor vacío obligatorio para Hibernate (instanciación por reflexión)
     public HistorialBatalla() {}
 
     public HistorialBatalla(String idGanador, String nombreGanador, String nombrePerdedor, int turnosTotales, String resumenCombate) {

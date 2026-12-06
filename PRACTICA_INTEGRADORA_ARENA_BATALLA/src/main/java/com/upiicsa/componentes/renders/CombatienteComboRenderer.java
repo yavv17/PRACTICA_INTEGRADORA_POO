@@ -39,45 +39,37 @@ public class CombatienteComboRenderer
 
         if (personaje != null) {
 
-            // Primera fila: ID y nombre
             lblIdentificacion.setText(
                     personaje.getId() + "    " + personaje.getNombre()
             );
 
-            // Segunda fila: clase
             lblClase.setText(
                     "Clase: " + personaje.getTipoClase()
             );
         }
 
-        // Estilo de ID y nombre
         lblIdentificacion.setForeground(COLOR_TEXTO);
         lblIdentificacion.setFont(
                 new Font("Sora", Font.BOLD, 14)
         );
 
-        // Estilo de clase
         lblClase.setForeground(colorClase);
         lblClase.setFont(
                 new Font("Sora", Font.PLAIN, 11)
         );
 
-        // Fondo de ambos labels
         lblIdentificacion.setBackground(COLOR_FONDO);
         lblClase.setBackground(COLOR_FONDO);
 
         lblIdentificacion.setOpaque(true);
         lblClase.setOpaque(true);
 
-        // Agregar las dos filas
         panel.add(lblIdentificacion, BorderLayout.NORTH);
         panel.add(lblClase, BorderLayout.SOUTH);
 
-        // Fondo general
         panel.setBackground(COLOR_FONDO);
         panel.setOpaque(true);
 
-        // Resaltar elemento seleccionado
         if (isSelected) {
             panel.setBorder(
                     BorderFactory.createCompoundBorder(

@@ -57,7 +57,6 @@ public class RenderizadorTablaCombatientes extends DefaultTableCellRenderer {
 
         if (columnaModelo == 2) {
 
-            // El color depende de la clase de ESTA fila.
             setForeground(obtenerColorClase(valor));
 
         } else if (seleccionado && columnaModelo == 0) {
