@@ -1,7 +1,6 @@
 package com.upiicsa.vista;
 
 import com.upiicsa.modelo.clases.HistorialBatalla;
-import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.componentes.renders.BatallaCellRender;
 import java.awt.Color;
 import java.awt.Component;

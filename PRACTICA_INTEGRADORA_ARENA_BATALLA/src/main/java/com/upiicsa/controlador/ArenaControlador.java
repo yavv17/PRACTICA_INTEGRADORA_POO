@@ -6,7 +6,6 @@ import com.upiicsa.vista.ArenaBatallaVista;
 import com.upiicsa.componentes.DialogoCarga;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import java.io.IOException;
 
 public class ArenaControlador implements ChangeListener {
 
