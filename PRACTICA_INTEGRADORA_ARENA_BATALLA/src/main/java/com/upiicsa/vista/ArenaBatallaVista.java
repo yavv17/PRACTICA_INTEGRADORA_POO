@@ -1,5 +1,6 @@
 package com.upiicsa.vista;
 
+import com.upiicsa.componentes.DialogoCarga;
 import javax.swing.*;
 import java.awt.*;
 import javax.swing.event.ChangeListener;
@@ -8,7 +9,8 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
 
     private final PanelForjaDePersonajes panelForjaDePersonajes;
     private final PanelCargaDeCombatientes panelCargaDeCombatientes;
-    private final PanelHistorialBatallas panelHistorialBatallasNuevo;
+    private final PanelHistorialBatallas panelHistorialBatallas;
+    private final DialogoCarga dialogoCarga;
 
     public ArenaBatallaVista() {
         initComponents();
@@ -18,10 +20,11 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
         TabbedPaneArena.addTab("1.- Nuevo Forja de Personajes", panelForjaDePersonajes);
         panelCargaDeCombatientes = new PanelCargaDeCombatientes();
         TabbedPaneArena.addTab("2.- Nuevo Carga de Combatientes", panelCargaDeCombatientes);
-        panelHistorialBatallasNuevo = new PanelHistorialBatallas();
-        TabbedPaneArena.addTab("3.- Nuevo Historial Batallas", panelHistorialBatallasNuevo);
+        panelHistorialBatallas = new PanelHistorialBatallas();
+        TabbedPaneArena.addTab("3.- Nuevo Historial Batallas", panelHistorialBatallas);
         TabbedPaneArena.revalidate();
         TabbedPaneArena.repaint();
+        dialogoCarga = new DialogoCarga(this, "Procesando...");
         pack();
         setLocationRelativeTo(null);
     }
@@ -74,11 +77,7 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     }
 
     public PanelHistorialBatallas getPanelHistorialBatallas() {
-        return panelHistorialBatallasNuevo;
-    }
-
-    public PanelHistorialBatallas getPanelHistorialBatallaNuevo() {
-        return panelHistorialBatallasNuevo;
+        return panelHistorialBatallas;
     }
 
     public PanelForjaDePersonajes getPanelForjaDePersonajes() {
@@ -168,15 +167,12 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private javax.swing.JTabbedPane TabbedPaneArena;
     // End of variables declaration//GEN-END:variables
 
-
-
     public PanelCargaDeCombatientes getPanelCargaDeCombatientes() {
         return panelCargaDeCombatientes;
     }
 
-    public PanelHistorialBatallas getPanelHistorialBatallasNuevo() {
-        return panelHistorialBatallasNuevo;
+    public DialogoCarga getDialogoCarga() {
+        return dialogoCarga;
     }
-    
-    
+
 }

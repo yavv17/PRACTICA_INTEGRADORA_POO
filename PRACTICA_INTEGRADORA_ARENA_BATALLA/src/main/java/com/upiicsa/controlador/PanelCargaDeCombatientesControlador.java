@@ -12,8 +12,6 @@ import com.upiicsa.utilidades.ImagenUtilidades;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
@@ -51,7 +49,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             cacheAvatares.clear();
 
             List<PersonajeBase> personajesActuales = modelo.obtenerTodos();
-           
 
             ArenaException.validarNumeroPersonajes(
                     personajesActuales.size()
@@ -69,7 +66,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         } catch (ArenaException ex) {
             throw ex;
         } catch (PersistenciaException ex) {
-            vista.mostrarError("Error con la base de datos : " + ex.getMessage());
+            vista.mostrarError("Error con la base de datos: " + ex.getMessage());
         } catch (Exception ex) {
             vista.mostrarError(
                     "Error al inicializar el combate: " + ex.getMessage()
@@ -122,7 +119,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                             = vista.obtenerCombatienteSeleccionado(fuente);
 
                     List<PersonajeBase> personajes = modelo.obtenerTodos();
-                   
 
                     vista.actualizarComboOpuesto(
                             fuente,
@@ -142,8 +138,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             );
         } catch (IllegalArgumentException ex) {
             vista.mostrarAdvertencia(ex.getMessage());
-        } catch (IOException ex) {
-            vista.mostrarError(ex.getMessage());
         } catch (PersistenciaException ex) {
             vista.mostrarError("Error con la base de datos: " + ex.getMessage());
         } catch (Exception ex) {
@@ -151,7 +145,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
         }
     }
 
-    private void prepararCombate() throws IOException, Exception {
+    private void prepararCombate() throws Exception {
         PersonajeBase[] seleccionados
                 = vista.obtenerCombatientesSeleccionados();
 
@@ -334,7 +328,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                 + ". Duracion: " + turnosTotales + " turnos.";
     }
 
-    private void intercambiarArmas() throws SQLException, Exception {
+    private void intercambiarArmas() throws Exception {
 
         if (!combateEnCurso) {
             return;

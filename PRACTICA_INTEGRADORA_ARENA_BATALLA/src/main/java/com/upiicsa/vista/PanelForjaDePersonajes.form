@@ -1166,6 +1166,7 @@
                             <Column editable="false" title="Habilidad" type="java.lang.Object"/>
                           </Table>
                         </Property>
+                        <Property name="toolTipText" type="java.lang.String" value="Doble clic para ver los atributos de la clase"/>
                         <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                           <TableColumnModel selectionModel="0">
                             <Column maxWidth="95" minWidth="85" prefWidth="70" resizable="true">

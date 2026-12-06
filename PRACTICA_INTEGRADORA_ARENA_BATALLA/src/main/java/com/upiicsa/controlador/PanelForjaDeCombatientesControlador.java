@@ -8,7 +8,6 @@ import com.upiicsa.validacion.ValidadorPersonaje;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,9 +15,13 @@ import com.upiicsa.servicios.ImageKitServicio;
 import com.upiicsa.utilidades.FabricaPersonajes;
 import com.upiicsa.componentes.DialogoCarga;
 import com.upiicsa.excepciones.PersistenciaException;
+import com.upiicsa.utilidades.ImagenUtilidades;
 import com.upiicsa.vista.PanelForjaDePersonajes;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.image.BufferedImage;
 
-public class PanelForjaDeCombatientesControlador implements ActionListener {
+public class PanelForjaDeCombatientesControlador implements ActionListener, MouseListener {
 
     private final GestorArenaModelo modelo;
     private final PanelForjaDePersonajes vista;
@@ -26,6 +29,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
     private final ImageKitServicio imageKit = new ImageKitServicio();
     private final FabricaPersonajes fabricaPersonajes = new FabricaPersonajes();
+    private final ImagenUtilidades imagenUtilidades = new ImagenUtilidades();
 
     private String rutaAvatarActual = "";
 
@@ -36,7 +40,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         this.modelo = modelo;
         this.vista = vista;
         this.dialogoCarga = dialogoCarga;
-        this.vista.setControlador(this);
+        this.vista.setControlador(this, this);
 
     }
 
@@ -84,6 +88,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             } else if (fuente == vista.getBtnBuscar()) {
                 buscarPersonaje();
             } else if (fuente == vista.getComboClaseSeleccionada()) {
+                rutaAvatarActual = "";
                 vista.actualizarElementosClase();
             } else if (fuente == vista.getComboFiltroClase()) {
 
@@ -104,10 +109,43 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             vista.mostrarAdvertencia(ex.getMessage());
 
         } catch (PersistenciaException ex) {
-            vista.mostrarError("Error con la base de datos : " + ex.getMessage());
+            vista.mostrarError("Error con la base de datos: " + ex.getMessage());
         } catch (Exception ex) {
             vista.mostrarError(ex.getMessage());
         }
+    }
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        String id = vista.obtenerIdEnPunto(e.getPoint());
+        if (id == null || e.getClickCount() < 2) {
+            return;
+        }
+
+        PersonajeBase personaje = modelo.buscarPorId(id);
+        if (personaje != null) {
+            vista.mostrarAtributosClase(personaje);
+        }
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+
     }
 
     private void gestionarCombatiente(boolean actualizar) throws Exception {
@@ -134,21 +172,20 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
 
         List<String> habilidades = validarHabilidadesEspeciales(clase);
 
-        dialogoCarga.cambiarMensaje(
-                actualizar
-                        ? "Actualizando combatiente..."
-                        : "Guardando combatiente..."
-        );
+        boolean subeAvatar = rutaAvatarActual != null
+                && !rutaAvatarActual.isBlank()
+                && !rutaAvatarActual.startsWith("http");
 
+        String accion = actualizar ? "Actualizando combatiente..." : "Guardando combatiente...";
+
+        dialogoCarga.cambiarMensaje(subeAvatar ? "Subiendo avatar. " + accion : accion);
         Boolean resultado = dialogoCarga.ejecutar(() -> {
 
-            // Comprobar existencia al actualizar.
             if (actualizar && modelo.buscarPorId(id) == null) {
                 return null;
             }
 
-            // Obtener ruta de imagen.
-            String ruta = obtenerRutaImagen(clase);
+            String ruta = obtenerRutaImagen(clase,id,actualizar);
 
             // Subir avatar si se seleccionó una imagen local.
             String urlImagen = subirAvatar(id);
@@ -209,7 +246,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                             : "Combatiente guardado exitosamente."
             );
 
-            vista.refrescarTabla(modelo.obtenerTodos());
+            filtrarPorClase();
             limpiarFormulario();
 
         } else {
@@ -222,8 +259,14 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         }
     }
 
-    private void eliminarCombatiente() throws SQLException, Exception {
+    private void eliminarCombatiente() throws Exception {
         String id = asignarID();
+        PersonajeBase personaje = modelo.buscarPorId(id);
+        String nombre = (personaje != null) ? personaje.getNombre() + " (" + id + ")" : id;
+
+        if (!vista.confirmar("¿Seguro que quieres eliminar a " + nombre + "?\nEsta acción no se puede deshacer.")) {
+            return;
+        }
 
         dialogoCarga.cambiarMensaje("Eliminando combatiente...");
 
@@ -237,7 +280,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
                     "Combatiente eliminado exitosamente."
             );
 
-            vista.refrescarTabla(modelo.obtenerTodos());
+            filtrarPorClase();
 
             limpiarFormulario();
 
@@ -258,16 +301,12 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
     private void cargarPersonajes() {
         try {
             dialogoCarga.cambiarMensaje("Cargando combatientes...");
-
-            List<PersonajeBase> personajes = dialogoCarga.ejecutar(() -> {
+            dialogoCarga.ejecutar(() -> {
                 modelo.cargarRoster();
-                return modelo.obtenerTodos();
+                return null;
             });
-
-            vista.refrescarTabla(personajes);
-
         } catch (PersistenciaException ex) {
-            vista.mostrarError("Error con la base de datos : " + ex.getMessage());
+            vista.mostrarError("Error con la base de datos: " + ex.getMessage());
         } catch (Exception ex) {
 
             vista.mostrarError(
@@ -276,7 +315,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         }
     }
 
-    private void buscarPersonaje() throws SQLException, Exception {
+    private void buscarPersonaje() throws Exception {
         String id = asignarID();
 
         dialogoCarga.cambiarMensaje("Buscando combatiente...");
@@ -294,10 +333,13 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
             return;
         }
 
+        dialogoCarga.cambiarMensaje("Cargando avatar del combatiente...");
+        BufferedImage avatar = dialogoCarga.ejecutar(
+                () -> imagenUtilidades.descargarImagen(personaje.getRutaImagen())
+        );
+
+        vista.actualizarPersonajeBuscado(personaje, avatar);
         rutaAvatarActual = personaje.getRutaImagen();
-
-        vista.actualizarPersonajeBuscado(personaje);
-
         vista.mostrarMensaje("Combatiente encontrado correctamente.");
     }
 
@@ -315,16 +357,21 @@ public class PanelForjaDeCombatientesControlador implements ActionListener {
         return id;
     }
 
-    private String obtenerRutaImagen(String clase) {
-
+    private String obtenerRutaImagen(String clase, String id, boolean actualizar) {
         if (rutaAvatarActual != null && !rutaAvatarActual.isBlank()) {
             return rutaAvatarActual;
         }
 
-        ClaseCombatiente claseCombatiente = ClaseCombatiente.valueOf(
-                clase.toUpperCase()
-        );
+        if (actualizar) {
+            PersonajeBase existente = modelo.buscarPorId(id);
+            if (existente != null
+                    && existente.getRutaImagen() != null
+                    && existente.getRutaImagen().startsWith("http")) {
+                return existente.getRutaImagen();
+            }
+        }
 
+        ClaseCombatiente claseCombatiente = ClaseCombatiente.valueOf(clase.toUpperCase());
         return claseCombatiente.getRutaImagenAvatarDefault();
     }
 

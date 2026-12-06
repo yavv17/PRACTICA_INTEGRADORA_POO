@@ -17,15 +17,12 @@ public class ArenaControlador implements ChangeListener {
     private final PanelCargaDeCombatientesControlador cargaDeCombatientesControlador;
     private final DialogoCarga dialogoCarga;
 
-    public ArenaControlador(GestorArenaModelo modelo, ArenaBatallaVista vista) throws IOException, Exception {
+    public ArenaControlador(GestorArenaModelo modelo, ArenaBatallaVista vista) throws Exception {
         this.modelo = modelo;
         this.vista = vista;
         this.vista.setControlador(this);
 
-        this.dialogoCarga = new DialogoCarga(
-                vista,
-                "Procesando..."
-        );
+        this.dialogoCarga = vista.getDialogoCarga();
 
         forjaControlador = new PanelForjaDeCombatientesControlador(
                 modelo,

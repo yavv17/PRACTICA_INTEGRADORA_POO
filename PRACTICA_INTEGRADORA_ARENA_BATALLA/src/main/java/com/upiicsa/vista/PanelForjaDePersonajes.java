@@ -1,8 +1,7 @@
 package com.upiicsa.vista;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.upiicsa.componentes.HighlighterColorClase;
+import com.upiicsa.componentes.estilos.EstiloPersonaje;
 import com.upiicsa.componentes.renders.RenderizadorComboClase;
 import com.upiicsa.componentes.renders.RenderizadorTablaCombatientes;
 import com.upiicsa.modelo.enumeraciones.ClaseCombatiente;
@@ -15,7 +14,6 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -29,7 +27,11 @@ import org.jdesktop.swingx.JXButton;
 import com.upiicsa.utilidades.ImagenUtilidades;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Point;
 import java.awt.event.KeyListener;
+import java.awt.event.MouseListener;
+import java.awt.image.BufferedImage;
+import java.util.Map;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
@@ -75,7 +77,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         restringirSoloNumeros(TxtDefensa);
     }
 
-    public void setControlador(ActionListener actionListener) {
+    public void setControlador(ActionListener actionListener, MouseListener mouseListener) {
         // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
         BtnGuardar.addActionListener(actionListener);
         BtnActualizar.addActionListener(actionListener);
@@ -85,6 +87,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         ComboClaseSeleccionada.addActionListener(actionListener);
         BtnBuscar.addActionListener(actionListener);
         ComboFiltroClase.addActionListener(actionListener);
+        TableRegistroCombatientes.addMouseListener(mouseListener);
     }
 
     public String abrirSelectorImagen() {
@@ -256,7 +259,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
         repaint();
     }
 
-    public void actualizarPersonajeBuscado(PersonajeBase personaje) {
+    public void actualizarPersonajeBuscado(PersonajeBase personaje, BufferedImage avatar) {
 
         ComboClaseSeleccionada.setSelectedItem(personaje.getTipoClase());
 
@@ -280,20 +283,52 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
             }
         }
 
-        ImageIcon avatar = imagenUtilidades.escalarImagen(
-                personaje.getRutaImagen(),
-                120,
-                120
-        );
-
         if (avatar != null) {
-            lblImageAvatarCombatiente.setIcon(avatar);
+            lblImageAvatarCombatiente.setIcon(imagenUtilidades.escalarImagen(avatar, 120, 120));
         } else {
             lblImageAvatarCombatiente.setIcon(null);
         }
 
         revalidate();
         repaint();
+    }
+
+    public String obtenerIdEnPunto(Point punto) {
+        int fila = TableRegistroCombatientes.rowAtPoint(punto);
+        if (fila == -1) {
+            return null; // se hizo clic en un espacio vacío de la tabla
+        }
+        int filaModelo = TableRegistroCombatientes.convertRowIndexToModel(fila);
+        return modeloTabla.getValueAt(filaModelo, 0).toString();
+    }
+
+    public void mostrarAtributosClase(PersonajeBase personaje) {
+        StringBuilder texto = new StringBuilder();
+
+        for (Map.Entry<String, Object> atributo : personaje.getAtributosClase().entrySet()) {
+            texto.append(EstiloPersonaje.nombreLegible(atributo.getKey()))
+                    .append(": ")
+                    .append(EstiloPersonaje.valorLegible(atributo.getValue()))
+                    .append("\n");
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+                texto.toString(),
+                personaje.getNombre() + " — " + personaje.getTipoClase(),
+                JOptionPane.PLAIN_MESSAGE,
+                EstiloPersonaje.iconoDe(personaje.getTipoClase())
+        );
+    }
+
+    public boolean confirmar(String mensaje) {
+        return JOptionPane.showConfirmDialog(
+                this,
+                mensaje,
+                "Confirmar",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        ) == JOptionPane.YES_OPTION;
     }
 
     @SuppressWarnings("unchecked")
@@ -951,6 +986,7 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
                 return canEdit [columnIndex];
             }
         });
+        TableRegistroCombatientes.setToolTipText("Doble clic para ver los atributos de la clase");
         TableRegistroCombatientes.setFont(new java.awt.Font("Sora", 0, 14)); // NOI18N
         jScrollPane2.setViewportView(TableRegistroCombatientes);
         if (TableRegistroCombatientes.getColumnModel().getColumnCount() > 0) {
@@ -1256,45 +1292,6 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
     public boolean obtenerHabilidadBooleana() {
         return getCheckBoxHabilidadBooleana().isSelected();
-    }
-
-    private String obtenerClaveAtributo(String clase, int indice) {
-
-        switch (clase) {
-
-            case "Arquero":
-                return new String[]{"rango", "municion"}[indice];
-
-            case "Barbaro":
-                return new String[]{"estamina", "resistencia", "armaAdicional"}[indice];
-
-            case "Bardo":
-                return new String[]{"inspiracion"}[indice];
-
-            case "Caballero":
-                return new String[]{"armadura", "resistencia", "criaturaApoyo"}[indice];
-
-            case "Golem":
-                return new String[]{"resistencia", "elemento"}[indice];
-
-            case "Ninfa":
-                return new String[]{"elemento", "nivelSeduccion", "experiencia"}[indice];
-
-            case "Orco":
-                return new String[]{"colmillos", "tamano", "color", "aditamento"}[indice];
-
-            case "Polinene":
-                return new String[]{"cantidadPolimonedas", "inteligencia"}[indice];
-
-            case "Saiyan":
-                return new String[]{"celulasZ", "zenkai", "ki"}[indice];
-
-            case "Stand":
-                return new String[]{"rango", "tipo", "frase", "usuario"}[indice];
-
-            default:
-                throw new IllegalArgumentException("Clase desconocida: " + clase);
-        }
     }
 
     private boolean esAtributoNumerico(String atributo) {

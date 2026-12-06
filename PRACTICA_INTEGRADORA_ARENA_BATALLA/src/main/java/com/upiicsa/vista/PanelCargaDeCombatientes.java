@@ -9,7 +9,6 @@ import java.awt.Color;
 import java.awt.Image;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import javax.swing.ImageIcon;
@@ -62,8 +61,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
             etiqueta.setText("Sin imagen");
             return;
         }
-        Image escalada = imagen.getScaledInstance(
-                etiqueta.getWidth(), etiqueta.getHeight(), Image.SCALE_SMOOTH);
+        int ancho = etiqueta.getWidth() > 0 ? etiqueta.getWidth() : etiqueta.getPreferredSize().width;
+        int alto = etiqueta.getHeight() > 0 ? etiqueta.getHeight() : etiqueta.getPreferredSize().height;
+        Image escalada = imagen.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
         etiqueta.setText("");
         etiqueta.setIcon(new ImageIcon(escalada));
     }
@@ -137,7 +137,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     public void actualizarDatosCombate(
             PersonajeBase combatiente1,
             PersonajeBase combatiente2, BufferedImage avatar1,
-            BufferedImage avatar2) throws IOException {
+            BufferedImage avatar2) {
 
         BtnGuardarEnBD.setEnabled(false);
 
