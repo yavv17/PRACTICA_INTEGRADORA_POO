@@ -24,8 +24,6 @@ public class PersonajeDAO implements PersonajeRepositorio {
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = ConexionBD.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
-            // TODO: Asignar los 11 parámetros con ps.setString(...) y ps.setInt(...)
-            // Tip: Usa p.getTipoClase() y serializa los atributos propios en 'atributos_extra'.
             ps.setString(1, p.getId());
             ps.setString(2, p.getNombre());
             ps.setString(3, p.getTipoClase());

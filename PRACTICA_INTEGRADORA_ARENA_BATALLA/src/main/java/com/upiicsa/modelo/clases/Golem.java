@@ -1,5 +1,6 @@
 package com.upiicsa.modelo.clases;
 
+import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -26,17 +27,13 @@ public class Golem extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getFuerza() + getPoder()
-                + getResistencia() / 2;
-
-        return getNombre() + " ataca utilizando su elemento "
-                + getElemento() + ". "
-                + objetivo.recibirDano(dano);
+        int dano = getFuerza() + getPoder() / 2 + getResistencia() / 2;
+        return getNombre() + " golpea con su cuerpo de " + getElemento() + ". " + objetivo.recibirDano(dano);
     }
 
     @Override
     public String getHabilidadEspecial() {
-        return "Mitosis y Hivenmind";
+        return "Mitosis y Hivemind";
     }
 
     @Override
@@ -45,33 +42,17 @@ public class Golem extends PersonajeBase {
     }
 
     public String mitosisYHivemind(PersonajeBase objetivo) {
-        int defensaAnterior = getDefensa();
-        int resistenciaAnterior = getResistencia();
-
-        int curacion = (int) (getVidaMaxima() * 0.20);
         int vidaAnterior = getVida();
-
-        setDefensa(getDefensa() * 2);
-        setResistencia(getResistencia() * 2);
-
-        setVida(Math.min(getVidaMaxima(), getVida() + curacion));
-
-        return getNombre() + " activa " + getHabilidadEspecial() + ". "
-                + "Su cuerpo se regenera mediante su elemento "
-                + getElemento() + ". "
-                + "Defensa: " + defensaAnterior + " -> " + getDefensa() + ". "
-                + "Resistencia: " + resistenciaAnterior + " -> " + getResistencia() + ". "
-                + "Recupera " + (getVida() - vidaAnterior) + " puntos de vida.";
+        setDefensa(Math.min(getDefensa() * 2, RangoEstadistica.DEFENSA.getMaximo()));
+        setResistencia(Math.min(getResistencia() * 2, RangoEstadistica.RESISTENCIA.getMaximo()));
+        setVida(Math.min(getVidaMaxima(), getVida() + getVidaMaxima() * 35 / 100));
+        return getNombre() + " se divide y regenera " + (getVida() - vidaAnterior) + " de vida (defensa "
+                + getDefensa() + ", resistencia " + getResistencia() + ").";
     }
 
     @Override
     public String getTipoClase() {
         return "Golem";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        return "Resistencia: " + getResistencia() + " | Elemento: " + getElemento();
     }
 
     @Override

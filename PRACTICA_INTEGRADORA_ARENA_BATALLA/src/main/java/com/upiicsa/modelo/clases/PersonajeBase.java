@@ -3,7 +3,6 @@ package com.upiicsa.modelo.clases;
 import java.util.Map;
 
 public abstract class PersonajeBase { 
-
     private String id; 
     private String nombre;
     private int vida; 
@@ -12,7 +11,7 @@ public abstract class PersonajeBase {
     private int poder;
     private int defensa; 
     private String arma;
-    private String rutaImagen; // Columna VARCHAR en la tabla Personajes (Unidad V) 
+    private String rutaImagen;
  
     public PersonajeBase(String id, String nombre, int vida, int fuerza,  
                          int poder, int defensa, String arma, String rutaImagen) { 
@@ -41,27 +40,19 @@ public abstract class PersonajeBase {
     
 
     public String recibirDano(int danoBruto) { 
-        // TODO: Calcular el daño neto descontando parte de 'this.defensa' 
-        // asegurando daño mínimo de 1 y que 'this.vida' nunca sea menor a 0. 
         int danoNeto = Math.max(1, danoBruto - (this.defensa / 4)); 
         this.vida = Math.max(0, this.vida - danoNeto); 
         return this.nombre + " recibe " + danoNeto + " pts de daño (HP: " + this.vida + "/" + 
         this.vidaMaxima + ")"; 
     } 
     
-    public String getEstadisticasBase(){
-        return "Fuerza: " + getFuerza() + " | Poder: " + getPoder() +
-                " | Defensa: " + getDefensa() + " | Arma : " + getArma();
-    }
- 
+
     public abstract String ejecutarAtaque(PersonajeBase objetivo);
     public abstract String ejecutarHabilidadEspecial(PersonajeBase objetivo); 
     public abstract String getTipoClase();
     public abstract String getHabilidadEspecial();
-    public abstract String getEstadisticasClase();
     public abstract PersonajeBase crearCopia();
-    public abstract Map<String, Object> getAtributosClase();
-    // TODO: Completar getters y setters encapsulados necesarios para la JTable, DAO y Controlador 
+    public abstract Map<String, Object> getAtributosClase(); 
 
     public String getId() {
         return id;

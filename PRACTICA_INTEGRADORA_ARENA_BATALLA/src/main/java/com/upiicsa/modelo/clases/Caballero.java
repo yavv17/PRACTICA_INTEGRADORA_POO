@@ -1,5 +1,6 @@
 package com.upiicsa.modelo.clases;
 
+import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -32,11 +33,8 @@ public class Caballero extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getFuerza() + getArmadura()
-                + getPoder() / 3;
-
-        return getNombre() + " ataca con " + getArma() + ". "
-                + objetivo.recibirDano(dano);
+        int dano = getFuerza() + getPoder() / 2 + getArmadura() / 6;
+        return getNombre() + " ataca con " + getArma() + ". " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -50,39 +48,19 @@ public class Caballero extends PersonajeBase {
     }
 
     public String bloquearYMontarCriatura(PersonajeBase objetivo) {
-        if (!isEscudo()) {
-            return getNombre() + " no puede ejecutar la habilidad porque no tiene su escudo.";
+        String escudo = "";
+        if (isEscudo()) {
+            setDefensa(Math.min(RangoEstadistica.DEFENSA.getMaximo(), getDefensa() + getArmadura() / 3));
+            escudo = " se cubre con su escudo (defensa " + getDefensa() + ") y";
         }
-
-        int aumentoDefensa = getArmadura() + getResistencia() / 2;
-
-        setDefensa(getDefensa() + aumentoDefensa);
-
-        int dano = getFuerza() + getArmadura()
-                + getResistencia() + getPoder();
-
-        return getNombre() + " activa su escudo y monta a "
-                + getCriaturaApoyo() + ". "
-                + "Su defensa aumenta en " + aumentoDefensa + " puntos. "
-                + objetivo.recibirDano(dano)
-                + " Defensa actual: " + getDefensa();
+        int dano = (int) ((getFuerza() + getPoder() / 2) * 1.3) + getArmadura() / 6;
+        return getNombre() + escudo + " embiste montando a " + getCriaturaApoyo() + ". "
+                + objetivo.recibirDano(dano);
     }
 
     @Override
     public String getTipoClase() {
         return "Caballero";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        String hayEscudo;
-        if (isEscudo()) {
-            hayEscudo = "Activado";
-        } else {
-            hayEscudo = "Desactivado";
-        }
-        return "Armadura: " + getArmadura() + " | Resistencia: " + getResistencia() + " | Escudo: "
-                + hayEscudo + " | Criatura de apoyo: " + getCriaturaApoyo();
     }
 
     @Override

@@ -24,7 +24,7 @@ public class ImageKitServicio {
                 .file(archivo)
                 .fileName(nuevoNombre)
                 .folder("/personajes")
-                .useUniqueFileName(false)
+                .useUniqueFileName(true)
                 .build();
 
         FileUploadResponse respuesta = cliente.files().upload(parametros);

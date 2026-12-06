@@ -1,5 +1,6 @@
 package com.upiicsa.modelo.clases;
 
+import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -8,12 +9,14 @@ public class Polinene extends PersonajeBase {
     private int cantidadPolimonedas;
     private int inteligencia;
     private boolean tamear;
+    private int nivelAura;
 
-    public Polinene(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int cantidadPolimonedas, int inteligencia, boolean tamear) {
+    public Polinene(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen, int cantidadPolimonedas, int inteligencia, boolean tamear, int nivelAura) {
         super(id, nombre, vida, fuerza, poder, defensa, arma, rutaImagen);
         this.cantidadPolimonedas = cantidadPolimonedas;
         this.inteligencia = inteligencia;
         this.tamear = tamear;
+        this.nivelAura = nivelAura;
     }
 
     public Polinene(Polinene original) {
@@ -21,6 +24,7 @@ public class Polinene extends PersonajeBase {
         this.cantidadPolimonedas = original.getCantidadPolimonedas();
         this.inteligencia = original.getInteligencia();
         this.tamear = original.isTamear();
+        this.nivelAura = original.getNivelAura();
     }
 
     public Polinene(String id, String nombre, int vida, int fuerza, int poder, int defensa, String arma, String rutaImagen) {
@@ -34,11 +38,8 @@ public class Polinene extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getPoder() + getInteligencia()
-                + getCantidadPolimonedas() / 5;
-
-        return getNombre() + " ejecuta un ataque estratégico IPN. "
-                + objetivo.recibirDano(dano);
+        int dano = getPoder() + getFuerza() / 2 + getInteligencia() / 4;
+        return getNombre() + " ejecuta un ataque estratégico IPN. " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -47,37 +48,23 @@ public class Polinene extends PersonajeBase {
     }
 
     public String estudiarYTamearBurrito(PersonajeBase objetivo) {
+        int costo = 100;
+        if (getCantidadPolimonedas() < costo) {
+            return getNombre() + " no tiene suficientes Polimonedas (" + getCantidadPolimonedas() + "/" + costo + ").";
+        }
         if (!isTamear()) {
             setTamear(true);
-            return getNombre()
-                    + " no puede ejecutar la habilidad porque todavía no ha tameado a su burrito.";
-        } else {
-            setTamear(false);
+            return getNombre() + " estudia y tamea a su burrito; el ataque estará listo en su próximo turno.";
         }
 
-        int costoPolimonedas = 10;
+        setTamear(false);
+        setCantidadPolimonedas(getCantidadPolimonedas() - costo);
+        setInteligencia(Math.min(RangoEstadistica.INTELIGENCIA.getMaximo(), getInteligencia() + 10));
+        setNivelAura(Math.min(RangoEstadistica.NIVEL_AURA.getMaximo(), getNivelAura() + 10));
 
-        if (getCantidadPolimonedas() < costoPolimonedas) {
-            return getNombre()
-                    + " no tiene suficientes Polimonedas para ejecutar la estrategia.";
-        }
-
-        setCantidadPolimonedas(
-                getCantidadPolimonedas() - costoPolimonedas
-        );
-
-        int bonoInteligencia = getInteligencia() / 2;
-
-        int dano = getPoder()
-                + getInteligencia() * 2
-                + bonoInteligencia;
-
-        return getNombre() + " ejecuta ESTUDIAR Y TAMEAR BURRITO. "
-                + "¡Su conocimiento del IPN alcanza otro nivel!\n"
-                + "Su inteligencia potencia el ataque estratégico.\n"
-                + "Consume " + costoPolimonedas + " Polimonedas.\n"
-                + "Polimonedas restantes: " + getCantidadPolimonedas() + ".\n"
-                + objetivo.recibirDano(dano);
+        int dano = (int) ((getPoder() + getFuerza() / 2) * 1.8) + getInteligencia() * 2 + getNivelAura();
+        return getNombre() + " ataca montado en su burrito (aura " + getNivelAura() + ", inteligencia "
+                + getInteligencia() + ", -" + costo + " Polimonedas). " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -86,22 +73,11 @@ public class Polinene extends PersonajeBase {
     }
 
     @Override
-    public String getEstadisticasClase() {
-        String tamea;
-        if (isTamear()) {
-            tamea = "Tameando";
-        } else {
-            tamea = "Sin tamear";
-        }
-        return "Cantidad polimonedas: " + getCantidadPolimonedas()
-                + " | Inteligencia: " + getInteligencia() + " | Tamear: " + tamea;
-    }
-
-    @Override
     public Map<String, Object> getAtributosClase() {
         Map<String, Object> atributos = new LinkedHashMap<>();
         atributos.put("cantidadPolimonedas", getCantidadPolimonedas());
         atributos.put("inteligencia", getInteligencia());
+        atributos.put("nivelAura", getNivelAura());
         atributos.put("tamear", isTamear());
         return atributos;
     }
@@ -133,6 +109,14 @@ public class Polinene extends PersonajeBase {
 
     public void setTamear(boolean tamear) {
         this.tamear = tamear;
+    }
+
+    public int getNivelAura() {
+        return nivelAura;
+    }
+
+    public void setNivelAura(int nivelAura) {
+        this.nivelAura = nivelAura;
     }
 
 }

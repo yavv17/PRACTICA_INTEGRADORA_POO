@@ -101,37 +101,4 @@ public class BatallaHibernateDAO implements BatallaRepositorio {
             em.close();
         }
     }
-
-    @Override
-    public List<HistorialBatalla> obtenerHistorialFecha(LocalDate fecha)
-            throws PersistenciaException {
-
-        EntityManager em = emf.createEntityManager();
-
-        try {
-            LocalDateTime inicio = fecha.atStartOfDay();
-            LocalDateTime fin = fecha.plusDays(1).atStartOfDay();
-
-            return em.createQuery(
-                    "SELECT b FROM HistorialBatalla b "
-                    + "WHERE b.fechaRegistro >= :inicio "
-                    + "AND b.fechaRegistro < :fin "
-                    + "ORDER BY b.fechaRegistro DESC",
-                    HistorialBatalla.class
-            )
-                    .setParameter("inicio", inicio)
-                    .setParameter("fin", fin)
-                    .getResultList();
-
-        } catch (RuntimeException ex) {
-
-            throw new PersistenciaException(
-                    "No se pudo consultar el historial para la fecha seleccionada",
-                    ex
-            );
-
-        } finally {
-            em.close();
-        }
-    }
 }

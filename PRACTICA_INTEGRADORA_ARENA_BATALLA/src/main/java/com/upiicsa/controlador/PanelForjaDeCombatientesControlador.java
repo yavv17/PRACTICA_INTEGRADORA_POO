@@ -185,7 +185,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
                 return null;
             }
 
-            String ruta = obtenerRutaImagen(clase,id,actualizar);
+            String ruta = obtenerRutaImagen(clase, id, actualizar);
 
             // Subir avatar si se seleccionó una imagen local.
             String urlImagen = subirAvatar(id);
@@ -262,9 +262,12 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
     private void eliminarCombatiente() throws Exception {
         String id = asignarID();
         PersonajeBase personaje = modelo.buscarPorId(id);
-        String nombre = (personaje != null) ? personaje.getNombre() + " (" + id + ")" : id;
 
-        if (!vista.confirmar("¿Seguro que quieres eliminar a " + nombre + "?\nEsta acción no se puede deshacer.")) {
+        if (personaje == null) {
+            vista.mostrarError("Error: El ID " + id + " no se encuentra dentro de la lista.");
+            return;
+        }
+        if (!vista.confirmar("¿Seguro que quieres eliminar a " + personaje.getNombre() + " (" + id + ")?\nEsta acción no se puede deshacer.")) {
             return;
         }
 
@@ -296,6 +299,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
     private void limpiarFormulario() {
         vista.limpiarRegistro();
         rutaAvatarActual = "";
+        vista.bloquearId(false);
     }
 
     private void cargarPersonajes() {
@@ -325,7 +329,6 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         );
 
         if (personaje == null) {
-
             vista.mostrarError(
                     "No se encontró ningún combatiente con el ID " + id
             );
@@ -341,6 +344,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         vista.actualizarPersonajeBuscado(personaje, avatar);
         rutaAvatarActual = personaje.getRutaImagen();
         vista.mostrarMensaje("Combatiente encontrado correctamente.");
+        vista.bloquearId(true);
     }
 
     private String asignarID() {
@@ -358,7 +362,11 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
     }
 
     private String obtenerRutaImagen(String clase, String id, boolean actualizar) {
-        if (rutaAvatarActual != null && !rutaAvatarActual.isBlank()) {
+        boolean eligioImagenLocal = rutaAvatarActual != null
+                && !rutaAvatarActual.isBlank()
+                && !rutaAvatarActual.startsWith("http");
+
+        if (eligioImagenLocal) {
             return rutaAvatarActual;
         }
 
@@ -400,6 +408,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
             case "Arquero":
                 atributos.put("rango", Integer.parseInt(habilidadExtra1));
                 atributos.put("municion", habilidadExtra2);
+                atributos.put("cantidadMunicion", Integer.parseInt(habilidadExtra3));
                 break;
 
             case "Barbaro":
@@ -410,6 +419,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
 
             case "Bardo":
                 atributos.put("inspiracion", Integer.parseInt(habilidadExtra1));
+                atributos.put("velocidadAtaque", Integer.parseInt(habilidadExtra2));
                 break;
 
             case "Caballero":
@@ -440,6 +450,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
             case "Polinene":
                 atributos.put("cantidadPolimonedas", Integer.parseInt(habilidadExtra1));
                 atributos.put("inteligencia", Integer.parseInt(habilidadExtra2));
+                atributos.put("nivelAura", Integer.parseInt(habilidadExtra3));
                 atributos.put("tamear", habilidadBooleana);
                 break;
 
@@ -513,7 +524,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
             throw new PersonajeException("Nombre invalido.");
         }
 
-        ValidadorPersonaje.validarEstadisticasGenerales(
+        ValidadorPersonaje.validarEstadisticas(
                 vida,
                 fuerza,
                 poder,
@@ -551,4 +562,5 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         vista.actualizarTotalCombatientes(personajesFiltrados.size());
         vista.refrescarTabla(personajesFiltrados);
     }
+
 }

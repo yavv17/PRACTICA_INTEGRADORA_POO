@@ -78,7 +78,6 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     }
 
     public void setControlador(ActionListener actionListener, MouseListener mouseListener) {
-        // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
         BtnGuardar.addActionListener(actionListener);
         BtnActualizar.addActionListener(actionListener);
         BtnEliminar.addActionListener(actionListener);
@@ -126,8 +125,6 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
     public void refrescarTabla(List<PersonajeBase> lista) {
         modeloTabla.setRowCount(0);
         for (PersonajeBase p : lista) {
-            // TODO: Construir el arreglo Object[] fila usando los getters polimórficos de 'p' 
-            // y agregarlo con modeloTabla.addRow(fila); 
 
             Object[] fila = {
                 p.getId(),
@@ -329,6 +326,11 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
         ) == JOptionPane.YES_OPTION;
+    }
+
+    public void bloquearId(boolean bloquear) {
+        TxtId.setEditable(!bloquear);
+        TxtId.setEnabled(!bloquear);
     }
 
     @SuppressWarnings("unchecked")
@@ -1396,10 +1398,6 @@ public final class PanelForjaDePersonajes extends org.jdesktop.swingx.JXPanel {
 
     public String obtenerClaseFiltroSeleccionada() {
         return (String) getComboFiltroClase().getSelectedItem();
-    }
-
-    public JScrollPane getScrollPaneFondoForjaDePersonajes() {
-        return ScrollPaneFondoForjaDePersonajes;
     }
 
 }

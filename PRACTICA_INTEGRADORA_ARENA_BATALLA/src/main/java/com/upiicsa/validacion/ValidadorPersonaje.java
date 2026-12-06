@@ -39,7 +39,7 @@ public class ValidadorPersonaje {
         return ruta != null && PATRON_IMAGEN.matcher(ruta.trim()).matches();
     }
 
-    public static void validarEstadisticasGenerales(
+    public static void validarEstadisticas(
             int vida,
             int fuerza,
             int poder,
@@ -71,7 +71,7 @@ public class ValidadorPersonaje {
 
             case ARQUERO:
                 validarEstadisticasArquero(
-                        habilidadExtra1, habilidadExtra2);
+                        habilidadExtra1, habilidadExtra2,habilidadExtra3);
                 break;
 
             case BARBARO:
@@ -80,7 +80,7 @@ public class ValidadorPersonaje {
                 break;
 
             case BARDO:
-                validarEstadisticasBardo(habilidadExtra1);
+                validarEstadisticasBardo(habilidadExtra1,habilidadExtra2);
                 break;
 
             case CABALLERO:
@@ -106,7 +106,7 @@ public class ValidadorPersonaje {
 
             case POLINENE:
                 validarEstadisticasPolinene(
-                        habilidadExtra1, habilidadExtra2);
+                        habilidadExtra1, habilidadExtra2,habilidadExtra3);
                 break;
 
             case SAIYAN:
@@ -122,22 +122,12 @@ public class ValidadorPersonaje {
         }
     }
 
-    public static void validarEstadisticas(String clase,
-            int vida, int fuerza, int poder, int defensa, String arma,
-            List<String> habilidades) {
-
-        validarEstadisticasGenerales(
-                vida, fuerza, poder, defensa, arma
-        );
-
-        validarHabilidadesEspeciales(clase, habilidades);
-    }
-
     private static void validarEstadisticasArquero(
-            String rango, String municion) {
+            String rango, String municion, String cantidadMunicion) {
 
         validarRango(rango, RangoEstadistica.RANGO);
         validarPatron(municion, "Munición", PATRON_MUNICION);
+        validarRango(cantidadMunicion, RangoEstadistica.CANTIDAD_MUNICION);
     }
 
     private static void validarEstadisticasBarbaro(
@@ -148,9 +138,9 @@ public class ValidadorPersonaje {
         validarTexto(armaAdicional, "Arma Adicional");
     }
 
-    private static void validarEstadisticasBardo(String inspiracion) {
-
+    private static void validarEstadisticasBardo(String inspiracion, String velocidadAtaque) {
         validarRango(inspiracion, RangoEstadistica.INSPIRACION);
+        validarRango(velocidadAtaque, RangoEstadistica.VELOCIDAD_ATAQUE);
     }
 
     private static void validarEstadisticasCaballero(
@@ -191,11 +181,11 @@ public class ValidadorPersonaje {
     }
 
     private static void validarEstadisticasPolinene(
-            String cantidadPolimonedas, String inteligencia) {
+            String cantidadPolimonedas, String inteligencia, String nivelAura) {
 
         validarRango(cantidadPolimonedas, RangoEstadistica.POLIMONEDAS);
-
         validarRango(inteligencia, RangoEstadistica.INTELIGENCIA);
+        validarRango(nivelAura, RangoEstadistica.NIVEL_AURA);
     }
 
     private static void validarEstadisticasSaiyan(
@@ -256,5 +246,5 @@ public class ValidadorPersonaje {
                     atributo + " no tiene un formato valido o excede la longitud permitida.");
         }
     }
-    
+
 }

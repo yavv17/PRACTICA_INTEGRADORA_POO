@@ -29,11 +29,8 @@ public class Barbaro extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getFuerza() + getPoder() / 2
-                + getResistencia() / 3;
-
-        return getNombre() + " ataca con " + getArma() + ". "
-                + objetivo.recibirDano(dano);
+        int dano = getFuerza() + getPoder() / 2 + getResistencia() / 6;
+        return getNombre() + " ataca con " + getArma() + ". " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -47,37 +44,21 @@ public class Barbaro extends PersonajeBase {
     }
 
     public String furiaDobleArma(PersonajeBase objetivo) {
-        if (getEstamina() <= 0) {
-            return getNombre() + " está demasiado agotado para ejecutar Furia Doble Arma.";
+        int costo = 10;
+        if (getEstamina() < costo) {
+            return getNombre() + " está demasiado agotado (estamina " + getEstamina() + ").";
         }
-
-        int defensaAnterior = getDefensa();
-
-        setEstamina(getEstamina() - 1);
-        setDefensa(Math.max(0, defensaAnterior - defensaAnterior / 4));
-
-        int dano = getFuerza() * 2 + getPoder()
-                + getResistencia() / 2;
-
-        String resultado = getNombre()
-                + " ejecuta " + getHabilidadEspecial() + " con"
-                + getArma() + " y " + getArmaAdicional() + ". "
-                + "Sacrifica parte de su defensa para aumentar su daño crítico. "
+        setEstamina(getEstamina() - costo);
+        setDefensa(getDefensa() - getDefensa() / 4);
+        int dano = (int) ((getFuerza() + getPoder() / 2) * 1.6) + getResistencia() / 6;
+        return getNombre() + " entra en furia con " + getArma() + " y " + getArmaAdicional()
+                + " (defensa " + getDefensa() + ", estamina " + getEstamina() + "). "
                 + objetivo.recibirDano(dano);
-
-        return resultado + " Estamina restante: " + getEstamina()
-                + " Defensa actual: " + getDefensa();
     }
 
     @Override
     public String getTipoClase() {
         return "Barbaro";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        return "Estamina: " + getEstamina() + " | Resistencia: "
-                + getResistencia() + " | Arma adicional: " + getArmaAdicional();
     }
 
     @Override

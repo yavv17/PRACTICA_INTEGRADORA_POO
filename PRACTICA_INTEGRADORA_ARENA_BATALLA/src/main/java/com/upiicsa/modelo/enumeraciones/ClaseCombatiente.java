@@ -4,7 +4,7 @@ public enum ClaseCombatiente {
 
     ARQUERO("Arquero",
             "src/main/resources/imagenes/Image_Avatar_Default_Arquero.png",
-            new String[]{"Rango", "Municion"}, false),
+            new String[]{"Rango", "Municion","Cantidad Municion"}, false),
 
     BARBARO("Barbaro",
             "src/main/resources/imagenes/Image_Avatar_Default_Barbaro.png",
@@ -12,7 +12,7 @@ public enum ClaseCombatiente {
 
     BARDO("Bardo",
             "src/main/resources/imagenes/Image_Avatar_Default_Bardo.png",
-            new String[]{"Inspiracion"}, false),
+            new String[]{"Inspiracion","Velocidad Ataque"}, false),
 
     CABALLERO("Caballero",
             "src/main/resources/imagenes/Image_Avatar_Default_Caballero.png",
@@ -32,7 +32,7 @@ public enum ClaseCombatiente {
 
     POLINENE("Polinene",
             "src/main/resources/imagenes/Image_Avatar_Default_Polinene.png",
-            new String[]{"Cantidad Polimonedas", "Inteligencia"}, true, "Tamear"),
+            new String[]{"Cantidad Polimonedas", "Inteligencia","Nivel Aura"}, true, "Tamear"),
 
     SAIYAN("Saiyan",
             "src/main/resources/imagenes/Image_Avatar_Default_Saiyan.png",

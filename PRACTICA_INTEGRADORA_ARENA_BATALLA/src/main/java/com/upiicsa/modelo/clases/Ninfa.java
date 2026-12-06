@@ -29,11 +29,8 @@ public class Ninfa extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getPoder() + getExperiencia() / 2;
-
-        return getNombre() + " lanza un ataque de "
-                + getElemento() + ". "
-                + objetivo.recibirDano(dano);
+        int dano = getPoder() + getFuerza() / 2 + getExperiencia() / 4;
+        return getNombre() + " lanza un ataque de " + getElemento() + ". " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -48,21 +45,12 @@ public class Ninfa extends PersonajeBase {
 
     public String seduccionYUlti(PersonajeBase objetivo) {
         int defensaOriginal = objetivo.getDefensa();
-
         try {
             int reduccion = (int) (defensaOriginal * 0.40);
-
             objetivo.setDefensa(defensaOriginal - reduccion);
-
-            int dano = getPoder() * 2
-                    + getNivelSeduccion() * 2
-                    + getExperiencia();
-
-            return getNombre() + " ejecuta " + getHabilidadEspecial() + ". "
-                    + "Utiliza su elemento " + getElemento() + ". "
-                    + "Reduce temporalmente " + reduccion
-                    + " puntos de defensa del rival. "
-                    + objetivo.recibirDano(dano);
+            int dano = (int) ((getPoder() + getFuerza() / 2) * 1.2) + getNivelSeduccion() / 2;
+            return getNombre() + " seduce a su rival (-" + reduccion + " de defensa) y libera una descarga de "
+                    + getElemento() + ". " + objetivo.recibirDano(dano);
         } finally {
             objetivo.setDefensa(defensaOriginal);
         }
@@ -71,12 +59,6 @@ public class Ninfa extends PersonajeBase {
     @Override
     public String getTipoClase() {
         return "Ninfa";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        return "Elemento: " + getElemento() + " | Nivel de seduccion: "
-                + getNivelSeduccion() + " | Experiencia: " + getExperiencia();
     }
 
     @Override

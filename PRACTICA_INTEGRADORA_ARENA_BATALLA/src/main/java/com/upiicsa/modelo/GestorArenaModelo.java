@@ -6,7 +6,6 @@ import com.upiicsa.modelo.clases.HistorialBatalla;
 import com.upiicsa.modelo.clases.PersonajeBase;
 import com.upiicsa.modelo.repositorio.BatallaRepositorio;
 import com.upiicsa.modelo.repositorio.PersonajeRepositorio;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,8 +27,6 @@ public class GestorArenaModelo {
     }
 
     public void agregar(PersonajeBase nuevo) throws PersonajeException, PersistenciaException {
-        // TODO: Validar que no exista otro personaje con el mismo ID antes de agregar. 
-        // En Unidad V: Invocar aquí a personajeRepositorio.insertar(nuevo) y sincronizar 'personaje'.
         if (buscarPorId(nuevo.getId()) != null) {
             throw new PersonajeException(
                     "Ya existe un combatiente con ID " + nuevo.getId()
@@ -142,16 +139,6 @@ public class GestorArenaModelo {
         batallaRepositorio.registrarBatalla(batalla);
 
         batallas.add(batalla);
-    }
-
-    public void cargarCombateFecha(LocalDate fecha)
-            throws PersistenciaException {
-
-        List<HistorialBatalla> historial
-                = batallaRepositorio.obtenerHistorialFecha(fecha);
-
-        batallas.clear();
-        batallas.addAll(historial);
     }
 
     public void intercambiarArmas() throws PersistenciaException {

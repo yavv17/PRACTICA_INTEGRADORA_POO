@@ -131,11 +131,6 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
                     actualizandoCombos = false;
                 }
             }
-            // TODO: Implementar eventos para Actualizar, Eliminar, Atacar y Ejecutar Habilidad Especial 
-        } catch (NumberFormatException ex) {
-            vista.mostrarError(
-                    "Error numérico: Verifica que los campos no estén vacíos."
-            );
         } catch (IllegalArgumentException ex) {
             vista.mostrarAdvertencia(ex.getMessage());
         } catch (PersistenciaException ex) {
@@ -272,26 +267,27 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             if (muerto1) {
                 mensaje = "¡" + combatiente2.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente2.getId(),
-                        combatiente2.getNombre(), combatiente1.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
                         combatiente2,
                         combatiente2,
                         turnosTotales);
+
+                batallaActual = new HistorialBatalla(combatiente2.getId(),
+                        combatiente2.getNombre(), combatiente1.getNombre(),
+                        turnosTotales, resumenCombate);
             } else {
                 mensaje = "¡" + combatiente1.getNombre()
                         + " ha ganado el combate!";
-                batallaActual = new HistorialBatalla(combatiente1.getId(),
-                        combatiente1.getNombre(), combatiente2.getNombre(), turnosTotales);
                 resumenCombate = generarResumenCombate(
                         combatiente1,
                         combatiente2,
                         combatiente1,
                         turnosTotales);
+                batallaActual = new HistorialBatalla(combatiente1.getId(),
+                        combatiente1.getNombre(), combatiente2.getNombre(),
+                        turnosTotales,resumenCombate);
             }
-
-            batallaActual.setResumenCombate(resumenCombate);
 
             registrarEntradaBitacora(TipoEntradaBitacora.FIN, mensaje);
             vista.habilitarRegistroBatalla(true);
@@ -351,11 +347,7 @@ public class PanelCargaDeCombatientesControlador implements ActionListener {
             return null;
         });
 
-        // Actualizar labels
-        vista.actualizarArmasCombate(
-                combatiente1,
-                combatiente2
-        );
+        vista.actualizarEstadisticasCombate(combatiente1, combatiente2);
 
         String mensaje = combatiente1.getNombre()
                 + " y "

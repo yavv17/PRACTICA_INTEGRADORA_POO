@@ -16,14 +16,12 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JProgressBar;
-import javax.swing.JTextPane;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import org.jdesktop.swingx.JXButton;
 import org.jdesktop.swingx.JXComboBox;
-import org.jdesktop.swingx.JXLabel;
 
 public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
@@ -69,7 +67,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     }
 
     public void setControlador(ActionListener actionListener) {
-        // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
         BtnAtacarCombatiente1.addActionListener(actionListener);
         BtnAtacarCombatiente2.addActionListener(actionListener);
         BtnHabilidadEspecialCombatiente1.addActionListener(actionListener);
@@ -158,37 +155,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BarraVidaCombatiente1.setValue(combatiente1.getVida());
 
-        lblValorFuerzaCombatiente1.setText(
-                String.valueOf(combatiente1.getFuerza())
-        );
-
-        lblValorPoderCombatiente1.setText(
-                String.valueOf(combatiente1.getPoder())
-        );
-
-        lblValorDefensaCombatiente1.setText(
-                String.valueOf(combatiente1.getDefensa())
-        );
-
-        lblValorArmaCombatiente1.setText(
-                combatiente1.getArma()
-        );
-
-        actualizarAtributosClase(
-                combatiente1,
-                new javax.swing.JLabel[]{
-                    lblHabilidad1Combatiente1,
-                    lblHabilidad2Combatiente1,
-                    lblHabilidad3Combatiente1,
-                    lblHabilidad4Combatiente1
-                },
-                new javax.swing.JLabel[]{
-                    lblValorHabilidad1Combatiente1,
-                    lblValorHabilidad2Combatiente1,
-                    lblValorHabilidad3Combatiente1,
-                    lblValorHabilidad4Combatiente1
-                }
-        );
+        mostrarValoresCombatiente1(combatiente1);
 
         actualizarBotonHabilidadEspecial(
                 BtnHabilidadEspecialCombatiente1,
@@ -212,37 +179,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
 
         BarraVidaCombatiente2.setValue(combatiente2.getVida());
 
-        lblValorFuerzaCombatiente2.setText(
-                String.valueOf(combatiente2.getFuerza())
-        );
-
-        lblValorPoderCombatiente2.setText(
-                String.valueOf(combatiente2.getPoder())
-        );
-
-        lblValorDefensaCombatiente2.setText(
-                String.valueOf(combatiente2.getDefensa())
-        );
-
-        lblValorArmaCombatiente2.setText(
-                combatiente2.getArma()
-        );
-
-        actualizarAtributosClase(
-                combatiente2,
-                new javax.swing.JLabel[]{
-                    lblHabilidad1Combatiente2,
-                    lblHabilidad2Combatiente2,
-                    lblHabilidad3Combatiente2,
-                    lblHabilidad4Combatiente2
-                },
-                new javax.swing.JLabel[]{
-                    lblValorHabilidad1Combatiente2,
-                    lblValorHabilidad2Combatiente2,
-                    lblValorHabilidad3Combatiente2,
-                    lblValorHabilidad4Combatiente2
-                }
-        );
+        mostrarValoresCombatiente2(combatiente2);
 
         actualizarBotonHabilidadEspecial(
                 BtnHabilidadEspecialCombatiente2,
@@ -278,6 +215,9 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
                 combatiente2.getVida(),
                 combatiente2.getVidaMaxima()
         );
+
+        mostrarValoresCombatiente1(combatiente1);
+        mostrarValoresCombatiente2(combatiente2);
     }
 
     private void actualizarAtributosClase(
@@ -334,15 +274,7 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         }
     }
 
-    public void bloquearBtnsCombatientes() {
-        getBtnAtacarCombatiente1().setEnabled(false);
-        getBtnHabilidadEspecialCombatiente1().setEnabled(false);
-
-        getBtnAtacarCombatiente2().setEnabled(false);
-        getBtnHabilidadEspecialCombatiente2().setEnabled(false);
-    }
-
-    public void actualizarBitacora(String mensaje, Color color) {
+    private void actualizarBitacora(String mensaje, Color color) {
 
         StyledDocument documento = TextPaneBitacora.getStyledDocument();
 
@@ -361,10 +293,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         } catch (BadLocationException e) {
             mostrarError(e.getMessage());
         }
-    }
-
-    public void actualizarBitacora(String mensaje) {
-        actualizarBitacora(mensaje, Color.WHITE);
     }
 
     public void agregarEntradaBitacora(String encabezado, TipoEntradaBitacora tipo, String mensaje) {
@@ -545,19 +473,6 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         );
     }
 
-    public void actualizarArmasCombate(
-            PersonajeBase combatiente1,
-            PersonajeBase combatiente2) {
-
-        lblValorArmaCombatiente1.setText(
-                combatiente1.getArma()
-        );
-
-        lblValorArmaCombatiente2.setText(
-                combatiente2.getArma()
-        );
-    }
-
     private void actualizarBotonHabilidadEspecial(
             JXButton boton,
             PersonajeBase personaje) {
@@ -584,6 +499,52 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
         boton.setText(textoHTML);
 
         boton.setIcon(EstiloPersonaje.iconoDe(clase));
+    }
+
+    private void mostrarValoresCombatiente1(PersonajeBase combatiente) {
+        lblValorFuerzaCombatiente1.setText(String.valueOf(combatiente.getFuerza()));
+        lblValorPoderCombatiente1.setText(String.valueOf(combatiente.getPoder()));
+        lblValorDefensaCombatiente1.setText(String.valueOf(combatiente.getDefensa()));
+        lblValorArmaCombatiente1.setText(combatiente.getArma());
+
+        actualizarAtributosClase(
+                combatiente,
+                new JLabel[]{
+                    lblHabilidad1Combatiente1,
+                    lblHabilidad2Combatiente1,
+                    lblHabilidad3Combatiente1,
+                    lblHabilidad4Combatiente1
+                },
+                new JLabel[]{
+                    lblValorHabilidad1Combatiente1,
+                    lblValorHabilidad2Combatiente1,
+                    lblValorHabilidad3Combatiente1,
+                    lblValorHabilidad4Combatiente1
+                }
+        );
+    }
+
+    private void mostrarValoresCombatiente2(PersonajeBase combatiente) {
+        lblValorFuerzaCombatiente2.setText(String.valueOf(combatiente.getFuerza()));
+        lblValorPoderCombatiente2.setText(String.valueOf(combatiente.getPoder()));
+        lblValorDefensaCombatiente2.setText(String.valueOf(combatiente.getDefensa()));
+        lblValorArmaCombatiente2.setText(combatiente.getArma());
+
+        actualizarAtributosClase(
+                combatiente,
+                new JLabel[]{
+                    lblHabilidad1Combatiente2,
+                    lblHabilidad2Combatiente2,
+                    lblHabilidad3Combatiente2,
+                    lblHabilidad4Combatiente2
+                },
+                new JLabel[]{
+                    lblValorHabilidad1Combatiente2,
+                    lblValorHabilidad2Combatiente2,
+                    lblValorHabilidad3Combatiente2,
+                    lblValorHabilidad4Combatiente2
+                }
+        );
     }
 
     @SuppressWarnings("unchecked")
@@ -2301,173 +2262,4 @@ public class PanelCargaDeCombatientes extends javax.swing.JPanel {
     public JXComboBox getComboSeleccionarCombatiente2() {
         return ComboSeleccionarCombatiente2;
     }
-
-    public JTextPane getTextPaneBitacora() {
-        return TextPaneBitacora;
-    }
-
-    public JXLabel getLblHabilidad1Combatiente1() {
-        return lblHabilidad1Combatiente1;
-    }
-
-    public JXLabel getLblHabilidad1Combatiente2() {
-        return lblHabilidad1Combatiente2;
-    }
-
-    public JXLabel getLblHabilidad2Combatiente1() {
-        return lblHabilidad2Combatiente1;
-    }
-
-    public JXLabel getLblHabilidad2Combatiente2() {
-        return lblHabilidad2Combatiente2;
-    }
-
-    public JXLabel getLblHabilidad3Combatiente1() {
-        return lblHabilidad3Combatiente1;
-    }
-
-    public JXLabel getLblHabilidad3Combatiente2() {
-        return lblHabilidad3Combatiente2;
-    }
-
-    public JXLabel getLblHabilidad4Combatiente1() {
-        return lblHabilidad4Combatiente1;
-    }
-
-    public JXLabel getLblHabilidad4Combatiente2() {
-        return lblHabilidad4Combatiente2;
-    }
-
-    public JXLabel getLblIconSaludCombatiente1() {
-        return lblIconSaludCombatiente1;
-    }
-
-    public JXLabel getLblIconSaludCombatiente2() {
-        return lblIconSaludCombatiente2;
-    }
-
-    public JXLabel getLblIconoEstadoAtaqueCombatiente1() {
-        return lblIconoEstadoAtaqueCombatiente1;
-    }
-
-    public JXLabel getLblIconoEstadoAtaqueCombatiente2() {
-        return lblIconoEstadoAtaqueCombatiente2;
-    }
-
-    public JXLabel getLblIdCombatiente1() {
-        return lblIdCombatiente1;
-    }
-
-    public JXLabel getLblIdCombatiente2() {
-        return lblIdCombatiente2;
-    }
-
-    public JXLabel getLblImageAvatarCombatiente1() {
-        return lblImageAvatarCombatiente1;
-    }
-
-    public JXLabel getLblImageAvatarCombatiente2() {
-        return lblImageAvatarCombatiente2;
-    }
-
-    public JXLabel getLblNombreCombatiente1() {
-        return lblNombreCombatiente1;
-    }
-
-    public JXLabel getLblNombreCombatiente2() {
-        return lblNombreCombatiente2;
-    }
-
-    public JXLabel getLblPoderCombatiente1() {
-        return lblPoderCombatiente1;
-    }
-
-    public JXLabel getLblPoderCombatiente2() {
-        return lblPoderCombatiente2;
-    }
-
-    public JXLabel getLblSaludCombatiente1() {
-        return lblSaludCombatiente1;
-    }
-
-    public JXLabel getLblSaludCombatiente2() {
-        return lblSaludCombatiente2;
-    }
-
-    public JXLabel getLblSaludHPCombatiente1() {
-        return lblSaludHPCombatiente1;
-    }
-
-    public JXLabel getLblSaludHPCombatiente2() {
-        return lblSaludHPCombatiente2;
-    }
-
-    public JXLabel getLblTurnoCombate() {
-        return lblTurnoCombate;
-    }
-
-    public JXLabel getLblValoeHabilidad3Combatiente2() {
-        return lblValorHabilidad3Combatiente2;
-    }
-
-    public JXLabel getLblValorArmaCombatiente1() {
-        return lblValorArmaCombatiente1;
-    }
-
-    public JXLabel getLblValorArmaCombatiente2() {
-        return lblValorArmaCombatiente2;
-    }
-
-    public JXLabel getLblValorDefensaCombatiente1() {
-        return lblValorDefensaCombatiente1;
-    }
-
-    public JXLabel getLblValorDefensaCombatiente2() {
-        return lblValorDefensaCombatiente2;
-    }
-
-    public JXLabel getLblValorFuerzaCombatiente1() {
-        return lblValorFuerzaCombatiente1;
-    }
-
-    public JXLabel getLblValorFuerzaCombatiente2() {
-        return lblValorFuerzaCombatiente2;
-    }
-
-    public JXLabel getLblValorHabilidad1Combatiente1() {
-        return lblValorHabilidad1Combatiente1;
-    }
-
-    public JXLabel getLblValorHabilidad1Combatiente2() {
-        return lblValorHabilidad1Combatiente2;
-    }
-
-    public JXLabel getLblValorHabilidad2Combatiente1() {
-        return lblValorHabilidad2Combatiente1;
-    }
-
-    public JXLabel getLblValorHabilidad2Combatiente2() {
-        return lblValorHabilidad2Combatiente2;
-    }
-
-    public JXLabel getLblValorHabilidad3Combatiente1() {
-        return lblValorHabilidad3Combatiente1;
-    }
-
-    public JXLabel getLblValorHabilidad4Combatiente1() {
-        return lblValorHabilidad4Combatiente1;
-    }
-
-    public JXLabel getLblValorHabilidad4Combatiente2() {
-        return lblValorHabilidad4Combatiente2;
-    }
-
-    public JXLabel getLblValorPoderCombatiente1() {
-        return lblValorPoderCombatiente1;
-    }
-
-    public JXLabel getLblValorPoderCombatiente2() {
-        return lblValorPoderCombatiente2;
-    }
-
 }

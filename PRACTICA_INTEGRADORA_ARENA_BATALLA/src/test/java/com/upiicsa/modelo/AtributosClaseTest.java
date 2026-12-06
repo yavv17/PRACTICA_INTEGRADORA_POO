@@ -59,7 +59,7 @@ class AtributosClaseTest {
 
     @Test
     void arquero() throws Exception {
-        verificarClase("Arquero", mapa("rango", 5, "municion", "Flecha de fuego"));
+        verificarClase("Arquero", mapa("rango", 5, "municion", "Flecha de fuego", "cantidadMunicion", 8));
     }
 
     @Test
@@ -69,7 +69,7 @@ class AtributosClaseTest {
 
     @Test
     void bardo() throws Exception {
-        verificarClase("Bardo", mapa("inspiracion", 70));
+        verificarClase("Bardo", mapa("inspiracion", 70, "velocidadAtaque", 3));
     }
 
     @Test
@@ -96,7 +96,8 @@ class AtributosClaseTest {
 
     @Test
     void polinene() throws Exception {
-        verificarClase("Polinene", mapa("cantidadPolimonedas", 500, "inteligencia", 90, "tamear", false));
+        verificarClase("Polinene", mapa("cantidadPolimonedas", 500, "inteligencia", 90,
+                "nivelAura", 20, "tamear", false));
     }
 
     @Test

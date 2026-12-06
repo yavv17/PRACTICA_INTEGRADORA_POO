@@ -30,7 +30,6 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     }
 
     public void setControlador(ChangeListener changeListener) {
-        // TODO: Registrar 'actionListener' en todos los botones (Guardar, Actualizar, Eliminar, Subir Avatar, Atacar, Especial);
         TabbedPaneArena.addChangeListener(changeListener);
     }
 
@@ -166,10 +165,6 @@ public final class ArenaBatallaVista extends javax.swing.JFrame {
     private javax.swing.JPanel PanelFondoTabbedPane;
     private javax.swing.JTabbedPane TabbedPaneArena;
     // End of variables declaration//GEN-END:variables
-
-    public PanelCargaDeCombatientes getPanelCargaDeCombatientes() {
-        return panelCargaDeCombatientes;
-    }
 
     public DialogoCarga getDialogoCarga() {
         return dialogoCarga;

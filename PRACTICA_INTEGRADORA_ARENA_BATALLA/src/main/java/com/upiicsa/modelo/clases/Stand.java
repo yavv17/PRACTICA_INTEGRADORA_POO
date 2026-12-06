@@ -32,12 +32,8 @@ public class Stand extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getFuerza() + getPoder()
-                + getRango();
-
-        return getNombre() + " y su Stand de tipo "
-                + getTipo() + " atacan. "
-                + objetivo.recibirDano(dano);
+        int dano = getFuerza() + getPoder() / 2 + getRango() * 2;
+        return getNombre() + " y su Stand de tipo " + getTipo() + " atacan. " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -51,29 +47,20 @@ public class Stand extends PersonajeBase {
     }
 
     public String manifestarRafaga(PersonajeBase objetivo) {
-        int danoIndividual = getFuerza() + getPoder()
-                + getRango();
-
-        int numeroGolpes = 3;
-        int danoTotal = danoIndividual * numeroGolpes;
-
-        return getNombre() + " manifiesta su Stand junto a "
-                + getUsuario() + ". "
-                + "¡" + getFrase() + "! "
-                + "Su Stand de tipo " + getTipo()
-                + " ejecuta una ráfaga de " + numeroGolpes + " golpes. "
-                + objetivo.recibirDano(danoTotal);
+        int vidaAntes = objetivo.getVida();
+        int danoGolpe = (int) ((getFuerza() + getPoder() / 2) * 0.55) + getRango();
+        for (int i = 0; i < 3; i++) {
+            objetivo.recibirDano(danoGolpe);
+        }
+        int total = vidaAntes - objetivo.getVida();
+        return getNombre() + " y " + getUsuario() + " gritan ¡" + getFrase() + "! Ráfaga de 3 golpes: "
+                + objetivo.getNombre() + " recibe " + total + " pts de daño (HP: "
+                + objetivo.getVida() + "/" + objetivo.getVidaMaxima() + ")";
     }
 
     @Override
     public String getTipoClase() {
         return "Stand";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        return "Rango: " + getRango() + " | Tipo: " + getTipo()
-                + " | Frase: " + getFrase() + " | Usuario: " + getUsuario();
     }
 
     @Override

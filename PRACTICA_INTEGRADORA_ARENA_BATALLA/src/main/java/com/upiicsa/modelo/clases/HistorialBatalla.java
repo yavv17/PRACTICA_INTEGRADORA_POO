@@ -33,7 +33,6 @@ public class HistorialBatalla {
     public HistorialBatalla() {}
 
     public HistorialBatalla(String idGanador, String nombreGanador, String nombrePerdedor, int turnosTotales, String resumenCombate) {
-        // TODO: Inicializar atributos y asignar LocalDateTime.now() a fechaRegistro
         this.idGanador = idGanador;
         this.nombreGanador = nombreGanador;
         this.nombrePerdedor = nombrePerdedor;
@@ -50,12 +49,6 @@ public class HistorialBatalla {
         this.fechaRegistro = LocalDateTime.now();
     }
     
-    
-    
-    
-    
-    // TODO: Completar Getters y Setters encapsulados
-
     public Long getId() {
         return id;
     }

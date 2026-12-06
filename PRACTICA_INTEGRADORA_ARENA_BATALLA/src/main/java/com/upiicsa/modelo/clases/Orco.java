@@ -32,12 +32,8 @@ public class Orco extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getFuerza() + getPoder() / 2
-                + getColmillos();
-
-        return getNombre() + " ataca brutalmente con "
-                + getArma() + ". "
-                + objetivo.recibirDano(dano);
+        int dano = getFuerza() + getPoder() / 2 + getColmillos() * 2;
+        return getNombre() + " ataca brutalmente con " + getArma() + ". " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -52,21 +48,10 @@ public class Orco extends PersonajeBase {
 
     public String wagh(PersonajeBase objetivo) {
         int fuerzaOriginal = getFuerza();
-
         try {
-            int aumento = Math.max(1, fuerzaOriginal / 2);
-
-            setFuerza(fuerzaOriginal + aumento);
-
-            int dano = getFuerza() + getPoder()
-                    + getColmillos() * 2;
-
-            return getNombre() + " grita " + getHabilidadEspecial() + " "
-                    + "Su tamaño " + getTamano()
-                    + " y sus colmillos " + getColor()
-                    + " reflejan su furia. "
-                    + "Su fuerza aumenta temporalmente a "
-                    + getFuerza() + ". "
+            setFuerza(fuerzaOriginal + fuerzaOriginal / 2);
+            int dano = getFuerza() + getPoder() / 2 + getColmillos() * 2;
+            return getNombre() + " grita ¡WAAAGH! y su fuerza sube a " + getFuerza() + ". "
                     + objetivo.recibirDano(dano);
         } finally {
             setFuerza(fuerzaOriginal);
@@ -76,13 +61,6 @@ public class Orco extends PersonajeBase {
     @Override
     public String getTipoClase() {
         return "Orco";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        return "Colmillos: " + getColmillos() + " | Tamaño: "
-                + getTamano() + " | Color: " + getColor()
-                + " | Aditamento: " + getAditamento();
     }
 
     @Override

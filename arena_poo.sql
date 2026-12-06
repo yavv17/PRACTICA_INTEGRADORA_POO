@@ -24,3 +24,4 @@ CREATE TABLE historial_batallas (
     resumen_combate VARCHAR(500),
     fecha_registro DATETIME NOT NULL
 );
+

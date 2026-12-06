@@ -1,5 +1,6 @@
 package com.upiicsa.modelo.clases;
 
+import com.upiicsa.modelo.enumeraciones.RangoEstadistica;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -32,11 +33,8 @@ public class Saiyan extends PersonajeBase {
 
     @Override
     public String ejecutarAtaque(PersonajeBase objetivo) {
-        int dano = getFuerza() + getPoder()
-                + getKi() / 2;
-
-        return getNombre() + " lanza un ataque de energía Saiyan. "
-                + objetivo.recibirDano(dano);
+        int dano = getFuerza() + getPoder() / 2 + getKi() / 40;
+        return getNombre() + " lanza un ataque de energía Saiyan. " + objetivo.recibirDano(dano);
     }
 
     @Override
@@ -50,64 +48,30 @@ public class Saiyan extends PersonajeBase {
     }
 
     public String cargarKiYTransformar(PersonajeBase objetivo) {
-        int costoKi = 10;
-
-        if (getKi() < costoKi) {
-            return getNombre() + " no tiene suficiente Ki para transformarse.";
+        setKi(Math.min(RangoEstadistica.KI.getMaximo(), getKi() + getCelulasZ() * 10));
+        int fuerzaOriginal = getFuerza();
+        int poderOriginal = getPoder();
+        try {
+            setFuerza((int) (fuerzaOriginal * 1.3));
+            setPoder((int) (poderOriginal * 1.3));
+            String zenkai = "";
+            if (getVida() * 100 / getVidaMaxima() < 30) {
+                setFuerza(getFuerza() + getZenkai() / 2);
+                setPoder(getPoder() + getZenkai() / 2);
+                zenkai = " ¡Zenkai +" + getZenkai() / 2 + "!";
+            }
+            int dano = getFuerza() + getPoder() / 2 + getKi() / 40;
+            return getNombre() + (isCola() ? ", con la cola erizada," : "") + " carga su ki a " + getKi()
+                    + " y se transforma." + zenkai + " " + objetivo.recibirDano(dano);
+        } finally {
+            setFuerza(fuerzaOriginal);
+            setPoder(poderOriginal);
         }
-
-        setKi(getKi() - costoKi);
-
-        int fuerzaAnterior = getFuerza();
-        int poderAnterior = getPoder();
-
-        setFuerza((int) (getFuerza() * 1.5));
-        setPoder((int) (getPoder() * 1.5));
-
-        String zenkaiMensaje = "";
-
-        double porcentajeVida = (double) getVida()
-                / getVidaMaxima() * 100;
-
-        if (porcentajeVida < 30) {
-            int aumentoZenkai = Math.max(1, getZenkai());
-
-            setFuerza(getFuerza() + aumentoZenkai);
-            setPoder(getPoder() + aumentoZenkai);
-
-            zenkaiMensaje = "\n¡ZENKAI ACTIVADO! Su fuerza y poder reciben un bono adicional de "
-                    + aumentoZenkai + ".";
-        }
-
-        int dano = getFuerza() + getPoder()
-                + getKi();
-
-        return getNombre() + " activa " + getHabilidadEspecial() + ". "
-                + (isCola() ? "Su cola Saiyan se eriza. " : "")
-                + "Células Z: " + getCelulasZ() + ". "
-                + "Fuerza: " + fuerzaAnterior + " -> " + getFuerza() + ". "
-                + "Poder: " + poderAnterior + " -> " + getPoder() + "."
-                + zenkaiMensaje + " "
-                + objetivo.recibirDano(dano)
-                + " Ki restante: " + getKi();
     }
 
     @Override
     public String getTipoClase() {
         return "Saiyan";
-    }
-
-    @Override
-    public String getEstadisticasClase() {
-        String hayCola;
-        if (isCola()) {
-            hayCola = "Tiene cola";
-        } else {
-            hayCola = "Sin cola";
-        }
-        return "Cola: " + hayCola + " | CelulasZ: "
-                + getCelulasZ() + " | Zenkai: " + getZenkai()
-                + " | Ki: " + getKi();
     }
 
     @Override

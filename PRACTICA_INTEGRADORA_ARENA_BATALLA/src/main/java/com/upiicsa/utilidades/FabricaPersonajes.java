@@ -5,9 +5,9 @@ import java.util.Map;
 
 public class FabricaPersonajes {
 
-    public PersonajeBase crear(String clase,String id,String nombre,
-            int vida,int fuerza,int poder,int defensa,
-            String arma,String rutaImagen,Map<String, Object> atributos) {
+    public PersonajeBase crear(String clase, String id, String nombre,
+            int vida, int fuerza, int poder, int defensa,
+            String arma, String rutaImagen, Map<String, Object> atributos) {
 
         PersonajeBase personaje;
 
@@ -20,6 +20,7 @@ public class FabricaPersonajes {
                 );
                 arquero.setRango(numero(atributos, "rango"));
                 arquero.setMunicion(texto(atributos, "municion"));
+                arquero.setCantidadMunicion(numero(atributos, "cantidadMunicion"));
                 personaje = arquero;
                 break;
 
@@ -40,6 +41,7 @@ public class FabricaPersonajes {
                         arma, rutaImagen
                 );
                 bardo.setInspiracion(numero(atributos, "inspiracion"));
+                bardo.setVelocidadAtaque(numero(atributos, "velocidadAtaque"));
                 personaje = bardo;
                 break;
 
@@ -98,6 +100,7 @@ public class FabricaPersonajes {
                 );
                 polinene.setInteligencia(numero(atributos, "inteligencia"));
                 polinene.setTamear(booleano(atributos, "tamear"));
+                polinene.setNivelAura(numero(atributos, "nivelAura"));
                 personaje = polinene;
                 break;
 
