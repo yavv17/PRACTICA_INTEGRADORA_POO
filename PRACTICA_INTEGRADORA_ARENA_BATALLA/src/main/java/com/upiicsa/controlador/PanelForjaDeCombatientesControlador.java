@@ -335,7 +335,7 @@ public class PanelForjaDeCombatientesControlador implements ActionListener, Mous
         );
 
         vista.actualizarPersonajeBuscado(personaje, avatar);
-        rutaAvatarActual = personaje.getRutaImagen();
+        rutaAvatarActual = "";
         vista.mostrarMensaje("Combatiente encontrado correctamente.");
         vista.bloquearId(true);
     }
